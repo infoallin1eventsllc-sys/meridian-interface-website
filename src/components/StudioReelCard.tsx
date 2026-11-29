@@ -139,7 +139,7 @@ export const StudioReelCard: React.FC<StudioReelCardProps> = ({ onTabChange }) =
 
       {/* What it is, for anyone who reads before they watch. */}
       <div className="flex flex-1 flex-col justify-center gap-3 p-6">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-300">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-400">
           <span className="material-symbols-outlined text-base" aria-hidden="true">play_circle</span>
           See It Working
         </div>

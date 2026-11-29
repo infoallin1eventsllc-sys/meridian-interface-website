@@ -88,8 +88,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="hero-stagger space-y-7">
             {/* Eyebrow — thin rule + label. The header already carries the name,
                 so the hero does not say "Meridian Interface" a second time. */}
-            <div className="inline-flex items-center gap-3 text-blue-400">
-              <span className="h-px w-8 bg-blue-500" />
+            <div className="inline-flex items-center gap-3 text-orange-400">
+              <span className="h-px w-8 bg-orange-400" />
               <span className="font-body text-xs font-bold uppercase tracking-[0.22em]">
                 Design &amp; development studio
               </span>
@@ -100,7 +100,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 every letter clear if the laptop film ever reaches the line ends. */}
             <h1 className="font-display font-black leading-[1.04] tracking-tight text-white text-[2.5rem] sm:text-5xl lg:text-[3.4rem] xl:text-[4rem] lg:[text-shadow:0_2px_18px_rgba(4,7,14,0.85)]">
               Websites, apps and AI&nbsp;systems
-              <span className="block mt-1 text-blue-500">We put the future in your&nbsp;hands</span>
+              {/* Blue fading into orange, the homepage's third color. A gradient on text cannot carry
+                  the h1's text-shadow (it shows through the clear letters), so this line uses a drop shadow. */}
+              <span className="block mt-1 bg-gradient-to-r from-blue-500 from-30% to-orange-400 to-85% bg-clip-text text-transparent [text-shadow:none] lg:drop-shadow-[0_2px_10px_rgba(4,7,14,0.8)]">We put the future in your&nbsp;hands</span>
             </h1>
 
             <p className="font-body text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed lg:[text-shadow:0_2px_18px_rgba(4,7,14,0.85)]">
@@ -141,7 +143,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <section className="mt-20 px-4 md:px-12 max-w-[1440px] mx-auto space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-xl">
-            <p className="font-body text-xs font-bold uppercase tracking-widest text-blue-600">
+            <p className="font-body text-xs font-bold uppercase tracking-widest text-orange-700">
               Working demos
             </p>
             <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">
@@ -247,7 +249,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   {item.highlights.map((tag, idx) => (
                     <span
                       key={idx}
-                      className="px-2 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded"
+                      className="px-2 py-0.5 bg-orange-100 text-orange-800 text-[10px] font-bold rounded"
                     >
                       {tag}
                     </span>
@@ -388,7 +390,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               onTabChange('services');
               window.setTimeout(() => document.getElementById('process')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 450);
             }}
-            className="self-start md:self-auto inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-blue-300 hover:text-white whitespace-nowrap"
+            className="self-start md:self-auto inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-orange-400 hover:text-white whitespace-nowrap"
           >
             How we work
             <span className="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
@@ -409,7 +411,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           details/summary: keyboard and screen-reader support for free, no JS. */}
       <section id="faq" className="mt-20 px-4 md:px-12 max-w-3xl mx-auto space-y-6">
         <div className="text-center space-y-2">
-          <span className="font-body text-xs font-bold uppercase tracking-[0.2em] text-blue-600">Questions</span>
+          <span className="font-body text-xs font-bold uppercase tracking-[0.2em] text-orange-700">Questions</span>
           <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">Before you book</h2>
         </div>
         <div className="divide-y divide-slate-200 border-y border-slate-200">

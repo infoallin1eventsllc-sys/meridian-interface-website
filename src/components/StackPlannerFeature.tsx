@@ -78,7 +78,7 @@ export const StackPlannerFeature: React.FC<{ onTabChange: (tab: TabType) => void
 
         <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-center gap-5">
           <div className="space-y-2">
-            <p className="font-body text-xs font-bold uppercase tracking-widest text-blue-600">
+            <p className="font-body text-xs font-bold uppercase tracking-widest text-orange-700">
               A product we built and run ourselves
             </p>
             <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">
