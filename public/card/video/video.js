@@ -3,18 +3,16 @@
 (function () {
   var v = document.querySelector('.reel video');
   if (!v) return;
-  // Test copies only: ?v=a, ?v=b or ?v=d swaps in one of his other videos.
-  var ALT = { a: { ratio: '1/1', rn: '1', vbg: '#000000', sq: true }, b: { ratio: '720/406', rn: '1.7734', vbg: '#29334b' }, d: { ratio: '4/5', rn: '0.8', pos: '50% 0', vbg: '#020617', sq: true } };
-  var pick = (/[?&]v=([abd])(&|$)/.exec(location.search) || [])[1];
-  if (pick && ALT[pick] && document.querySelector('.snd')) {
+  // The animated ad Otis kept for later: /card/?v=b shows the card with it instead.
+  if (/[?&]v=b(&|$)/.test(location.search)) {
     var root = document.documentElement;
-    root.style.setProperty('--ratio', ALT[pick].ratio);
-    root.style.setProperty('--vbg', ALT[pick].vbg);
-    root.style.setProperty('--rn', ALT[pick].rn);
-    if (ALT[pick].pos) root.style.setProperty('--pos', ALT[pick].pos);
-    if (ALT[pick].sq) root.className += ' sq';
-    v.poster = '/card/video/card-' + pick + '.jpg';
-    v.src = '/card/video/card-' + pick + '.mp4';
+    root.style.setProperty('--ratio', '720/406');
+    root.style.setProperty('--rn', '1.7734');
+    root.style.setProperty('--pos', '50% 50%');
+    root.style.setProperty('--vbg', '#29334b');
+    root.className = root.className.replace(/\bsq\b/, '');
+    v.poster = '/card/video/card-b.jpg';
+    v.src = '/card/video/card-b.mp4';
   }
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function go() { var p = v.play(); if (p && p.catch) p.catch(function () { /* the phone refused; the still picture stays */ }); }

@@ -1,29 +1,40 @@
-"""Otis's upgraded card, test copy at /card/next/ (noindex). The live card at /card/ is not touched.
-Fits any screen: one column on a phone or an upright tablet (the video trims itself to the room left), two columns on a wide screen.
-Photo, labelled round buttons, plain-words title, client-style video with tap for sound, and a 'get a card like this' button."""
-import io,os,re
+"""Otis Williams's digital business card: writes public/card/index.html and public/card/video/video.js.
+Run from anywhere: python3 tools/card/build_card.py
+
+The card fits any screen. One column on a phone or an upright tablet: the words keep their size and the
+video takes the room that is left, trimming itself from the bottom when the window is short. Two columns
+on a wide screen (a computer, a tablet or phone on its side): the card on the left, the whole video beside it.
+
+Videos live in public/card/video/. card-d is the one on the card (his 32 s commercial, 4:5). card-b is the
+animated ad he asked to keep for later: /card/?v=b shows the card with it.
+"""
+import io,os
 W=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','public','card')+os.sep
-src=io.open(W+'index.html',encoding='utf-8').read()
-def svg(label):  # reuse the live card's own icons, found by the link they sit in
-    m=re.search(r'<a class="(?:pill|pill book|dot)"[^>]*?(?:aria-label="'+re.escape(label)+r'"[^>]*)?>(<svg.*?</svg>)'+('' if label.startswith('@') else ''),src)
-    return m.group(1)
-def icon_for(href_start):
-    m=re.search(r'<a class="[^"]*" href="'+re.escape(href_start)+r'[^"]*"[^>]*>(<svg.*?</svg>)',src)
-    assert m,href_start
-    return m.group(1)
-I={k:icon_for(v) for k,v in {'call':'tel:','email':'mailto:','book':'/?book=','text':'sms:','web':'/" ','save':'/card/otis-williams.vcf','fb':'https://www.facebook.com','ig':'https://www.instagram.com'}.items() if k!='web'}
-I['web']=re.search(r'<a class="dot" href="/" aria-label="Website">(<svg.*?</svg>)',src).group(1)
+# the card's icons (same drawings the card has always used)
+I={
+ "call": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z\"/></svg>",
+ "email": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"m22 7-10 6L2 7\"/></svg>",
+ "book": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg>",
+ "text": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>",
+ "save": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M19 8v6M22 11h-6\"/></svg>",
+ "fb": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"/></svg>",
+ "ig": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\"/><path d=\"M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z\"/><path d=\"M17.5 6.5h.01\"/></svg>",
+ "web": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20\"/></svg>"
+}
 SND_OFF='<svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>'
 SND_ON='<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>'
 ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 MAIL='mailto:otis@meridianinterface.com?subject=Digital%20business%20card&amp;body=Hi%20Otis%2C%20I%20would%20like%20a%20digital%20business%20card%20like%20yours%20for%20my%20business.'
+OG=('<meta property="og:type" content="profile"><meta property="og:title" content="Otis Williams | Meridian Interface"><meta property="og:description" content="DESCR"><meta property="og:url" content="https://meridianinterface.com/card/">'
+ '<meta property="og:image" content="https://meridianinterface.com/card/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+ '<meta property="og:image:alt" content="Otis Williams digital business card: call, email, book a free 1-on-1 appointment, or follow Meridian Interface."><meta name="twitter:card" content="summary_large_image">')
 DESC='Otis Williams, Meridian Interface. Websites, video ads and digital cards. Call 281-882-9198, email otis@meridianinterface.com, or book a 1-on-1 appointment.'
 XT='--pad:12px;--mark:28px;--lgap:10px;--photo:64px;--photom:8px;--h1:27px;--h1m:7px;--role:14px;--rolem:3px;--pillh:44px;--pillf:15.5px;--pillg:6px;--pillm:10px;--dot:40px;--dotp:5px;--lab:11px;--ctah:40px;--ctaf:14.5px;--ctam:6px'
 CSS=r'''
 @font-face{font-family:"Hanken Grotesk";src:url(/fonts/hanken-grotesk-var-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Inter";src:url(/fonts/inter-var-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
-:root{--display:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--acc:#2563eb;--ink:#141a52;--cta:#c2410c;--vbg:#0b1220;--ratio:780/440;--rn:1.7727;--pos:50% 50%;
+:root{--display:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--acc:#2563eb;--ink:#141a52;--cta:#c2410c;--vbg:#020617;--ratio:4/5;--rn:.8;--pos:50% 0;
  --pad:26px;--mark:52px;--lgap:8px;--photo:92px;--photom:14px;--h1:34px;--h1m:12px;--role:15.5px;--rolem:6px;--pillh:50px;--pillf:16.5px;--pillg:10px;--pillm:18px;--dot:46px;--dotp:14px;--lab:12px;--ctah:46px;--ctaf:15.5px;--ctam:12px}
 /* tighter steps so the whole card fits shorter screens */
 @media (max-height:800px){:root{--pad:16px;--mark:36px;--lgap:6px;--photo:76px;--photom:10px;--h1:28px;--h1m:8px;--role:14px;--rolem:4px;--pillh:44px;--pillf:15.5px;--pillg:6px;--pillm:12px;--dot:40px;--dotp:9px;--lab:11px;--ctah:40px;--ctaf:14.5px;--ctam:8px}}
@@ -96,8 +107,8 @@ h1{margin:var(--h1m) 0 0;font:800 var(--h1)/1.05 var(--display);letter-spacing:.
 '''.replace('XT',XT)
 def dot(cls,href,label,icon,extra=''):
     return '<a'+(' class="'+cls+'"' if cls else '')+' href="'+href+'"'+extra+'><span class="dot">'+icon+'</span>'+label+'</a>'
-html=('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
- '<title>Otis Williams | Meridian Interface</title><meta name="robots" content="noindex"><meta name="description" content="'+DESC+'"><link rel="canonical" href="https://meridianinterface.com/card/">\n'
+html=('<!doctype html>\n<html lang="en" class="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+ '<title>Otis Williams | Meridian Interface</title><meta name="description" content="'+DESC+'"><link rel="canonical" href="https://meridianinterface.com/card/">'+OG.replace('DESCR',DESC)+'\n'
  '<meta name="theme-color" content="#1d3fa3"><link rel="icon" href="/brand/meridian-mark.png">\n<style>\n'+CSS.strip()+'\n</style></head><body><div class="page"><div class="info"><header class="content">'
  '<div class="logo"><img src="/brand/meridian-mark.png" alt="" width="342" height="333"><div class="wm" aria-label="Meridian Interface"><b>MERIDIAN</b><span>INTERFACE</span></div></div>'
  '<div class="id"><img class="face" src="/card/otis.jpg" alt="Otis Williams" width="400" height="400">'
@@ -108,27 +119,25 @@ html=('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="
  +dot('','sms:+12818829198','Text',I['text'])+dot('','/','Website',I['web'])+dot('save','/card/otis-williams.vcf','Save contact',I['save'],' download="Otis Williams.vcf"')
  +dot('','https://www.facebook.com/profile.php?id=61596523703192','Facebook',I['fb'],' target="_blank" rel="noopener"')+dot('','https://www.instagram.com/meridianinterface/','Instagram',I['ig'],' target="_blank" rel="noopener"')+'</nav>\n'
  '<a class="cta" href="'+MAIL+'">Get a card like this for your business'+ARROW+'</a></div>\n'
- '<div class="reel"><video src="/card/video/card-c.mp4" poster="/card/video/card-c.jpg" width="780" height="440" autoplay muted loop playsinline preload="auto" aria-label="Sample work: a restaurant ordering app, a coffee shop brand, a clothing store and digital cards"></video>'
+ '<div class="reel"><video src="/card/video/card-d.mp4" poster="/card/video/card-d.jpg" width="720" height="900" autoplay muted loop playsinline preload="auto" aria-label="Meridian Interface commercial: websites, video ads, digital cards, booking and CRM"></video>'
  '<button class="snd" type="button" aria-pressed="false" aria-label="Video sound">'+SND_OFF+SND_ON+'</button></div>'
  '</div><script src="/card/video/video.js"></script></body></html>\n')
-io.open(W+'next/index.html','w',encoding='utf-8').write(html)
+io.open(W+'index.html','w',encoding='utf-8').write(html)
 io.open(W+'video/video.js','w',encoding='utf-8').write(r'''// The card's video: plays silently on a loop; the speaker button turns its sound on and off.
 // It stays a still picture for people who ask their phone for less motion.
 (function () {
   var v = document.querySelector('.reel video');
   if (!v) return;
-  // Test copies only: ?v=a, ?v=b or ?v=d swaps in one of his other videos.
-  var ALT = { a: { ratio: '1/1', rn: '1', vbg: '#000000', sq: true }, b: { ratio: '720/406', rn: '1.7734', vbg: '#29334b' }, d: { ratio: '4/5', rn: '0.8', pos: '50% 0', vbg: '#020617', sq: true } };
-  var pick = (/[?&]v=([abd])(&|$)/.exec(location.search) || [])[1];
-  if (pick && ALT[pick] && document.querySelector('.snd')) {
+  // The animated ad Otis kept for later: /card/?v=b shows the card with it instead.
+  if (/[?&]v=b(&|$)/.test(location.search)) {
     var root = document.documentElement;
-    root.style.setProperty('--ratio', ALT[pick].ratio);
-    root.style.setProperty('--vbg', ALT[pick].vbg);
-    root.style.setProperty('--rn', ALT[pick].rn);
-    if (ALT[pick].pos) root.style.setProperty('--pos', ALT[pick].pos);
-    if (ALT[pick].sq) root.className += ' sq';
-    v.poster = '/card/video/card-' + pick + '.jpg';
-    v.src = '/card/video/card-' + pick + '.mp4';
+    root.style.setProperty('--ratio', '720/406');
+    root.style.setProperty('--rn', '1.7734');
+    root.style.setProperty('--pos', '50% 50%');
+    root.style.setProperty('--vbg', '#29334b');
+    root.className = root.className.replace(/\bsq\b/, '');
+    v.poster = '/card/video/card-b.jpg';
+    v.src = '/card/video/card-b.mp4';
   }
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function go() { var p = v.play(); if (p && p.catch) p.catch(function () { /* the phone refused; the still picture stays */ }); }
