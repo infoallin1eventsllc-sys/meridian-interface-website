@@ -1,9 +1,24 @@
-// The card's video: plays silently on a loop; stays a still picture for people who ask their phone for less motion.
+// The card's video: plays silently on a loop; the speaker button turns its sound on and off.
+// It stays a still picture for people who ask their phone for less motion.
 (function () {
   var v = document.querySelector('.reel video');
   if (!v) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+  // Test copies only: ?v=a or ?v=b swaps in one of the other two videos.
+  var ALT = { a: { ratio: '1/1', vbg: '#000000', sq: true }, b: { ratio: '720/406', vbg: '#29334b' } };
+  var pick = (/[?&]v=([ab])(&|$)/.exec(location.search) || [])[1];
+  if (pick && ALT[pick] && document.querySelector('.snd')) {
+    var root = document.documentElement;
+    root.style.setProperty('--ratio', ALT[pick].ratio);
+    root.style.setProperty('--vbg', ALT[pick].vbg);
+    if (ALT[pick].sq) root.className += ' sq';
+    v.poster = '/card/video/card-' + pick + '.jpg';
+    v.src = '/card/video/card-' + pick + '.mp4';
+  }
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function go() { var p = v.play(); if (p && p.catch) p.catch(function () { /* the phone refused; the still picture stays */ }); }
-  go();
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
+  if (still) { v.removeAttribute('autoplay'); v.pause(); } else { go(); }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && !still) go(); else if (document.hidden) v.muted = true, sync(); });
+  var b = document.querySelector('.snd');
+  function sync() { if (b) b.setAttribute('aria-pressed', String(!v.muted)); }
+  if (b) b.addEventListener('click', function () { v.muted = !v.muted; if (!v.muted) { still = false; go(); } sync(); });
 })();
