@@ -26,8 +26,8 @@ SND_ON='<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 
 ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 MAIL='mailto:otis@meridianinterface.com?subject=Digital%20business%20card&amp;body=Hi%20Otis%2C%20I%20would%20like%20a%20digital%20business%20card%20like%20yours%20for%20my%20business.'
 OG=('<meta property="og:type" content="profile"><meta property="og:title" content="Otis Williams | Meridian Interface"><meta property="og:description" content="DESCR"><meta property="og:url" content="https://meridianinterface.com/card/">'
- '<meta property="og:image" content="https://meridianinterface.com/card/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
- '<meta property="og:image:alt" content="Otis Williams digital business card: call, email, book a free 1-on-1 appointment, or follow Meridian Interface."><meta name="twitter:card" content="summary_large_image">')
+ '<meta property="og:image" content="https://meridianinterface.com/card/share-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+ '<meta property="og:image:alt" content="Otis Williams digital business card: call, email or book a 1-on-1 appointment in one tap."><meta name="twitter:card" content="summary_large_image">')
 DESC='Otis Williams, Meridian Interface. Websites, video ads and digital cards. Call 281-882-9198, email otis@meridianinterface.com, or book a 1-on-1 appointment.'
 XT='--pad:12px;--mark:28px;--lgap:10px;--photo:64px;--photom:8px;--h1:27px;--h1m:7px;--role:14px;--rolem:3px;--pillh:44px;--pillf:15.5px;--pillg:6px;--pillm:10px;--dot:40px;--dotp:5px;--lab:11px;--ctah:40px;--ctaf:14.5px;--ctam:6px'
 CSS=r'''
@@ -105,6 +105,9 @@ h1{margin:var(--h1m) 0 0;font:800 var(--h1)/1.05 var(--display);letter-spacing:.
 .snd{bottom:10px}
 }
 '''.replace('XT',XT)
+# Instagram button: hidden while the account at instagram.com/meridianinterface cannot be
+# found (30 Nov 2026). Put the profile address back here to show it again.
+INSTAGRAM_URL=''
 def dot(cls,href,label,icon,extra=''):
     return '<a'+(' class="'+cls+'"' if cls else '')+' href="'+href+'"'+extra+'><span class="dot">'+icon+'</span>'+label+'</a>'
 html=('<!doctype html>\n<html lang="en" class="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
@@ -117,7 +120,7 @@ html=('<!doctype html>\n<html lang="en" class="sq"><head><meta charset="utf-8"><
  '<a class="pill book" href="/?book=web_design">'+I['book']+'Book a 1-on-1 appointment</a></nav></header>\n'
  '<nav class="dots" aria-label="More ways to reach Otis">'
  +dot('','sms:+12818829198','Text',I['text'])+dot('','/','Website',I['web'])+dot('save','/card/otis-williams.vcf','Save contact',I['save'],' download="Otis Williams.vcf"')
- +dot('','https://www.facebook.com/profile.php?id=61596523703192','Facebook',I['fb'],' target="_blank" rel="noopener"')+dot('','https://www.instagram.com/meridianinterface/','Instagram',I['ig'],' target="_blank" rel="noopener"')+'</nav>\n'
+ +dot('','https://www.facebook.com/profile.php?id=61596523703192','Facebook',I['fb'],' target="_blank" rel="noopener"')+(dot('',INSTAGRAM_URL,'Instagram',I['ig'],' target="_blank" rel="noopener"') if INSTAGRAM_URL else '')+'</nav>\n'
  '<a class="cta" href="'+MAIL+'">Get a card like this for your business'+ARROW+'</a></div>\n'
  '<div class="reel"><video src="/card/video/card-d.mp4" poster="/card/video/card-d.jpg" width="720" height="900" autoplay muted loop playsinline preload="auto" aria-label="Meridian Interface commercial: websites, video ads, digital cards, booking and CRM"></video>'
  '<button class="snd" type="button" aria-pressed="false" aria-label="Video sound">'+SND_OFF+SND_ON+'</button></div>'

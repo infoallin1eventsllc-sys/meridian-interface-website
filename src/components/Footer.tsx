@@ -2,6 +2,10 @@ import React from 'react';
 import { TabType } from '../types';
 import { MeridianLogo } from './MeridianLogo';
 
+// Instagram link: hidden while the account at instagram.com/meridianinterface cannot be found
+// (30 Nov 2026). Put the profile address back here to show it again.
+const INSTAGRAM_URL = '';
+
 interface FooterProps {
   onTabChange: (tab: TabType) => void;
   onOpenBookModal: () => void;
@@ -54,8 +58,9 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange, onOpenBookModal, on
               </svg>
               Facebook
             </a>
+            {INSTAGRAM_URL && (
             <a
-              href="https://www.instagram.com/meridianinterface/"
+              href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Meridian Interface on Instagram (opens in a new tab)"
@@ -68,6 +73,7 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange, onOpenBookModal, on
               </svg>
               Instagram
             </a>
+            )}
           </div>
         </div>
 
