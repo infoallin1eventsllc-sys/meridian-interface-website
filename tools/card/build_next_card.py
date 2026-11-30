@@ -88,9 +88,9 @@ io.open(W+'video/video.js','w',encoding='utf-8').write(r'''// The card's video: 
 (function () {
   var v = document.querySelector('.reel video');
   if (!v) return;
-  // Test copies only: ?v=a or ?v=b swaps in one of the other two videos.
-  var ALT = { a: { ratio: '1/1', vbg: '#000000', sq: true }, b: { ratio: '720/406', vbg: '#29334b' } };
-  var pick = (/[?&]v=([ab])(&|$)/.exec(location.search) || [])[1];
+  // Test copies only: ?v=a, ?v=b or ?v=d swaps in one of his other videos.
+  var ALT = { a: { ratio: '1/1', vbg: '#000000', sq: true }, b: { ratio: '720/406', vbg: '#29334b' }, d: { ratio: '1/1', vbg: '#020617', sq: true } };
+  var pick = (/[?&]v=([abd])(&|$)/.exec(location.search) || [])[1];
   if (pick && ALT[pick] && document.querySelector('.snd')) {
     var root = document.documentElement;
     root.style.setProperty('--ratio', ALT[pick].ratio);
