@@ -107,7 +107,7 @@ h1{margin:var(--h1m) 0 0;font:800 var(--h1)/1.05 var(--display);letter-spacing:.
 '''.replace('XT',XT)
 # Instagram button: hidden while the account at instagram.com/meridianinterface cannot be
 # found (30 Nov 2026). Put the profile address back here to show it again.
-INSTAGRAM_URL=''
+INSTAGRAM_URL='https://www.instagram.com/meridianinterface/'
 def dot(cls,href,label,icon,extra=''):
     return '<a'+(' class="'+cls+'"' if cls else '')+' href="'+href+'"'+extra+'><span class="dot">'+icon+'</span>'+label+'</a>'
 html=('<!doctype html>\n<html lang="en" class="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'

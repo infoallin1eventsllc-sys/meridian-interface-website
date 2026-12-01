@@ -4,7 +4,7 @@ import { MeridianLogo } from './MeridianLogo';
 
 // Instagram link: hidden while the account at instagram.com/meridianinterface cannot be found
 // (30 Nov 2026). Put the profile address back here to show it again.
-const INSTAGRAM_URL = '';
+const INSTAGRAM_URL = 'https://www.instagram.com/meridianinterface/';
 
 interface FooterProps {
   onTabChange: (tab: TabType) => void;
