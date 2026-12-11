@@ -5,6 +5,9 @@ import { PACKAGES, MONTHLY_PLANS, type Offer } from '../data/offers';
 import { BRAND_AD } from '../lib/reel';
 import { shouldStayStill } from '../lib/stillness';
 import { useImageOverrides, resolveImage } from '../lib/imageStore';
+import { HeroBackdrop } from './HeroBackdrop';
+import { HeroLaptopFilm } from './HeroLaptopFilm';
+import { HeroSoundButton } from './HeroSoundButton';
 import { ImageWithFallback } from './ImageWithFallback';
 import { Lightbox, type LightboxItem } from './Lightbox';
 import { SaveToListButton } from './SaveToListButton';
@@ -32,6 +35,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const [concept, setConcept] = useState<typeof PORTFOLIO[number] | null>(null);
   const [autoPlay, setAutoPlay] = useState(false);
   const openConcept = (item: typeof PORTFOLIO[number], play = false) => { setAutoPlay(play); setConcept(item); };
+  // lg and up: the laptop film stands on the backdrop; below lg it sits in the page.
+  const [wideHero, setWideHero] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => setWideHero(mq.matches);
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
   // Re-render when the owner updates any managed image from the Photo Control portal.
   useImageOverrides();
 
@@ -114,30 +126,35 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   return (
     <main className="pt-16 pb-24 md:pb-16 animate-fadeIn bg-slate-50">
-      {/* Hero: what Meridian sells, to whom, and the two things to do next. */}
-      <section className="relative px-4 md:px-12 py-14 lg:py-20 overflow-hidden bg-[#0f172a] border-b border-slate-800">
-        <div className="relative z-10 max-w-[1280px] mx-auto w-full grid gap-10 lg:gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-center">
+      {/* Hero: the new words, on the laptop film from the old hero (Otis, 11 Dec:
+          keep "the computer opening up" to show the studio's craft). The grid's
+          numbers are the ones HeroBackdrop is measured against: max 1280 px,
+          48 px side padding, columns 1fr / 1.08fr, 48 px gap. */}
+      <section className="relative min-h-[80vh] flex flex-col justify-center px-4 md:px-12 py-16 lg:py-20 overflow-hidden bg-[#0f172a] border-b border-slate-800">
+        <HeroBackdrop />
+
+        <div className="relative z-10 max-w-[1280px] mx-auto w-full grid gap-10 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] items-center">
           <div className="hero-stagger space-y-6">
             <div className="inline-flex items-center gap-3 text-orange-400">
               <span className="h-px w-8 bg-orange-400" />
               <span className="font-body text-xs font-bold uppercase tracking-[0.22em]">Meridian Custom Studio</span>
             </div>
 
-            <h1 className="font-display font-black leading-[1.04] tracking-tight text-white text-[2.4rem] sm:text-5xl lg:text-[3.6rem]">
+            <h1 className="font-display font-black leading-[1.04] tracking-tight text-white text-[2.4rem] sm:text-5xl lg:text-[3.2rem] xl:text-[3.6rem] lg:[text-shadow:0_2px_18px_rgba(4,7,14,0.85)]">
               Websites, video ads and live digital cards
-              <span className="block mt-1 bg-gradient-to-r from-blue-500 from-30% to-orange-400 to-85% bg-clip-text text-transparent">that bring customers to you</span>
+              <span className="block mt-1 bg-gradient-to-r from-blue-500 from-30% to-orange-400 to-85% bg-clip-text text-transparent [text-shadow:none] lg:drop-shadow-[0_2px_10px_rgba(4,7,14,0.8)]">that bring customers to you</span>
             </h1>
 
-            <p className="font-body text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
+            <p className="font-body text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed lg:[text-shadow:0_2px_18px_rgba(4,7,14,0.85)]">
               We build it for your business first, free, so you see your new website, video ad and
               live card before you pay. Then pick a package, and stay current with a monthly plan.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row lg:items-start gap-3 pt-1">
               <button
                 type="button"
                 onClick={onRequestSamples}
-                className="w-full sm:w-auto px-7 py-4 bg-blue-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-blue-500 active:scale-[0.98] transition-all shadow-lg shadow-blue-950/40 flex items-center justify-center gap-2"
+                className="whitespace-nowrap w-full sm:w-auto px-7 py-4 bg-blue-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-blue-500 active:scale-[0.98] transition-all shadow-lg shadow-blue-950/40 flex items-center justify-center gap-2"
               >
                 <span className="material-symbols-outlined text-lg" aria-hidden="true">auto_awesome</span>
                 Get free samples
@@ -145,26 +162,25 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <button
                 type="button"
                 onClick={() => goTo('packages')}
-                className="group w-full sm:w-auto px-7 py-4 bg-transparent border border-slate-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-white/5 hover:border-slate-400 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                className="group whitespace-nowrap w-full sm:w-auto px-7 py-4 bg-transparent border border-slate-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-white/5 hover:border-slate-400 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
               >
                 See packages
                 <span className="material-symbols-outlined text-lg transition-transform group-hover:translate-y-0.5" aria-hidden="true">arrow_downward</span>
               </button>
             </div>
 
-            <p className="font-body text-sm text-slate-400">
+            <p className="font-body text-sm text-slate-400 lg:[text-shadow:0_2px_18px_rgba(4,7,14,0.85)]">
               Or call <a href="tel:+12818829198" className="text-white font-semibold whitespace-nowrap hover:underline">281-882-9198</a>
             </p>
           </div>
 
-          <PhoneFilm
-            src="/card/video/card-d.mp4"
-            poster="/images/hero/commercial-poster.jpg"
-            label="Meridian Interface commercial: websites, video ads and digital cards"
-            className="mx-auto w-full max-w-[19rem] lg:max-w-[21rem]"
-            aspect="aspect-[4/5]"
-          />
+          {/* Below lg the laptop film sits in the page under the buttons; wide
+              screens stand it on the backdrop (HeroBackdrop). */}
+          {!wideHero && <HeroLaptopFilm size="small" className="relative mx-auto w-full max-w-[26rem] sm:max-w-[30rem] -mt-14 -mb-10" />}
         </div>
+
+        {/* The film's sound switch, in the hero's lower right corner. */}
+        <HeroSoundButton className="absolute z-20 right-4 bottom-4 md:right-12 lg:bottom-6" />
       </section>
 
       {/* The three products, each shown working. */}
