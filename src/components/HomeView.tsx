@@ -297,7 +297,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           ))}
         </ol>
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 bg-white border border-slate-200 rounded-xl p-5">
-          <span className="material-symbols-outlined text-3xl text-blue-600" aria-hidden="true">payments</span>
+          <span className="material-symbols-outlined self-start sm:self-center text-3xl text-blue-600" aria-hidden="true">payments</span>
           <p className="font-body text-sm md:text-base text-slate-700 leading-relaxed">
             <b className="text-slate-900">How to pay:</b> Venmo or Cash App. The payment details and QR codes come with your quote,
             so you always pay the exact amount you agreed to.
