@@ -159,21 +159,23 @@ export default function App() {
 
   // Each section gets its own browser-tab title. The site is one address with
   // no router, so this is for people (tabs, history, bookmarks) and analytics
-  // rather than Google, which only ever sees the homepage title in index.html.
+  // and for Google, which renders the page and reads this title too, so the
+  // home title must say what index.html says.
   useEffect(() => {
     if (isUnsubscribe) { document.title = 'Unsubscribe | Meridian Interface'; return; }
     const titles: Record<TabType, string> = {
-      home: 'Houston Web Design, Apps & Dashboards | Meridian Interface',
-      services: 'Services: Web Design, Apps & Dashboards in Houston | Meridian Interface',
-      portfolio: 'Portfolio: Working Demos | Meridian Interface',
-      booking: 'Book an Appointment | Meridian Interface',
+      // Home matches the <title> in index.html word for word.
+      home: 'Websites, Video Ads & Live Digital Cards in Katy and Houston | Meridian Interface',
+      services: 'Services: Websites, Video Ads, Live Cards and Dashboards | Meridian Interface',
+      portfolio: 'Our Work: Working Demos | Meridian Interface',
+      booking: bookingPurpose === 'samples' ? 'Get Free Samples | Meridian Interface' : 'Book a Call | Meridian Interface',
       bucket: 'Your Saved List | Meridian Interface',
       appointments: 'My Appointments | Meridian Interface',
       owner_invoice: 'Studio Portal | Meridian Interface',
       legal: legalDoc === 'terms' ? 'Terms of Use | Meridian Interface' : 'Privacy Policy | Meridian Interface',
     };
     document.title = titles[currentTab];
-  }, [currentTab, legalDoc, isUnsubscribe]);
+  }, [currentTab, legalDoc, isUnsubscribe, bookingPurpose]);
 
   // Back and Forward move between sections. There is still one address and no router: each change
   // of section adds a history entry saying which section it was, so the browser's Back button
