@@ -72,7 +72,8 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
       notes: samples
         ? ['Free samples request.', website.trim() && `Website or social page: ${website.trim()}`, notes.trim()].filter(Boolean).join(' ')
         : notes,
-      status: 'Scheduled',
+      // A samples request books no call: it is in review until the samples go out.
+      status: samples ? 'In Review' : 'Scheduled',
       createdAt: todayISO()
     };
 
@@ -91,6 +92,9 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
     }
 
     setCreatedAppointment(newApt);
+    // The form is long and the confirmation short: without this a phone is left
+    // looking at the bottom of the page and never sees "Request sent".
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleReset = () => {
@@ -129,7 +133,7 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
 
           <div className="space-y-2">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">
-              Appointment Reference #{createdAppointment.id}
+              {samples ? 'Request' : 'Appointment Reference'} #{createdAppointment.id}
             </span>
             <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">
               {delivered ? 'Request sent' : 'Saved on this device'}
@@ -148,23 +152,25 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
           )}
 
           <div className="bg-slate-50 rounded-xl p-6 border border-slate-200 text-left space-y-3 text-xs text-slate-700">
-            <div className="flex justify-between border-b border-slate-200 pb-2">
-              <span className="text-slate-500 font-semibold">Service</span>
-              <span className="font-bold text-slate-900">{createdAppointment.serviceTitle}</span>
+            <div className="flex justify-between gap-4 border-b border-slate-200 pb-2">
+              <span className="text-slate-500 font-semibold shrink-0">Service:</span>
+              <span className="font-bold text-slate-900 text-right">{createdAppointment.serviceTitle}</span>
             </div>
-            <div className="flex justify-between border-b border-slate-200 pb-2">
+            {!samples && (<>
+            <div className="flex justify-between gap-4 border-b border-slate-200 pb-2">
               <span className="text-slate-500 font-semibold">Scheduled Date:</span>
               <span className="font-bold text-slate-900">{createdAppointment.preferredDate}</span>
             </div>
-            <div className="flex justify-between border-b border-slate-200 pb-2">
+            <div className="flex justify-between gap-4 border-b border-slate-200 pb-2">
               <span className="text-slate-500 font-semibold">Time Slot:</span>
-              <span className="font-bold text-slate-900">{createdAppointment.preferredTimeSlot}</span>
+              <span className="font-bold text-slate-900">{slotLabel(createdAppointment.preferredTimeSlot)}</span>
             </div>
-            <div className="flex justify-between border-b border-slate-200 pb-2">
+            </>)}
+            <div className="flex justify-between gap-4 border-b border-slate-200 pb-2">
               <span className="text-slate-500 font-semibold">Contact Email:</span>
               <span className="font-bold text-slate-900">{createdAppointment.clientEmail}</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-4">
               <span className="text-slate-500 font-semibold">Status:</span>
               <span className="inline-block px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-bold text-[10px] uppercase tracking-wider">
                 {createdAppointment.status}
@@ -188,11 +194,19 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               <span className="material-symbols-outlined text-base text-blue-700" aria-hidden="true">schedule</span>
               What happens next
             </div>
+            {samples ? (
+            <p className="text-xs text-slate-600 leading-relaxed">
+              We look at your business and email you your samples. There is no cost and no obligation. If you like
+              them, you get a written quote that lists every item and what it includes, and nothing is owed until
+              you have seen it and agreed to it.
+            </p>
+            ) : (
             <p className="text-xs text-slate-600 leading-relaxed">
               We'll reply within one business day to confirm the details. Once we understand exactly what you need,
               you'll get a written quote that itemizes every line and says plainly what it does and
               doesn't include. Nothing is owed until you've seen that and agreed to it.
             </p>
+            )}
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-100">
@@ -204,10 +218,10 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               View in My Appointments
             </button>
             <button
-              onClick={handleReset}
+              onClick={samples ? () => onTabChange && onTabChange('home') : handleReset}
               className="px-6 py-3.5 bg-slate-100 text-slate-700 font-body font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-slate-200 transition-all"
             >
-              Book another appointment
+              {samples ? 'Back to home' : 'Book another appointment'}
             </button>
           </div>
 
