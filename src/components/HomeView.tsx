@@ -120,7 +120,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="hero-stagger space-y-6">
             <div className="inline-flex items-center gap-3 text-orange-400">
               <span className="h-px w-8 bg-orange-400" />
-              <span className="font-body text-xs font-bold uppercase tracking-[0.22em]">Katy and Houston studio</span>
+              <span className="font-body text-xs font-bold uppercase tracking-[0.22em]">Meridian Custom Studio</span>
             </div>
 
             <h1 className="font-display font-black leading-[1.04] tracking-tight text-white text-[2.4rem] sm:text-5xl lg:text-[3.6rem]">
