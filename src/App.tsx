@@ -63,7 +63,7 @@ export default function App() {
     const url = new URL(window.location.href);
     const want = url.searchParams.get('book');
     if (want === null) return;
-    const services: ServiceCategory[] = ['web_design', 'app_design', 'dashboards', 'logo_brand', 'systems', 'tech_stack', 'full_package'];
+    const services: ServiceCategory[] = ['web_design', 'video_ads', 'live_cards', 'app_design', 'dashboards', 'logo_brand', 'systems', 'tech_stack', 'full_package'];
     if (services.includes(want as ServiceCategory)) setPreselectedService(want as ServiceCategory);
     setCurrentTab('booking');
     // Read once: left in the address, every refresh and every copied link reopened the form.
@@ -121,14 +121,29 @@ export default function App() {
 
   // Notes a booking starts with: the brief from the Services page scope builder.
   const [bookingNotes, setBookingNotes] = useState('');
+  // What the booking form is for: a call, or a request for free samples.
+  const [bookingPurpose, setBookingPurpose] = useState<'appointment' | 'samples'>('appointment');
   const handleQuickBookService = (serviceId: ServiceCategory, brief = '') => {
     setPreselectedService(serviceId);
     setBookingNotes(brief);
+    setBookingPurpose('appointment');
     rememberScroll();
     forgetProject();
     setCurrentTab('booking');
     trackPage('booking');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // "Get free samples" anywhere on the site: the same form, without a time to pick.
+  const handleRequestSamples = () => {
+    handleQuickBookService('web_design', '');
+    setBookingPurpose('samples');
+  };
+
+  // A section of the home page (Packages, How it works) from any page.
+  const handleGoToSection = (id: string) => {
+    if (currentTab !== 'home') handleTabChange('home');
+    window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), currentTab === 'home' ? 0 : 450);
   };
 
   // Bumped whenever a booking is made. The appointments portal keys off this so
@@ -235,6 +250,8 @@ export default function App() {
         onOpenBookModal={() => setIsBookModalOpen(true)}
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+        onRequestSamples={handleRequestSamples}
+        onGoToSection={handleGoToSection}
       />
 
       {/* Main View Area. The id is the skip link's target; tabIndex={-1} lets it
@@ -246,6 +263,8 @@ export default function App() {
             onTabChange={handleTabChange}
             onOpenBookModal={() => setIsBookModalOpen(true)}
             onViewService={handleViewService}
+            onBookService={handleQuickBookService}
+            onRequestSamples={handleRequestSamples}
           />
         )}
 
@@ -269,6 +288,8 @@ export default function App() {
 
         {currentTab === 'booking' && (
           <ConnectView
+            key={bookingPurpose}
+            purpose={bookingPurpose}
             onTabChange={handleTabChange}
             preselectedService={preselectedService}
             initialNotes={bookingNotes}
@@ -305,10 +326,11 @@ export default function App() {
         onTabChange={handleTabChange}
         onOpenBookModal={() => setIsBookModalOpen(true)}
         onOpenLegal={handleOpenLegal}
+        onRequestSamples={handleRequestSamples}
       />
 
       {/* Floating Bottom Navigation Bar for Mobile */}
-      <BottomNav currentTab={currentTab} onTabChange={handleTabChange} />
+      <BottomNav currentTab={currentTab} onTabChange={handleTabChange} onRequestSamples={handleRequestSamples} onGoToSection={handleGoToSection} />
 
       {/* All Interactive Modals & Drawers */}
       <Modals
@@ -319,6 +341,8 @@ export default function App() {
         isMobileMenuOpen={isMobileMenuOpen}
         onCloseMobileMenu={() => setIsMobileMenuOpen(false)}
         onTabChange={handleTabChange}
+        onRequestSamples={handleRequestSamples}
+        onGoToSection={handleGoToSection}
         onViewService={handleViewService}
         onOpenProject={handleOpenProject}
         onAppointmentCreated={handleAppointmentCreated}

@@ -9,6 +9,9 @@ interface HeaderProps {
   onOpenBookModal: () => void;
   onOpenSearch: () => void;
   onOpenMobileMenu: () => void;
+  onRequestSamples: () => void;
+  /** Scroll to a section of the home page, e.g. 'packages'. */
+  onGoToSection: (id: string) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -16,8 +19,16 @@ export const Header: React.FC<HeaderProps> = ({
   onTabChange,
   onOpenBookModal,
   onOpenSearch,
-  onOpenMobileMenu
+  onOpenMobileMenu,
+  onRequestSamples,
+  onGoToSection
 }) => {
+  const navClass = (active: boolean) =>
+    `font-body text-xs font-bold uppercase tracking-widest py-1 transition-colors relative ${
+      active
+        ? 'text-[#0f172a] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#0f172a]'
+        : 'text-slate-600 hover:text-[#0f172a]'
+    }`;
   return (
     <header className="fixed top-0 w-full z-50 bg-[#f8fafc]/90 backdrop-blur-md border-b border-slate-200/80 h-16 transition-all shadow-xs safe-x">
       <div className="flex items-center justify-between px-4 md:px-8 h-full w-full max-w-[1440px] mx-auto">
@@ -41,50 +52,10 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Desktop Nav Links */}
           <nav className="hidden md:flex items-center gap-5 lg:gap-7 ml-4">
-            <button
-              onClick={() => onTabChange('home')}
-              aria-current={currentTab === 'home' ? 'page' : undefined}
-              className={`font-body text-xs font-bold uppercase tracking-widest py-1 transition-colors relative ${
-                currentTab === 'home'
-                  ? 'text-[#0f172a] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#0f172a]'
-                  : 'text-slate-600 hover:text-[#0f172a]'
-              }`}
-            >
-              Home
-            </button>
-            <button
-              onClick={() => onTabChange('services')}
-              aria-current={currentTab === 'services' ? 'page' : undefined}
-              className={`font-body text-xs font-bold uppercase tracking-widest py-1 transition-colors relative ${
-                currentTab === 'services'
-                  ? 'text-[#0f172a] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#0f172a]'
-                  : 'text-slate-600 hover:text-[#0f172a]'
-              }`}
-            >
-              Services
-            </button>
-            <button
-              onClick={() => onTabChange('portfolio')}
-              aria-current={currentTab === 'portfolio' ? 'page' : undefined}
-              className={`font-body text-xs font-bold uppercase tracking-widest py-1 transition-colors relative ${
-                currentTab === 'portfolio'
-                  ? 'text-[#0f172a] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#0f172a]'
-                  : 'text-slate-600 hover:text-[#0f172a]'
-              }`}
-            >
-              Portfolio
-            </button>
-            <button
-              onClick={() => onTabChange('appointments')}
-              aria-current={currentTab === 'appointments' ? 'page' : undefined}
-              className={`font-body text-xs font-bold uppercase tracking-widest py-1 transition-colors relative ${
-                currentTab === 'appointments'
-                  ? 'text-[#0f172a] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#0f172a]'
-                  : 'text-slate-600 hover:text-[#0f172a]'
-              }`}
-            >
-              My Appointments
-            </button>
+            <button onClick={() => onTabChange('home')} aria-current={currentTab === 'home' ? 'page' : undefined} className={navClass(currentTab === 'home')}>Home</button>
+            <button onClick={() => onTabChange('services')} aria-current={currentTab === 'services' ? 'page' : undefined} className={navClass(currentTab === 'services')}>Services</button>
+            <button onClick={() => onGoToSection('packages')} className={navClass(false)}>Packages</button>
+            <button onClick={() => onTabChange('portfolio')} aria-current={currentTab === 'portfolio' ? 'page' : undefined} className={navClass(currentTab === 'portfolio')}>Work</button>
           </nav>
         </div>
 
@@ -102,11 +73,11 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           <button
-            onClick={onOpenBookModal}
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-[#0f172a] text-white text-xs font-bold uppercase tracking-wider rounded-md hover:bg-slate-800 active:scale-[0.98] transition-all shadow-sm"
+            onClick={onRequestSamples}
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider rounded-md hover:bg-blue-500 active:scale-[0.98] transition-all shadow-sm"
           >
-            <span className="material-symbols-outlined text-base" aria-hidden="true">calendar_month</span>
-            Book Appointment
+            <span className="material-symbols-outlined text-base" aria-hidden="true">auto_awesome</span>
+            Get free samples
           </button>
         </div>
       </div>

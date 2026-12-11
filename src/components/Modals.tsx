@@ -16,6 +16,9 @@ interface ModalsProps {
   isMobileMenuOpen: boolean;
   onCloseMobileMenu: () => void;
   onTabChange: (tab: TabType) => void;
+  onRequestSamples: () => void;
+  /** Scroll to a section of the home page, e.g. 'packages'. */
+  onGoToSection: (id: string) => void;
   /** Open the Services page on one service. */
   onViewService: (service: ServiceCategory) => void;
   /** Open the Portfolio with one piece's panel. */
@@ -31,6 +34,8 @@ export const Modals: React.FC<ModalsProps> = ({
   isMobileMenuOpen,
   onCloseMobileMenu,
   onTabChange,
+  onRequestSamples,
+  onGoToSection,
   onViewService,
   onOpenProject,
   onAppointmentCreated
@@ -399,17 +404,18 @@ export const Modals: React.FC<ModalsProps> = ({
 
               <nav className="space-y-1">
                 {[
-                  { tab: 'home', label: 'Home', icon: 'home' },
-                  { tab: 'services', label: 'Services', icon: 'grid_view' },
-                  { tab: 'portfolio', label: 'Portfolio', icon: 'palette' },
-                  { tab: 'booking', label: 'Book Appointment', icon: 'event' },
-                  { tab: 'appointments', label: 'My Appointments', icon: 'dashboard' }
+                  { key: 'home', label: 'Home', icon: 'home', go: () => onTabChange('home') },
+                  { key: 'services', label: 'Services', icon: 'grid_view', go: () => onTabChange('services') },
+                  { key: 'packages', label: 'Packages and monthly plans', icon: 'sell', go: () => onGoToSection('packages') },
+                  { key: 'portfolio', label: 'Work', icon: 'palette', go: () => onTabChange('portfolio') },
+                  { key: 'booking', label: 'Book a call', icon: 'event', go: () => onTabChange('booking') },
+                  { key: 'appointments', label: 'My appointments', icon: 'dashboard', go: () => onTabChange('appointments') }
                 ].map((nav) => (
                   <button
-                    key={nav.tab}
+                    key={nav.key}
                     onClick={() => {
-                      onTabChange(nav.tab as TabType);
                       onCloseMobileMenu();
+                      nav.go();
                     }}
                     className="w-full text-left px-4 py-3 rounded-xl font-body font-bold text-xs hover:bg-slate-100 flex items-center justify-between text-slate-800"
                   >
@@ -427,11 +433,11 @@ export const Modals: React.FC<ModalsProps> = ({
               <button
                 onClick={() => {
                   onCloseMobileMenu();
-                  onTabChange('booking');
+                  onRequestSamples();
                 }}
-                className="w-full bg-[#0f172a] text-white py-3 font-body font-bold text-xs uppercase tracking-widest rounded-lg"
+                className="w-full bg-blue-600 text-white py-3 font-body font-bold text-xs uppercase tracking-widest rounded-lg"
               >
-                Book Appointment
+                Get free samples
               </button>
             </div>
           </div>

@@ -1,6 +1,6 @@
 export type TabType = 'home' | 'services' | 'portfolio' | 'booking' | 'bucket' | 'appointments' | 'owner_invoice' | 'legal';
 
-export type ServiceCategory = 'web_design' | 'app_design' | 'dashboards' | 'logo_brand' | 'systems' | 'tech_stack' | 'full_package';
+export type ServiceCategory = 'web_design' | 'video_ads' | 'live_cards' | 'app_design' | 'dashboards' | 'logo_brand' | 'systems' | 'tech_stack' | 'full_package';
 
 export interface InvoiceLineItem {
   id: string;

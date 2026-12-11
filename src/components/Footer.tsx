@@ -11,9 +11,10 @@ interface FooterProps {
   onOpenBookModal: () => void;
   /** Opens the legal page at one of its two documents. */
   onOpenLegal: (doc: 'privacy' | 'terms') => void;
+  onRequestSamples: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onTabChange, onOpenBookModal, onOpenLegal }) => {
+export const Footer: React.FC<FooterProps> = ({ onTabChange, onOpenBookModal, onOpenLegal, onRequestSamples }) => {
   // The studio login is always reachable. An earlier version hid it whenever no
   // passcode was configured, on the theory that a gate nobody can pass should
   // not be advertised — but the effect was that the owner shipped the site and
@@ -29,7 +30,7 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange, onOpenBookModal, on
             <MeridianLogo size={36} lightText subtext="INTERFACE" />
           </div>
           <p className="text-slate-300 text-xs max-w-sm pt-1">
-            Websites, apps, dashboards and brands for growing businesses
+            Websites, video ads and live digital cards for local businesses in Katy and Houston
           </p>
           <div className="text-xs text-slate-300 font-semibold pt-1 flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1">
             <a href="https://meridianinterface.com" className="inline-flex items-center gap-1.5 py-1 hover:text-white transition-colors">
@@ -88,13 +89,13 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange, onOpenBookModal, on
             Services
           </button>
           <button onClick={() => onTabChange('portfolio')} className="py-1 hover:text-white transition-colors relative before:absolute before:content-[''] before:-inset-y-1.5 before:-inset-x-2">
-            Portfolio
+            Work
           </button>
           <button onClick={() => onTabChange('booking')} className="py-1 hover:text-white transition-colors relative before:absolute before:content-[''] before:-inset-y-1.5 before:-inset-x-2">
-            Book Appointment
+            Book a call
           </button>
           <button onClick={() => onTabChange('appointments')} className="py-1 hover:text-white transition-colors relative before:absolute before:content-[''] before:-inset-y-1.5 before:-inset-x-2">
-            My Appointments
+            My appointments
           </button>
           {/* A visitor hands over a name, an email and a phone number on the
               booking form. Where that goes has to be reachable from every page,
@@ -109,10 +110,10 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange, onOpenBookModal, on
 
         <div className="text-center md:text-right space-y-2">
           <button
-            onClick={onOpenBookModal}
+            onClick={onRequestSamples}
             className="px-5 py-2.5 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-blue-500 transition-all shadow-sm"
           >
-            Book Appointment
+            Get free samples
           </button>
           <div className="flex flex-col items-center md:items-end gap-1.5 pt-1">
             <span className="font-body text-xs text-slate-400">

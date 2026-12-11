@@ -34,6 +34,10 @@ export const HOTLINK_IMAGES = {
   // Fog City Roasters is the studio's brand-identity work: the wordmark and
   // the packaging line. It replaced a rendered stationery scene on 2 Oct.
   logoDesign: '/images/portfolio/fog-city-roasters.jpg',
+  // The studio's own work for the two products local businesses buy most:
+  // the Meridian commercial's poster frame, and Otis's own live card.
+  videoAds: '/card/video/card-d.jpg',
+  liveCards: '/card/share-card.jpg',
   fullPackage: '/images/portfolio/meridian-crm.jpg',
 };
 
@@ -54,8 +58,8 @@ export const SERVICES: ServiceDetail[] = [
     ],
     duration: '1 - 3 Weeks',
     icon: 'language',
-    summary: 'Fast websites that look right on every phone and help customers find you on Google',
-    description: 'We build websites that look great, load fast and turn visitors into customers. Anything from a single landing page to a full business portal.',
+    summary: 'A website that looks sharp on every phone, with your number and a way to book or ask for a quote on every screen',
+    description: 'We build websites for local businesses that load fast, show your work in big clear photos and make it easy to call, book or ask for a quote. Anything from a single page to a full site with online orders.',
     features: [
       'Custom design that works on every screen',
       'Fast loading and set up for Google',
@@ -66,22 +70,40 @@ export const SERVICES: ServiceDetail[] = [
     image: HOTLINK_IMAGES.webDesign
   },
   {
-    id: 'app_design',
-    title: 'Mobile App Design & Development',
-    categoryName: 'iOS & Android Apps',
-    explainerId: 'exp_bundle_enterprise',
-    duration: '2 - 4 Weeks',
-    icon: 'phone_iphone',
-    summary: 'iPhone and Android apps that are simple to use and look sharp',
-    description: 'We turn your app idea into a working iPhone and Android app. You see the screens and a clickable prototype first, then we build it and publish it to the app stores.',
+    id: 'video_ads',
+    title: 'Video Ads for Social Media',
+    categoryName: 'Video Ads',
+    explainerId: 'exp_video_ad',
+    duration: '3 - 7 Days',
+    icon: 'movie',
+    summary: 'Short video ads made from your own photos and brand, ready for Instagram, Facebook, TikTok and YouTube',
+    description: 'Short video ads that stop the scroll and send people to you. Built from your own photos, logo and words, set to licensed music that fits your trade, and delivered in every shape each app needs.',
     features: [
-      'iPhone and Android screen design',
-      'A clickable prototype before we build',
-      'One app for both iPhone and Android',
-      'Sign in and push notifications',
-      'Published to the App Store and Google Play'
+      'Made from your own photos, logo and colors',
+      'Licensed music that fits your business',
+      'Every social shape: Reels and TikTok, feed, square and YouTube',
+      'Your phone number and one clear call to action',
+      'New ads each month on a monthly plan'
     ],
-    image: HOTLINK_IMAGES.appDesign
+    image: HOTLINK_IMAGES.videoAds
+  },
+  {
+    id: 'live_cards',
+    title: 'Live Digital Business Cards',
+    categoryName: 'Live Digital Cards',
+    explainerId: null,
+    duration: '2 - 5 Days',
+    icon: 'contactless',
+    summary: 'A business card that opens on any phone with your video ad playing and one-tap call, book, map and save buttons',
+    description: 'A live business card page that opens from a link, a text or a QR code. Your video ad plays on it, and customers can call, email, book, get directions, follow you or save your contact in one tap.',
+    features: [
+      'Your video ad playing on the card',
+      'One tap to call, email, book, map or save your contact',
+      'Your social pages and reviews',
+      'A QR code for your counter, truck or flyers',
+      'Update it any time without reprinting'
+    ],
+    image: HOTLINK_IMAGES.liveCards
   },
   {
     id: 'dashboards',
@@ -100,6 +122,24 @@ export const SERVICES: ServiceDetail[] = [
       'Live data from your tools'
     ],
     image: HOTLINK_IMAGES.dashboardDesign
+  },
+  {
+    id: 'app_design',
+    title: 'Mobile App Design & Development',
+    categoryName: 'iOS & Android Apps',
+    explainerId: 'exp_bundle_enterprise',
+    duration: '2 - 4 Weeks',
+    icon: 'phone_iphone',
+    summary: 'iPhone and Android apps that are simple to use and look sharp',
+    description: 'We turn your app idea into a working iPhone and Android app. You see the screens and a clickable prototype first, then we build it and publish it to the app stores.',
+    features: [
+      'iPhone and Android screen design',
+      'A clickable prototype before we build',
+      'One app for both iPhone and Android',
+      'Sign in and push notifications',
+      'Published to the App Store and Google Play'
+    ],
+    image: HOTLINK_IMAGES.appDesign
   },
   {
     id: 'tech_stack',

@@ -1,14 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { TabType, ServiceCategory } from '../types';
-import { SERVICES, PORTFOLIO } from '../data/mockData';
+import { PORTFOLIO } from '../data/mockData';
+import { PACKAGES, MONTHLY_PLANS, type Offer } from '../data/offers';
+import { BRAND_AD } from '../lib/reel';
+import { shouldStayStill } from '../lib/stillness';
 import { useImageOverrides, resolveImage } from '../lib/imageStore';
-import { HeroBackdrop } from './HeroBackdrop';
-import { HeroLaptopFilm } from './HeroLaptopFilm';
-import { HeroSoundButton } from './HeroSoundButton';
 import { ImageWithFallback } from './ImageWithFallback';
-import { StackPlannerFeature } from './StackPlannerFeature';
 import { Lightbox, type LightboxItem } from './Lightbox';
-import { StudioReelCard } from './StudioReelCard';
 import { SaveToListButton } from './SaveToListButton';
 import { demoLinkProps, isExternalDemo } from '../lib/demoLink';
 import { ConceptModal } from './ConceptModal';
@@ -18,25 +16,22 @@ interface HomeViewProps {
   onOpenBookModal: () => void;
   /** Open the Services page on this service. */
   onViewService: (serviceId: ServiceCategory) => void;
+  /** Open the booking form on this service, with these notes already filled in. */
+  onBookService: (serviceId: ServiceCategory, notes?: string) => void;
+  /** Open the free samples request form. */
+  onRequestSamples: () => void;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({
   onTabChange,
   onOpenBookModal,
-  onViewService
+  onViewService,
+  onBookService,
+  onRequestSamples
 }) => {
   const [concept, setConcept] = useState<typeof PORTFOLIO[number] | null>(null);
   const [autoPlay, setAutoPlay] = useState(false);
   const openConcept = (item: typeof PORTFOLIO[number], play = false) => { setAutoPlay(play); setConcept(item); };
-  // lg and up: the laptop film stands on the backdrop; below lg it sits in the page.
-  const [wideHero, setWideHero] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches);
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const update = () => setWideHero(mq.matches);
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
-
   // Re-render when the owner updates any managed image from the Photo Control portal.
   useImageOverrides();
 
@@ -77,82 +72,237 @@ export const HomeView: React.FC<HomeViewProps> = ({
     if (items.length) setZoom({ items, index: 0 });
   };
 
+  const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const priceLine = (offer: Offer, monthly: boolean) =>
+    offer.price ? (monthly ? `${offer.price} a month` : `From ${offer.price}`) : 'Price on your quote';
+
+  const STEPS = [
+    { icon: 'auto_awesome', title: 'Free samples', text: 'We build samples for your business first: a website, a video ad or a live card, so you see it before you pay anything.' },
+    { icon: 'description', title: 'Your quote', text: 'Pick what you like. You get a written quote that lists every item and what it includes.' },
+    { icon: 'payments', title: 'Deposit', text: 'A deposit starts the work. Pay with Venmo or Cash App; the details come with your quote.' },
+    { icon: 'draw', title: 'Build and review', text: 'We finish your website, ads and card. You review them and ask for changes.' },
+    { icon: 'rocket_launch', title: 'Launch and grow', text: 'You approve, pay the balance and go live. A monthly plan keeps it fresh.' },
+  ];
+
+  const FAQ = [
+    {
+      q: 'What are the free samples?',
+      a: 'We look at your business and build real samples for you: a website made from your own photos if your site needs one, a short video ad and a live digital card. They carry a SAMPLE mark until you buy. There is no cost and no obligation.',
+    },
+    {
+      q: 'How much will it cost?',
+      a: 'Every job gets a written quote that lists each item and what it does and does not include. You see the full price before anything is owed, and a deposit starts the work.',
+    },
+    {
+      q: 'Do you have monthly plans?',
+      a: 'Yes. A care plan keeps your website and card up to date, Ad of the month brings you new video ads every month, and a website subscription spreads the cost of a new site over monthly payments.',
+    },
+    {
+      q: 'How do I pay?',
+      a: 'By Venmo or Cash App for now. The payment details and QR codes come with your quote, and you put your business name and quote number in the payment note.',
+    },
+    {
+      q: 'How long does it take?',
+      a: 'Video ads and live cards usually take a few days. Websites take 1 to 3 weeks, and dashboards and apps longer. Your quote gives the timeline for your project.',
+    },
+    {
+      q: 'Do I own what you build?',
+      a: 'Yes. Once it is paid for, you get the files and the rights to everything we make for you.',
+    },
+  ];
+
   return (
     <main className="pt-16 pb-24 md:pb-16 animate-fadeIn bg-slate-50">
-      {/* Hero Section */}
-      <section className="relative min-h-[80vh] flex flex-col justify-center px-4 md:px-12 py-16 lg:py-20 overflow-hidden bg-[#0f172a] border-b border-slate-800">
-        {/* The navy ground, and on wide screens the laptop film standing on it. */}
-        <HeroBackdrop />
-
-        <div className="relative z-10 max-w-[1280px] mx-auto w-full grid gap-10 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] items-center">
-          <div className="hero-stagger space-y-7">
-            {/* Eyebrow — thin rule + label. The header already carries the name,
-                so the hero does not say "Meridian Interface" a second time. */}
+      {/* Hero: what Meridian sells, to whom, and the two things to do next. */}
+      <section className="relative px-4 md:px-12 py-14 lg:py-20 overflow-hidden bg-[#0f172a] border-b border-slate-800">
+        <div className="relative z-10 max-w-[1280px] mx-auto w-full grid gap-10 lg:gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-center">
+          <div className="hero-stagger space-y-6">
             <div className="inline-flex items-center gap-3 text-orange-400">
               <span className="h-px w-8 bg-orange-400" />
-              <span className="font-body text-xs font-bold uppercase tracking-[0.22em]">
-                Design &amp; development studio
-              </span>
+              <span className="font-body text-xs font-bold uppercase tracking-[0.22em]">Katy and Houston studio</span>
             </div>
 
-            {/* The same two lines the studio reel closes on, so the film and the
-                front door say one thing. The soft dark halo on wide screens keeps
-                every letter clear if the laptop film ever reaches the line ends. */}
-            <h1 className="font-display font-black leading-[1.04] tracking-tight text-white text-[2.5rem] sm:text-5xl lg:text-[3.4rem] xl:text-[4rem] lg:[text-shadow:0_2px_18px_rgba(4,7,14,0.85)]">
-              Websites, apps and AI&nbsp;systems
-              {/* Blue fading into orange, the homepage's third color. A gradient on text cannot carry
-                  the h1's text-shadow (it shows through the clear letters), so this line uses a drop shadow. */}
-              <span className="block mt-1 bg-gradient-to-r from-blue-500 from-30% to-orange-400 to-85% bg-clip-text text-transparent [text-shadow:none] lg:drop-shadow-[0_2px_10px_rgba(4,7,14,0.8)]">We put the future in your&nbsp;hands</span>
+            <h1 className="font-display font-black leading-[1.04] tracking-tight text-white text-[2.4rem] sm:text-5xl lg:text-[3.6rem]">
+              Websites, video ads and live digital cards
+              <span className="block mt-1 bg-gradient-to-r from-blue-500 from-30% to-orange-400 to-85% bg-clip-text text-transparent">that bring customers to you</span>
             </h1>
 
-            <p className="font-body text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed lg:[text-shadow:0_2px_18px_rgba(4,7,14,0.85)]">
-              Your brand, website, app and dashboard, all from one studio, plus the AI that follows up
-              with customers while you work. Every project starts with a one on one appointment.
+            <p className="font-body text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
+              We build it for your business first, free, so you see your new website, video ad and
+              live card before you pay. Then pick a package, and stay current with a monthly plan.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 pt-1">
               <button
-                onClick={() => onTabChange('booking')}
-                className="w-full sm:w-auto px-7 py-4 bg-blue-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg text-center hover:bg-blue-500 active:scale-[0.98] transition-all shadow-lg shadow-blue-950/40 flex items-center justify-center gap-2"
+                type="button"
+                onClick={onRequestSamples}
+                className="w-full sm:w-auto px-7 py-4 bg-blue-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-blue-500 active:scale-[0.98] transition-all shadow-lg shadow-blue-950/40 flex items-center justify-center gap-2"
               >
-                <span className="material-symbols-outlined text-lg" aria-hidden="true">calendar_month</span>
-                Book an appointment
+                <span className="material-symbols-outlined text-lg" aria-hidden="true">auto_awesome</span>
+                Get free samples
               </button>
               <button
-                onClick={() => onTabChange('portfolio')}
-                className="group w-full sm:w-auto px-7 py-4 bg-transparent border border-slate-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg text-center hover:bg-white/5 hover:border-slate-400 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                type="button"
+                onClick={() => goTo('packages')}
+                className="group w-full sm:w-auto px-7 py-4 bg-transparent border border-slate-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-white/5 hover:border-slate-400 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
               >
-                Try the working demos
-                <span className="material-symbols-outlined text-lg transition-transform group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
+                See packages
+                <span className="material-symbols-outlined text-lg transition-transform group-hover:translate-y-0.5" aria-hidden="true">arrow_downward</span>
               </button>
             </div>
+
+            <p className="font-body text-sm text-slate-400">
+              Or call <a href="tel:+12818829198" className="text-white font-semibold whitespace-nowrap hover:underline">281-882-9198</a>
+            </p>
           </div>
 
-          {/* The laptop film. Wide screens stand it on the backdrop, centred on this
-              grid's right-hand column (HeroBackdrop); smaller ones show it here.
-              The negative margins take up the empty navy the film carries above
-              and below the laptop, so it sits close under the buttons. */}
-          {!wideHero && <HeroLaptopFilm size="small" className="relative mx-auto w-full max-w-[26rem] sm:max-w-[30rem] -mt-14 -mb-10" />}
+          <PhoneFilm
+            src="/card/video/card-d.mp4"
+            poster="/images/hero/commercial-poster.jpg"
+            label="Meridian Interface commercial: websites, video ads and digital cards"
+            className="mx-auto w-full max-w-[19rem] lg:max-w-[21rem]"
+            aspect="aspect-[4/5]"
+          />
+        </div>
+      </section>
+
+      {/* The three products, each shown working. */}
+      <section id="products" className="mt-16 px-4 md:px-12 max-w-[1280px] mx-auto space-y-8 scroll-mt-20">
+        <div className="max-w-2xl space-y-2">
+          <p className="font-body text-xs font-bold uppercase tracking-widest text-orange-700">What we make</p>
+          <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">Three things that work together</h2>
+          <p className="font-body text-base text-slate-600 leading-relaxed">
+            Your website, your video ads and your live card share one look, so customers know it is you wherever they find you.
+          </p>
         </div>
 
-        {/* The film's sound switch, in the hero's lower right corner. */}
-        <HeroSoundButton className="absolute z-20 right-4 bottom-4 md:right-12 lg:bottom-6" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <ProductCard
+            icon="language"
+            title="Websites"
+            text="Big clear photos of your work, and your number and a way to book or ask for a quote on every screen."
+            media={<PhoneFilm src="/video/big-boy-subs-social.mp4" poster="/images/portfolio/big-boy-subs.jpg" label="A restaurant website we built, scrolling on a phone" aspect="aspect-[9/16]" className="w-[58%] mx-auto" />}
+            action={{ label: 'See websites', onClick: () => onViewService('web_design') }}
+          />
+          <ProductCard
+            icon="movie"
+            title="Video ads"
+            text="Short ads made from your own photos and brand, set to music that fits your trade, ready for every social app."
+            media={<PhoneFilm src={BRAND_AD.local} poster={BRAND_AD.poster} label="A Meridian video ad" aspect="aspect-video" className="w-full self-center" frameless />}
+            action={{ label: 'See video ads', onClick: () => onViewService('video_ads') }}
+          />
+          <ProductCard
+            icon="contactless"
+            title="Live digital cards"
+            text="A card that opens on any phone with your ad playing, and one tap to call, book, get directions or save your contact."
+            media={<img src="/card/share-card.jpg" alt="Otis Williams's live digital business card" className="w-full rounded-lg border border-slate-200 self-center" loading="lazy" />}
+            action={{ label: 'Open my live card', href: '/card/' }}
+          />
+        </div>
+      </section>
+
+      {/* Packages. Prices are Otis's to set; until then each says "Price on your quote". */}
+      <section id="packages" className="mt-20 px-4 md:px-12 max-w-[1280px] mx-auto space-y-8 scroll-mt-20">
+        <div className="max-w-2xl space-y-2">
+          <p className="font-body text-xs font-bold uppercase tracking-widest text-orange-700">Packages</p>
+          <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">Choose what fits your business</h2>
+          <p className="font-body text-base text-slate-600 leading-relaxed">
+            Start with free samples, or choose a package and we will send your written quote.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          {PACKAGES.map((p) => (
+            <OfferCard
+              key={p.id}
+              offer={p}
+              price={priceLine(p, false)}
+              cta={`Choose ${p.name}`}
+              onChoose={() => onBookService(p.service, `Package: ${p.name}`)}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Monthly plans: how a client stays with Meridian after the first job. */}
+      <section id="plans" className="mt-16 px-4 md:px-12 max-w-[1280px] mx-auto scroll-mt-20">
+        <div className="bg-[#0f172a] rounded-2xl px-5 py-8 md:px-10 md:py-10 space-y-6">
+          <div className="max-w-2xl space-y-2">
+            <p className="font-body text-xs font-bold uppercase tracking-widest text-orange-400">Monthly plans</p>
+            <h2 className="font-display font-bold text-2xl md:text-3xl text-white">Stay fresh after launch</h2>
+            <p className="font-body text-base text-slate-300 leading-relaxed">
+              Add a monthly plan to any package, so your website, ads and card keep working for you.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {MONTHLY_PLANS.map((p) => (
+              <div key={p.id} className="rounded-xl bg-white/5 border border-white/10 p-5 flex flex-col gap-3">
+                <div>
+                  <h3 className="font-display font-bold text-lg text-white">{p.name}</h3>
+                  <p className="font-body text-sm text-slate-300 mt-1">{p.forWho}</p>
+                </div>
+                <p className="font-display font-black text-xl text-white">{priceLine(p, true)}</p>
+                <ul className="space-y-1.5 font-body text-sm text-slate-200 flex-1">
+                  {p.items.map((it) => (
+                    <li key={it} className="flex gap-2"><span className="material-symbols-outlined text-base text-blue-400 mt-0.5" aria-hidden="true">check</span>{it}</li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  onClick={() => onBookService(p.service, `Monthly plan: ${p.name}`)}
+                  className="mt-1 w-full py-3 rounded-lg bg-white text-[#0f172a] font-body font-bold text-xs uppercase tracking-widest hover:bg-slate-200 transition-colors"
+                >
+                  Ask about {p.name}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How a job runs, start to finish. */}
+      <section id="how" className="mt-20 px-4 md:px-12 max-w-[1280px] mx-auto space-y-8 scroll-mt-20">
+        <div className="max-w-2xl space-y-2">
+          <p className="font-body text-xs font-bold uppercase tracking-widest text-orange-700">How it works</p>
+          <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">See it first, then decide</h2>
+        </div>
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex gap-3 sm:block sm:space-y-2">
+              <div className="flex items-center gap-2 text-[#0f172a] shrink-0">
+                <span className="w-7 h-7 rounded-full bg-[#0f172a] text-white grid place-items-center font-body font-bold text-xs">{i + 1}</span>
+                <span className="material-symbols-outlined text-xl text-blue-600 max-sm:hidden" aria-hidden="true">{s.icon}</span>
+              </div>
+              <div className="space-y-1">
+                <h3 className="font-display font-bold text-base text-slate-900">{s.title}</h3>
+                <p className="font-body text-sm text-slate-600 leading-relaxed">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 bg-white border border-slate-200 rounded-xl p-5">
+          <span className="material-symbols-outlined text-3xl text-blue-600" aria-hidden="true">account_balance_wallet</span>
+          <p className="font-body text-sm md:text-base text-slate-700 leading-relaxed">
+            <b className="text-slate-900">How to pay:</b> Venmo or Cash App. The payment details and QR codes come with your quote,
+            so you always pay the exact amount you agreed to.
+          </p>
+        </div>
       </section>
 
       {/* Portfolio Showcase Grid (Selected Works) */}
-      <section className="mt-20 px-4 md:px-12 max-w-[1440px] mx-auto space-y-8">
+      <section id="bigger" className="mt-20 px-4 md:px-12 max-w-[1440px] mx-auto space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-xl">
             <p className="font-body text-xs font-bold uppercase tracking-widest text-orange-700">
-              Working demos
+              Bigger projects
             </p>
             <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">
-              See what we build before you ask
+              Dashboards, CRM and custom apps
             </h2>
-            <p className="font-body text-sm text-slate-500 leading-relaxed">
-              Three of our working demos. Each one is real, so click in and try it.
-              Save the ones close to what you need and send them to us. Yours gets
-              built around your business, your size and your colors.
+            <p className="font-body text-sm text-slate-600 leading-relaxed">
+              When your business needs more than a website, we build the system behind it.
+              These are working demos, so click in and try them. Yours is built around
+              your business, your size and your colors.
             </p>
           </div>
 
@@ -167,7 +317,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* On a phone one demo shows here; "See all projects" opens the rest. */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-md:[&>*:nth-child(n+2)]:hidden">
           {featured.map((item) => (
             <div
               key={item.id}
@@ -301,142 +452,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
         />
       </section>
 
-      {/* Services Showcase Section */}
-      <section className="mt-16 px-4 md:px-12 max-w-[1440px] mx-auto space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-1">
-            <p className="font-body text-xs font-bold uppercase tracking-widest text-slate-500">
-              What we do
-            </p>
-            <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">
-              What we design and build
-            </h2>
-          </div>
-          <button
-            onClick={() => onTabChange('services')}
-            className="text-xs font-bold text-[#0f172a] hover:underline uppercase tracking-wider flex items-center gap-1"
-          >
-            Explore All Services <span className="material-symbols-outlined text-sm" aria-hidden="true">chevron_right</span>
-          </button>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SERVICES.map((service) => (
-            <div
-              key={service.id}
-              className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
-            >
-              <div>
-                <div className="h-48 relative overflow-hidden bg-slate-900">
-                  <ImageWithFallback
-                  frame
-                    src={service.image}
-                    alt={service.title}
-                    icon={service.icon}
-                    label={service.categoryName}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
-                  />
-                </div>
-
-                <div className="p-6 space-y-3">
-                  <div className="flex items-center gap-2 text-slate-500 text-xs font-bold uppercase tracking-wider">
-                    <span className="material-symbols-outlined text-base text-[#0f172a]" aria-hidden="true">{service.icon}</span>
-                    {service.categoryName}
-                  </div>
-                  <h3 className="font-display font-bold text-lg text-slate-900 group-hover:text-blue-600 transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="font-body text-xs text-slate-600 leading-relaxed line-clamp-3">
-                    {service.summary}
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-6 pt-0">
-                {/* Opens this service on the Services page. It used to be a
-                    sixth identical "Book appointment" button in one row. */}
-                <button
-                  type="button"
-                  onClick={() => onViewService(service.id)}
-                  aria-label={`See ${service.title}`}
-                  className="w-full py-2.5 bg-slate-100 text-slate-900 font-body font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-[#0f172a] hover:text-white transition-all flex items-center justify-center gap-1.5"
-                >
-                  See this service
-                  <span className="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
-                </button>
-              </div>
-            </div>
-          ))}
-
-          {/* Six services leave two empty cells on a large screen. The reel
-              closes the row, and says in half a minute what the cards above
-              describe in words. */}
-          <StudioReelCard onTabChange={onTabChange} />
-        </div>
-      </section>
-
-      {/* How we work, in one line. The full version is the 4-step process on
-          the Services page; this used to be a second version of it with its
-          own wording, and a third sat in the Services sidebar. */}
-      <section className="mt-16 px-4 md:px-12 max-w-[1440px] mx-auto">
-        <div className="bg-[#0f172a] text-white rounded-2xl px-6 py-6 md:px-10 md:py-7 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
-          <p className="font-body text-sm md:text-base text-slate-200 leading-relaxed">
-            <span className="block font-display font-bold text-white">Every project follows four steps</span>
-            We meet, you review the design, we build it, and we launch and stay on for support
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              onTabChange('services');
-              window.setTimeout(() => document.getElementById('process')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 450);
-            }}
-            className="self-start md:self-auto inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-orange-400 hover:text-white whitespace-nowrap"
-          >
-            How we work
-            <span className="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
-          </button>
-        </div>
-      </section>
-
-      {/* The Stack Planner is the deepest thing on this page and the least
-          urgent for a first-time visitor, so it sits last: for someone still
-          reading after the demos, the services and the scheduler. */}
-      <StackPlannerFeature onTabChange={onTabChange} />
-
-      {/* Questions people ask before they book. Every answer restates something
-          the site already commits to elsewhere (the quote on the booking page,
-          the 4-step process on Services, timelines on the service cards), so
-          it cannot drift into promising more than the studio does. Ownership is
-          stated here and nowhere else on the page. Native
-          details/summary: keyboard and screen-reader support for free, no JS. */}
-      <section id="faq" className="mt-20 px-4 md:px-12 max-w-3xl mx-auto space-y-6">
+      {/* Questions people ask before they choose. Native details/summary. */}
+      <section id="faq" className="mt-20 px-4 md:px-12 max-w-3xl mx-auto space-y-6 scroll-mt-20">
         <div className="text-center space-y-2">
           <span className="font-body text-xs font-bold uppercase tracking-[0.2em] text-orange-700">Questions</span>
-          <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">Before you book</h2>
+          <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">Before you start</h2>
         </div>
         <div className="divide-y divide-slate-200 border-y border-slate-200">
-          {[
-            {
-              q: 'How much will my project cost?',
-              a: 'Every project gets a written quote that itemizes each line and says what it does and does not include. We write it after we understand what you need, because a price given before that is a guess. Nothing is owed until you have seen the quote and agreed to it.',
-            },
-            {
-              q: 'How long does it take?',
-              a: 'A logo and visual identity takes 3 to 7 days. Websites and dashboards usually take 1 to 3 weeks, and mobile apps 2 to 4 weeks. Your quote gives the timeline for your project.',
-            },
-            {
-              q: 'Do I own what you build?',
-              a: 'Yes. You receive the source files and full rights to everything we make for you.',
-            },
-            {
-              q: 'Are the portfolio pieces client projects?',
-              a: 'No. They are working demos we built to show what we can make, and you can open and use every one. Your project is designed around your business, your brief and your brand.',
-            },
-            {
-              q: 'What happens after I book?',
-              a: 'Once we confirm a time, we go through your goals and any examples you like on the call, then send a written proposal and quote',
-            },
-          ].map((item) => (
+          {FAQ.map((item) => (
             <details key={item.q} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display font-bold text-base md:text-lg text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 rounded [&::-webkit-details-marker]:hidden">
                 {item.q}
@@ -448,25 +472,139 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* Final Call to Action */}
-      <section className="mt-20 px-4 md:px-12 max-w-[1440px] mx-auto text-center space-y-6">
+      {/* Closing call to action: the same first step as the hero. */}
+      <section className="mt-20 px-4 md:px-12 max-w-[1280px] mx-auto text-center space-y-6">
         <div className="max-w-2xl mx-auto space-y-3">
           <h2 className="font-display font-black text-3xl md:text-4xl text-slate-900">
-            Ready to build your website, app or logo?
+            See it built for your business first
           </h2>
-          <p className="font-body text-slate-600 text-sm md:text-base">
-            Book an appointment and we'll talk through your goals and any examples you like. Then we send a written proposal. We answer every booking within one business day.
+          <p className="font-body text-slate-600 text-base">
+            Tell us about your business and we will make your free samples. We answer within one business day.
           </p>
         </div>
-
-        <button
-          onClick={() => onTabChange('booking')}
-          className="inline-flex items-center gap-2 px-8 py-4 bg-[#0f172a] text-white text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-slate-800 transition-all shadow-lg active:scale-95"
-        >
-          <span className="material-symbols-outlined text-lg" aria-hidden="true">event</span>
-          Book an appointment
-        </button>
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <button
+            type="button"
+            onClick={onRequestSamples}
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-blue-600 text-white text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-blue-500 transition-all shadow-lg active:scale-95"
+          >
+            <span className="material-symbols-outlined text-lg" aria-hidden="true">auto_awesome</span>
+            Get free samples
+          </button>
+          <button
+            type="button"
+            onClick={() => onTabChange('booking')}
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0f172a] text-white text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-slate-800 transition-all active:scale-95"
+          >
+            <span className="material-symbols-outlined text-lg" aria-hidden="true">event</span>
+            Book a call
+          </button>
+        </div>
       </section>
     </main>
   );
 };
+
+/**
+ * A muted, looping film in a phone-style frame. It plays only while on screen,
+ * and stays on its poster when the visitor asks for less motion or less data.
+ */
+const PhoneFilm: React.FC<{
+  src: string;
+  poster: string;
+  label: string;
+  aspect: string;
+  className?: string;
+  /** No phone bezel: for landscape films. */
+  frameless?: boolean;
+}> = ({ src, poster, label, aspect, className = '', frameless = false }) => {
+  const ref = useRef<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || shouldStayStill()) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      void video.play().catch(() => undefined);
+      return;
+    }
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) void video.play().catch(() => undefined);
+      else video.pause();
+    }, { threshold: 0.25 });
+    io.observe(video);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className={`${className} ${frameless ? 'rounded-lg overflow-hidden' : 'rounded-[2rem] border-[7px] border-slate-800 bg-slate-900 overflow-hidden shadow-2xl shadow-black/40'}`}>
+      <video
+        ref={ref}
+        className={`block w-full ${aspect} object-cover`}
+        poster={poster}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-label={label}
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+    </div>
+  );
+};
+
+const ProductCard: React.FC<{
+  icon: string;
+  title: string;
+  text: string;
+  media: React.ReactNode;
+  action: { label: string; onClick?: () => void; href?: string };
+}> = ({ icon, title, text, media, action }) => {
+  const actionClass = 'w-full py-3 bg-[#0f172a] text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5';
+  return (
+    <div className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col">
+      <div className="bg-slate-100 p-5 min-h-[18rem] flex">{media}</div>
+      <div className="p-6 flex flex-col gap-3 flex-1">
+        <div className="flex items-center gap-2">
+          <span className="material-symbols-outlined text-2xl text-blue-600" aria-hidden="true">{icon}</span>
+          <h3 className="font-display font-bold text-xl text-slate-900">{title}</h3>
+        </div>
+        <p className="font-body text-sm md:text-base text-slate-600 leading-relaxed flex-1">{text}</p>
+        {action.href ? (
+          <a href={action.href} className={actionClass}>
+            {action.label}
+            <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+          </a>
+        ) : (
+          <button type="button" onClick={action.onClick} className={actionClass}>
+            {action.label}
+            <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const OfferCard: React.FC<{ offer: Offer; price: string; cta: string; onChoose: () => void }> = ({ offer, price, cta, onChoose }) => (
+  <div className={`relative bg-white rounded-xl p-6 flex flex-col gap-4 ${offer.featured ? 'border-2 border-blue-600 shadow-lg' : 'border border-slate-200'}`}>
+    {offer.featured && (
+      <span className="absolute -top-3 left-6 px-2.5 py-1 rounded-md bg-blue-600 text-white font-body text-[11px] font-bold uppercase tracking-wider">Most chosen</span>
+    )}
+    <div>
+      <h3 className="font-display font-bold text-xl text-slate-900">{offer.name}</h3>
+      <p className="font-body text-sm text-slate-600 mt-1">{offer.forWho}</p>
+    </div>
+    <p className="font-display font-black text-2xl text-slate-900">{price}</p>
+    <ul className="space-y-2 font-body text-sm text-slate-700 flex-1">
+      {offer.items.map((it) => (
+        <li key={it} className="flex gap-2"><span className="material-symbols-outlined text-base text-blue-600 mt-0.5" aria-hidden="true">check_circle</span>{it}</li>
+      ))}
+    </ul>
+    <button
+      type="button"
+      onClick={onChoose}
+      className={`w-full py-3.5 rounded-lg font-body font-bold text-xs uppercase tracking-widest transition-colors ${offer.featured ? 'bg-blue-600 text-white hover:bg-blue-500' : 'bg-[#0f172a] text-white hover:bg-slate-800'}`}
+    >
+      {cta}
+    </button>
+  </div>
+);

@@ -11,14 +11,19 @@ interface AppointmentBookingViewProps {
   /** Starts the notes field, e.g. with the brief built on the Services page. */
   initialNotes?: string;
   onAppointmentCreated?: (appointment: Appointment) => void;
+  /** 'samples': a request for free samples, with no call time to pick. */
+  purpose?: 'appointment' | 'samples';
 }
 
 export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
   onTabChange,
   preselectedService = 'web_design',
   initialNotes = '',
-  onAppointmentCreated
+  onAppointmentCreated,
+  purpose = 'appointment'
 }) => {
+  const samples = purpose === 'samples';
+  const [website, setWebsite] = useState('');
   // Booking Form State
   const [selectedService, setSelectedService] = useState<ServiceCategory>(preselectedService);
   const [clientName, setClientName] = useState('');
@@ -60,11 +65,13 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
       clientPhone,
       companyName,
       serviceType: selectedService,
-      serviceTitle: activeServiceObj.title,
-      preferredDate,
-      preferredTimeSlot,
+      serviceTitle: samples ? `Free samples: ${activeServiceObj.title}` : activeServiceObj.title,
+      preferredDate: samples ? todayISO() : preferredDate,
+      preferredTimeSlot: samples ? 'No call needed: free samples request' : preferredTimeSlot,
       budgetRange,
-      notes,
+      notes: samples
+        ? ['Free samples request.', website.trim() && `Website or social page: ${website.trim()}`, notes.trim()].filter(Boolean).join(' ')
+        : notes,
       status: 'Scheduled',
       createdAt: todayISO()
     };
@@ -100,14 +107,16 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
       {/* Page Title */}
       <section className="mb-10 max-w-3xl space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#0f172a] text-white rounded-full text-xs font-bold uppercase tracking-widest">
-          <span className="material-symbols-outlined text-sm" aria-hidden="true">calendar_add_on</span>
-          Book with Meridian
+          <span className="material-symbols-outlined text-sm" aria-hidden="true">{samples ? 'auto_awesome' : 'calendar_add_on'}</span>
+          {samples ? 'Free samples' : 'Book with Meridian'}
         </div>
         <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-slate-900 font-black leading-tight tracking-tight">
-          Book your appointment
+          {samples ? 'Get free samples for your business' : 'Book a call'}
         </h1>
         <p className="font-body text-base md:text-lg text-slate-600 leading-relaxed">
-          Talk one on one about your website, app, dashboard or logo
+          {samples
+            ? 'Tell us about your business. We build samples of your website, video ad and live card from your own photos and brand, and email them to you. Free, with no obligation.'
+            : 'Talk one on one about your website, video ads, live card or dashboard'}
         </p>
       </section>
 
@@ -214,11 +223,11 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100 pb-2">
                   <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]">1</span>
-                  What do you need
+                  {samples ? 'What interests you most' : 'What do you need'}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {SERVICES.map((s) => (
+                  {(samples ? SERVICES.filter((x) => ['web_design', 'video_ads', 'live_cards'].includes(x.id)) : SERVICES).map((s) => (
                     <button
                       type="button"
                       key={s.id}
@@ -248,6 +257,7 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
                 </div>
               </div>
 
+              {!samples && (<>
               {/* Step 2: Date & Time Picker */}
               <div className="space-y-3 pt-2">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100 pb-2">
@@ -286,11 +296,12 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
                   </div>
                 </div>
               </div>
+              </>)}
 
               {/* Step 3: Contact & Project Details */}
               <div className="space-y-3 pt-2">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100 pb-2">
-                  <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]">3</span>
+                  <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]">{samples ? 2 : 3}</span>
                   Your details
                 </div>
 
@@ -358,14 +369,31 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
                   </div>
                 </div>
 
+                {samples && (
+                  <div className="pt-2">
+                    <label htmlFor="sample-website" className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                      Your website or social page
+                    </label>
+                    <input
+                      id="sample-website"
+                      type="text"
+                      inputMode="url"
+                      placeholder="e.g. yourbusiness.com or instagram.com/yourbusiness"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                      className="w-full border border-slate-200 bg-slate-50 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-slate-900 transition-colors"
+                    />
+                  </div>
+                )}
+
                 <div className="pt-2">
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                    Tell us about your project
+                    {samples ? 'Anything we should know' : 'Tell us about your project'}
                   </label>
                   <textarea
                     rows={3}
                     aria-label="Project goals, description, or references"
-                    placeholder="A few words about your website, app, dashboard or logo"
+                    placeholder={samples ? 'What you sell, who your customers are, anything you would like to see' : 'A few words about your website, video ads, card or dashboard'}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     className="w-full border border-slate-200 bg-slate-50 rounded-lg p-3 text-sm outline-none focus:border-slate-900 transition-colors resize-none"
@@ -378,8 +406,8 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
                 disabled={sending}
                 className="w-full bg-[#0f172a] text-white py-4 font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-slate-800 active:scale-[0.98] transition-all shadow-md flex items-center justify-center gap-2 mt-4 disabled:opacity-60 disabled:cursor-wait"
               >
-                <span className="material-symbols-outlined text-lg" aria-hidden="true">event_available</span>
-                {sending ? 'Sending…' : 'Request appointment'}
+                <span className="material-symbols-outlined text-lg" aria-hidden="true">{samples ? 'auto_awesome' : 'event_available'}</span>
+                {sending ? 'Sending…' : samples ? 'Send my free samples request' : 'Request appointment'}
               </button>
             </form>
           </div>
@@ -390,8 +418,8 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
                 <span className="material-symbols-outlined text-3xl text-blue-400" aria-hidden="true">verified</span>
                 <div>
-                  <h3 className="font-display font-bold text-lg">Your appointment</h3>
-                  <p className="text-slate-400 text-xs">One on one with Otis</p>
+                  <h3 className="font-display font-bold text-lg">{samples ? 'Your free samples' : 'Your appointment'}</h3>
+                  <p className="text-slate-400 text-xs">{samples ? 'Made for your business by Otis' : 'One on one with Otis'}</p>
                 </div>
               </div>
 
@@ -409,9 +437,11 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               <div className="pt-4 border-t border-slate-800 space-y-2 text-[11px] text-slate-400">
                 <div className="flex items-center gap-1.5 text-emerald-400 font-bold">
                   <span className="material-symbols-outlined text-sm" aria-hidden="true">lock</span>
-                  No commitment to book
+                  {samples ? 'Free, with no obligation' : 'No commitment to book'}
                 </div>
-                <p>To change or cancel, email otis@meridianinterface.com or call 281-882-9198. My Appointments shows what you have booked.</p>
+                <p>{samples
+                  ? 'Samples carry a SAMPLE mark. If you like them, you get a written quote; nothing is owed until you agree to it.'
+                  : 'To change or cancel, email otis@meridianinterface.com or call 281-882-9198. My appointments shows what you have booked.'}</p>
               </div>
             </div>
 
