@@ -77,7 +77,7 @@ export const MONTHLY_PLANS: Offer[] = [
     name: 'Ad of the month',
     forWho: 'Fresh video ads for your specials, seasons and events.',
     price: null,
-    items: ['New video ads every month', 'Every social shape', 'Your card plays the newest ad'],
+    items: ['New video ads every month', 'Two versions of each ad, to see which brings more calls', 'Every social shape', 'Your card plays the newest ad'],
     service: 'video_ads',
   },
   {

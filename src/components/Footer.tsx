@@ -106,6 +106,10 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange, onOpenBookModal, on
           <button onClick={() => onOpenLegal('terms')} className="py-1 hover:text-white transition-colors relative before:absolute before:content-[''] before:-inset-y-1.5 before:-inset-x-2">
             Terms
           </button>
+          {/* Plain pages for each trade and the questions owners ask (scripts/build-trade-pages.py). */}
+          <a href="/for/" className="py-1 hover:text-white transition-colors relative before:absolute before:content-[''] before:-inset-y-1.5 before:-inset-x-2">
+            Trades we serve
+          </a>
         </nav>
 
         <div className="text-center md:text-right space-y-2">

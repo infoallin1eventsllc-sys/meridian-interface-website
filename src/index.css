@@ -42,6 +42,11 @@
     text-wrap: balance;
   }
 
+  /* Polish rules (playbook 12a, 12 Dec): short paragraphs avoid a lone last word,
+     and phone numbers, prices and durations use even-width digits so they line up. */
+  p { text-wrap: pretty; }
+  a[href^="tel:"], .tnum, time { font-variant-numeric: tabular-nums; }
+
   /* Consistent, accessible keyboard focus across every interactive element (brand blue). */
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid #2563eb;

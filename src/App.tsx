@@ -39,7 +39,7 @@ export default function App() {
     if (isUnsubscribe) return 'home';
     const query = new URLSearchParams(window.location.search);
     const remembered = (window.history.state as HistoryEntry | null)?.tab;
-    return query.get('project') ? 'portfolio' : query.has('book') ? 'booking' : remembered ?? 'home';
+    return query.get('project') ? 'portfolio' : query.has('book') || query.has('samples') ? 'booking' : remembered ?? 'home';
   });
 
   /* Analytics starts once, and never on the unsubscribe page: that page is
@@ -61,13 +61,18 @@ export default function App() {
   useEffect(() => {
     if (isUnsubscribe) return;
     const url = new URL(window.location.href);
-    const want = url.searchParams.get('book');
+    // `?samples=<service>` (the trade and question pages, Dec 2026) opens the
+    // free samples form the same way.
+    const samples = url.searchParams.get('samples');
+    const want = url.searchParams.get('book') ?? samples;
     if (want === null) return;
     const services: ServiceCategory[] = ['web_design', 'video_ads', 'live_cards', 'app_design', 'dashboards', 'logo_brand', 'systems', 'tech_stack', 'full_package'];
     if (services.includes(want as ServiceCategory)) setPreselectedService(want as ServiceCategory);
+    if (samples !== null) setBookingPurpose('samples');
     setCurrentTab('booking');
     // Read once: left in the address, every refresh and every copied link reopened the form.
     url.searchParams.delete('book');
+    url.searchParams.delete('samples');
     window.history.replaceState(window.history.state, '', url);
   }, [isUnsubscribe]);
 

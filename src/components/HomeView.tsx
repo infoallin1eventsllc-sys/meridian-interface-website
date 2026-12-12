@@ -188,7 +188,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* The main product (websites) gets the wider column: enlarge the main feature. */}
+        <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr_1fr] gap-6">
           <ProductCard
             icon="language"
             title="Websites"
@@ -222,7 +223,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
             Start with free samples, or choose a package and we will send your written quote.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        {/* The featured package gets the wider column. */}
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.2fr_1fr] gap-6 items-stretch">
           {PACKAGES.map((p) => (
             <OfferCard
               key={p.id}
@@ -348,7 +350,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     className="pointer-events-auto inline-flex items-center gap-2 pl-2 pr-4 py-2 rounded-full bg-[#0f172a]/90 text-white font-body font-bold text-xs uppercase tracking-wider shadow-lg hover:bg-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 transition-colors"
                   >
                     <span className="material-symbols-outlined text-xl leading-none rounded-full bg-blue-600 p-1" aria-hidden="true">play_arrow</span>
-                    Watch{item.videoSeconds ? ` · ${Math.floor(item.videoSeconds / 60)}:${String(item.videoSeconds % 60).padStart(2, '0')}` : ''}
+                    <span className="tnum">Watch{item.videoSeconds ? ` · ${Math.floor(item.videoSeconds / 60)}:${String(item.videoSeconds % 60).padStart(2, '0')}` : ''}</span>
                   </button>
                 </div>
               )}
@@ -596,7 +598,7 @@ const OfferCard: React.FC<{ offer: Offer; price: string; cta: string; onChoose: 
       <h3 className="font-display font-bold text-xl text-slate-900">{offer.name}</h3>
       <p className="font-body text-sm text-slate-600 mt-1">{offer.forWho}</p>
     </div>
-    <p className="font-display font-black text-2xl text-slate-900">{price}</p>
+    <p className="font-display font-black text-2xl text-slate-900 tnum">{price}</p>
     <ul className="space-y-2 font-body text-sm text-slate-700 flex-1">
       {offer.items.map((it) => (
         <li key={it} className="flex gap-2"><span className="material-symbols-outlined text-base text-blue-600 mt-0.5" aria-hidden="true">check_circle</span>{it}</li>
@@ -605,7 +607,7 @@ const OfferCard: React.FC<{ offer: Offer; price: string; cta: string; onChoose: 
     <button
       type="button"
       onClick={onChoose}
-      className={`w-full py-3.5 rounded-lg font-body font-bold text-xs uppercase tracking-widest transition-colors ${offer.featured ? 'bg-blue-600 text-white hover:bg-blue-500' : 'bg-[#0f172a] text-white hover:bg-slate-800'}`}
+      className={`w-full py-3.5 rounded-lg font-body font-bold text-xs uppercase tracking-widest transition-all active:scale-[0.98] ${offer.featured ? 'bg-blue-600 text-white hover:bg-blue-500' : 'bg-[#0f172a] text-white hover:bg-slate-800'}`}
     >
       {cta}
     </button>
