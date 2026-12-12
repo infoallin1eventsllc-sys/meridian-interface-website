@@ -90,9 +90,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
     offer.price ? (monthly ? `${offer.price} a month` : `From ${offer.price}`) : 'Price on your quote';
 
   const STEPS = [
-    { icon: 'auto_awesome', title: 'Free samples', text: 'We build samples for your business first: a website, a video ad or a live card, so you see it before you pay anything.' },
+    { icon: 'visibility', title: 'Free samples', text: 'We build samples for your business first: a website, a video ad or a live card, so you see it before you pay anything.' },
     { icon: 'description', title: 'Your quote', text: 'Pick what you like. You get a written quote that lists every item and what it includes.' },
-    { icon: 'payments', title: 'Deposit', text: 'A deposit starts the work. Pay with Venmo or Cash App; the details come with your quote.' },
+    { icon: 'payments', title: 'Deposit', text: 'A deposit starts the work. How to pay comes with your quote.' },
     { icon: 'draw', title: 'Build and review', text: 'We finish your website, ads and card. You review them and ask for changes.' },
     { icon: 'rocket_launch', title: 'Launch and grow', text: 'You approve, pay the balance and go live. A monthly plan keeps it fresh.' },
   ];
@@ -109,10 +109,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
     {
       q: 'Do you have monthly plans?',
       a: 'Yes. A care plan keeps your website and card up to date, Ad of the month brings you new video ads every month, and a website subscription spreads the cost of a new site over monthly payments.',
-    },
-    {
-      q: 'How do I pay?',
-      a: 'By Venmo or Cash App for now. The payment details and QR codes come with your quote, and you put your business name and quote number in the payment note.',
     },
     {
       q: 'How long does it take?',
@@ -156,7 +152,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 onClick={onRequestSamples}
                 className="whitespace-nowrap w-full sm:w-auto px-7 py-4 bg-blue-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-blue-500 active:scale-[0.98] transition-all shadow-lg shadow-blue-950/40 flex items-center justify-center gap-2"
               >
-                <span className="material-symbols-outlined text-lg" aria-hidden="true">auto_awesome</span>
                 Get free samples
               </button>
               <button
@@ -198,7 +193,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             icon="language"
             title="Websites"
             text="Big clear photos of your work, and your number and a way to book or ask for a quote on every screen."
-            media={<PhoneFilm src="/video/big-boy-subs-social.mp4" poster="/images/portfolio/big-boy-subs.jpg" label="A restaurant website we built, scrolling on a phone" aspect="aspect-[9/16]" className="w-[58%] mx-auto" />}
+            media={<PhoneFilm src="/video/big-boy-subs-phone.mp4" poster="/video/big-boy-subs-phone-poster.jpg" label="A restaurant website we built, scrolling on a phone" aspect="aspect-[9/16]" className="w-[58%] mx-auto" />}
             action={{ label: 'See websites', onClick: () => onViewService('web_design') }}
           />
           <ProductCard
@@ -296,13 +291,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </li>
           ))}
         </ol>
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4 bg-white border border-slate-200 rounded-xl p-5">
-          <span className="material-symbols-outlined self-start sm:self-center text-3xl text-blue-600" aria-hidden="true">payments</span>
-          <p className="font-body text-sm md:text-base text-slate-700 leading-relaxed">
-            <b className="text-slate-900">How to pay:</b> Venmo or Cash App. The payment details and QR codes come with your quote,
-            so you always pay the exact amount you agreed to.
-          </p>
-        </div>
       </section>
 
       {/* Portfolio Showcase Grid (Selected Works) */}
@@ -504,7 +492,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
             onClick={onRequestSamples}
             className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-blue-600 text-white text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-blue-500 transition-all shadow-lg active:scale-95"
           >
-            <span className="material-symbols-outlined text-lg" aria-hidden="true">auto_awesome</span>
             Get free samples
           </button>
           <button

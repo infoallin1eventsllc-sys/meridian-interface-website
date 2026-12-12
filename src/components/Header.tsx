@@ -76,7 +76,6 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={onRequestSamples}
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider rounded-md hover:bg-blue-500 active:scale-[0.98] transition-all shadow-sm"
           >
-            <span className="material-symbols-outlined text-base" aria-hidden="true">auto_awesome</span>
             Get free samples
           </button>
         </div>

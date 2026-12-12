@@ -35,10 +35,9 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onTabChange, o
 
         <button
           onClick={onRequestSamples}
-          className="flex flex-col items-center gap-0.5 px-3 py-1 bg-blue-600 text-white rounded-full transition-transform active:scale-95 shadow-md -mt-4"
+          className="flex items-center px-3.5 py-2.5 bg-blue-600 text-white rounded-full transition-transform active:scale-95 shadow-md -mt-4"
         >
-          <span className="material-symbols-outlined text-xl" aria-hidden="true">auto_awesome</span>
-          <span className="font-body text-[9px] font-bold uppercase tracking-wider">Samples</span>
+          <span className="font-body text-[10px] font-bold uppercase tracking-wider leading-tight text-center whitespace-nowrap">Free samples</span>
         </button>
 
         <button onClick={() => onGoToSection('packages')} className={item(false)}>

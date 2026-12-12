@@ -111,7 +111,7 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
       {/* Page Title */}
       <section className="mb-10 max-w-3xl space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#0f172a] text-white rounded-full text-xs font-bold uppercase tracking-widest">
-          <span className="material-symbols-outlined text-sm" aria-hidden="true">{samples ? 'auto_awesome' : 'calendar_add_on'}</span>
+          {!samples && <span className="material-symbols-outlined text-sm" aria-hidden="true">calendar_add_on</span>}
           {samples ? 'Free samples' : 'Book with Meridian'}
         </div>
         <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-slate-900 font-black leading-tight tracking-tight">
@@ -420,7 +420,7 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
                 disabled={sending}
                 className="w-full bg-[#0f172a] text-white py-4 font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-slate-800 active:scale-[0.98] transition-all shadow-md flex items-center justify-center gap-2 mt-4 disabled:opacity-60 disabled:cursor-wait"
               >
-                <span className="material-symbols-outlined text-lg" aria-hidden="true">{samples ? 'auto_awesome' : 'event_available'}</span>
+                {!samples && <span className="material-symbols-outlined text-lg" aria-hidden="true">event_available</span>}
                 {sending ? 'Sending…' : samples ? 'Send my free samples request' : 'Request appointment'}
               </button>
             </form>
