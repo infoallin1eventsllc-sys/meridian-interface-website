@@ -56,6 +56,8 @@ export const Header: React.FC<HeaderProps> = ({
             <button onClick={() => onTabChange('services')} aria-current={currentTab === 'services' ? 'page' : undefined} className={navClass(currentTab === 'services')}>Services</button>
             <button onClick={() => onGoToSection('packages')} className={navClass(false)}>Packages</button>
             <button onClick={() => onTabChange('portfolio')} aria-current={currentTab === 'portfolio' ? 'page' : undefined} className={navClass(currentTab === 'portfolio')}>Work</button>
+            {/* Who we serve, at the top (Otis, 12 Dec): the trades page in /for/. */}
+            <a href="/for/" className={`${navClass(false)} whitespace-nowrap`}><span className="lg:hidden">Trades</span><span className="hidden lg:inline">Trades we serve</span></a>
           </nav>
         </div>
 

@@ -408,6 +408,7 @@ export const Modals: React.FC<ModalsProps> = ({
                   { key: 'services', label: 'Services', icon: 'grid_view', go: () => onTabChange('services') },
                   { key: 'packages', label: 'Packages and monthly plans', icon: 'sell', go: () => onGoToSection('packages') },
                   { key: 'portfolio', label: 'Work', icon: 'palette', go: () => onTabChange('portfolio') },
+                  { key: 'trades', label: 'Trades we serve', icon: 'storefront', go: () => { window.location.href = '/for/'; } },
                   { key: 'booking', label: 'Book a call', icon: 'event', go: () => onTabChange('booking') },
                   { key: 'appointments', label: 'My appointments', icon: 'dashboard', go: () => onTabChange('appointments') }
                 ].map((nav) => (
