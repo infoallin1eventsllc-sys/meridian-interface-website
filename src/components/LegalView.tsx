@@ -23,7 +23,7 @@ const UPDATED = '8 September 2026';
 const CONTACT = {
   email: 'otis@meridianinterface.com',
   phone: '281-882-9198',
-  location: 'Houston, Texas',
+  location: 'Texas',
 };
 
 const H: React.FC<{ children: React.ReactNode }> = ({ children }) => (

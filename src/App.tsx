@@ -170,7 +170,7 @@ export default function App() {
     if (isUnsubscribe) { document.title = 'Unsubscribe | Meridian Interface'; return; }
     const titles: Record<TabType, string> = {
       // Home matches the <title> in index.html word for word.
-      home: 'Websites, Video Ads & Live Digital Cards in Katy and Houston | Meridian Interface',
+      home: 'Websites, Video Ads & Live Digital Cards for Local Businesses | Meridian Interface',
       services: 'Services: Websites, Video Ads, Live Cards and Dashboards | Meridian Interface',
       portfolio: 'Our Work: Working Demos | Meridian Interface',
       booking: bookingPurpose === 'samples' ? 'Get Free Samples | Meridian Interface' : 'Book a Call | Meridian Interface',

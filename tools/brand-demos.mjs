@@ -145,7 +145,7 @@ const seo = (slug, html) => {
     '@type': 'WebSite',
     name: (LABEL[slug] ?? slug).replace(' \u2014 ', ': '),
     url,
-    description: 'A working demonstration designed and built by Meridian Interface, a design and development studio in Houston, Texas. This page is a demonstration hosted on meridianinterface.com.',
+    description: 'A working demonstration designed and built by Meridian Interface, a design and development studio. This page is a demonstration hosted on meridianinterface.com.',
     creator: { '@type': 'ProfessionalService', '@id': `${SITE}/#studio`, name: 'Meridian Interface', url: `${SITE}/` },
     isPartOf: { '@type': 'WebSite', name: 'Meridian Interface', url: `${SITE}/` },
   };

@@ -5,7 +5,7 @@ One template, filled from the lists below, writes plain HTML (no JavaScript, so
 every crawler reads it, and the site's security policy allows it unchanged):
 
   public/for/index.html                 hub: every trade and every question
-  public/for/<trade>/index.html         "Websites and video ads for <trade> in Katy and Houston"
+  public/for/<trade>/index.html         "Websites and video ads for <trade> in your city or small town"
   public/answers/<slug>/index.html      one owner question, answered first, then explained
 
 Run from the repo root:  python3 scripts/build-trade-pages.py
@@ -33,7 +33,7 @@ TRADES = [
          ("A storm and hail damage page", "Plain steps for an insurance claim, what to photograph, and when to call you."),
          ("Before and after photos of your own roofs", "Large and sharp, from real jobs in your area, not stock pictures."),
          ("Licence, insurance and warranty near the top", "The three things a homeowner checks before they call."),
-         ("The areas you serve", "Katy, Cypress, Fulshear, Richmond, Houston: the towns people search with."),
+         ("The areas you serve", "Every town and neighbourhood you cover, named, so local searches find you."),
      ],
      "ads": [
          ("The roof age check", "Homes in your area built in the 2000s and 2010s: the signs a roof that age is due, filmed from the ground."),
@@ -61,15 +61,15 @@ TRADES = [
          ("Panel upgrades, EV chargers and generators", "The jobs worth the most, each with its own section and photos."),
          ("Your TDLR licence number", "Texas electricians are licensed by TDLR; show the number near the top."),
          ("Photos of finished panels and installs", "Neat work sells: large, sharp pictures of your own jobs."),
-         ("Storm and outage help", "What to do in a Houston power cut, and when to call you."),
+         ("Storm and outage help", "What to do in a storm power cut, and when to call you."),
      ],
      "ads": [
          ("Is your panel safe?", "Three warning signs a homeowner can check without opening anything."),
-         ("An EV charger in a Katy garage", "Install day in fifteen seconds."),
+         ("An EV charger in a home garage", "Install day in fifteen seconds."),
          ("Ready for hurricane season", "A standby generator, from pad to first test."),
      ]},
     {"slug": "ac-and-heating", "who": "AC and heating companies", "Who": "AC and heating companies", "biz": "Air", "service": "web_design",
-     "lede": "A website built for Houston summers, when people search for same-day AC repair, and video ads that keep you top of mind.",
+     "lede": "A website built for hot summers, when people search for same-day AC repair, and video ads that keep you top of mind.",
      "needs": [
          ("Same-day repair, one tap away", "Call and book buttons on every screen, with today's hours."),
          ("A maintenance plan sign-up", "Steady monthly work: what the plan includes and how to join."),
@@ -94,12 +94,12 @@ TRADES = [
      "ads": [
          ("The transformation", "The same yard, before and after, in one sweep."),
          ("Lights on", "A landscape lighting reveal at dusk."),
-         ("After the rain", "A drainage fix that keeps a yard dry after a Houston storm."),
+         ("After the rain", "A drainage fix that keeps a yard dry after a heavy storm."),
      ]},
     {"slug": "pest-control", "who": "pest control companies", "Who": "Pest control companies", "biz": "Pest", "service": "web_design",
      "lede": "A website that answers the worried homeowner's questions fast, and video ads that build trust before the first visit.",
      "needs": [
-         ("The pests you treat here", "Mosquitoes, termites, fire ants, rodents, roaches: what Katy and Houston homes deal with."),
+         ("The pests you treat here", "Mosquitoes, termites, fire ants, rodents, roaches: what homes in your area deal with."),
          ("How treatments work around kids and pets", "Plain answers to the first question most families ask."),
          ("Plans and one-time visits", "Monthly, quarterly or one visit: what each includes."),
          ("Book an inspection on every screen", "One button, with call and text beside it."),
@@ -170,7 +170,7 @@ TRADES = [
 
 QUESTIONS = [
     {"slug": "how-much-does-a-small-business-website-cost",
-     "q": "How much does a small business website cost in Katy and Houston?",
+     "q": "How much does a small business website cost?",
      "short": "Most small business websites from independent studios cost about $750 to $3,500 to build, plus hosting and care. Some studios also offer a monthly website subscription of about $99 to $300 a month instead of a large payment up front.",
      "body": [
          ("Where those numbers come from", "They are the ranges we found on the public pricing pages of independent web studios in December 2026. Large agencies charge more; do-it-yourself builders charge less but leave the work to you."),
@@ -298,7 +298,7 @@ def page(title, desc, path, body, ld):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE}{path}">
-<meta property="og:image" content="{SITE}/images/og-card-2026-12.jpg">
+<meta property="og:image" content="{SITE}/images/og-card-2026-12b.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
@@ -311,7 +311,7 @@ def page(title, desc, path, body, ld):
 <main>
 {body}
 </main>
-<footer><div class="w"><span>Meridian Interface · Websites, video ads and live digital cards · Katy and Houston, Texas</span><span><a href="tel:+12818829198">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/for/">All trades and questions</a></span></div></footer>
+<footer><div class="w"><span>Meridian Interface · Websites, video ads and live digital cards</span><span><a href="tel:+12818829198">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/for/">All trades and questions</a></span></div></footer>
 </body>
 </html>
 """
@@ -328,8 +328,8 @@ def cta_block(service):
 
 def trade_page(t, others):
     path = f"/for/{t['slug']}/"
-    title = f"Websites and Video Ads for {t['Who']} in Katy and Houston | Meridian Interface"
-    desc = f"Websites, video ads and live digital business cards for {t['who']} in Katy and Houston, Texas. See free samples built for your business before you pay."
+    title = f"Websites and Video Ads for {t['Who']} | Meridian Interface"
+    desc = f"Websites, video ads and live digital business cards for {t['who']} in your city or small town. See free samples built for your business before you pay."
     needs = "".join(f'<div class="need"><span class="n">{i + 1:02d}</span><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, (h, p) in enumerate(t["needs"]))
     ads = "".join(f'<div class="ad"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["ads"])
     mock = "".join(f"<div>{e(h)}</div>" for h, _ in t["needs"][1:4])
@@ -337,13 +337,13 @@ def trade_page(t, others):
     qlinks = "".join(f'<a href="/answers/{q["slug"]}/">{e(q["q"])}</a>' for q in QUESTIONS[:3])
     body = f"""<div class="w hero">
   <div>
-    <h1>Websites and video ads for {e(t['who'])} in Katy and Houston</h1>
+    <h1>Websites and video ads for {e(t['who'])} in your city or small town</h1>
     <p class="lede">{e(t['lede'])}</p>
     <div class="row"><a class="btn" href="/?samples={t['service']}">Get free samples for your business</a><span class="call">or call <a href="tel:+12818829198">{PHONE}</a></span></div>
   </div>
   <div class="phone" role="img" aria-label="Example layout of a {e(t['who'])} website on a phone">
     <div class="ph-top">Your {e(t['biz'])} Co.</div>
-    <div class="ph-hero"><b>{e(t['needs'][0][0])}</b><span>Katy · Cypress · Houston</span></div>
+    <div class="ph-hero"><b>{e(t['needs'][0][0])}</b><span>Serving your town</span></div>
     <div class="ph-cta">Call now</div>
     <div class="ph-list">{mock}</div>
     <div class="ph-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -358,7 +358,7 @@ def trade_page(t, others):
 <section><div class="w"><h2>Other trades we build for</h2><div class="links">{links}</div><h2 style="margin-top:28px">Questions owners ask</h2><div class="links">{qlinks}</div></div></section>"""
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Service", "name": f"Websites and video ads for {t['who']}", "serviceType": "Website design and video advertising",
-         "provider": {"@id": f"{SITE}/#studio"}, "areaServed": [{"@type": "City", "name": "Katy"}, {"@type": "City", "name": "Houston"}],
+         "provider": {"@id": f"{SITE}/#studio"}, "areaServed": {"@type": "Country", "name": "United States"},
          "audience": {"@type": "BusinessAudience", "name": t["Who"]}, "url": SITE + path},
         crumbs([("Home", "/"), ("Trades", "/for/"), (t["Who"], path)])]}
     return path, page(title, desc, path, body, ld)
@@ -373,7 +373,7 @@ def question_page(q):
     others = "".join(f'<a href="/answers/{o["slug"]}/">{e(o["q"])}</a>' for o in QUESTIONS if o is not q)
     trades = "".join(f'<a href="/for/{t["slug"]}/">{e(t["Who"])}</a>' for t in TRADES[:6])
     body = f"""<div class="w" style="padding-block:44px 8px"><h1 style="font-size:clamp(30px,4.6vw,46px);line-height:1.08;max-width:24ch">{e(q['q'])}</h1><p class="answer">{e(q['short'])}</p></div>
-<section style="border-top:0;padding-top:8px"><div class="w qa">{parts}<p style="margin-top:24px;color:var(--mut);font-size:15px">Updated {TODAY[8:]} December 2026 by Meridian Interface, Katy, Texas.</p></div></section>
+<section style="border-top:0;padding-top:8px"><div class="w qa">{parts}<p style="margin-top:24px;color:var(--mut);font-size:15px">Updated {TODAY[8:]} December 2026 by Meridian Interface.</p></div></section>
 {cta_block('web_design')}
 <section><div class="w"><h2>More questions</h2><div class="links">{others}</div><h2 style="margin-top:28px">Trades we build for</h2><div class="links">{trades}</div></div></section>"""
     ld = {"@context": "https://schema.org", "@graph": [
@@ -386,12 +386,12 @@ def hub_page():
     path = "/for/"
     trades = "".join(f'<a href="/for/{t["slug"]}/">{e(t["Who"])}</a>' for t in TRADES)
     qs = "".join(f'<a href="/answers/{q["slug"]}/">{e(q["q"])}</a>' for q in QUESTIONS)
-    body = f"""<div class="w" style="padding-block:44px 8px"><h1 style="font-size:clamp(30px,4.6vw,46px);line-height:1.08">Websites and video ads for local businesses in Katy and Houston</h1><p class="lede">Pick your trade to see what we build first, or read the answers to the questions owners ask most.</p></div>
+    body = f"""<div class="w" style="padding-block:44px 8px"><h1 style="font-size:clamp(30px,4.6vw,46px);line-height:1.08">Websites and video ads for local businesses in your city or small town</h1><p class="lede">Pick your trade to see what we build first, or read the answers to the questions owners ask most.</p></div>
 <section style="border-top:0"><div class="w"><h2>Trades</h2><div class="links">{trades}</div><h2 style="margin-top:28px">Questions owners ask</h2><div class="links">{qs}</div></div></section>
 {cta_block('web_design')}"""
     ld = {"@context": "https://schema.org", "@graph": [crumbs([("Home", "/"), ("Trades and questions", path)])]}
     return path, page("Trades We Build For and Owner Questions | Meridian Interface",
-                      "Websites, video ads and live digital cards for roofers, plumbers, salons, restaurants and more in Katy and Houston, plus answers to common owner questions.", path, body, ld)
+                      "Websites, video ads and live digital cards for roofers, plumbers, salons, restaurants and more in your city or small town, plus answers to common owner questions.", path, body, ld)
 
 
 def main():

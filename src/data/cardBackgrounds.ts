@@ -23,7 +23,7 @@ const art: [string, string][] = [
   ['light-trails', 'Light Trails'],
   ['liquid-glass', 'Liquid Glass'],
   ['glass-tower', 'Glass Tower'],
-  ['houston-skyline', 'Houston Skyline'],
+  ['houston-skyline', 'City Skyline'],
   ['curved-facade', 'Curved Facade'],
 ];
 const colours: [string, string][] = [

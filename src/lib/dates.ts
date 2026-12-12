@@ -1,6 +1,6 @@
 // Calendar dates for <input type="date">, in the visitor's own time zone.
 //
-// Not `toISOString().split('T')[0]`: that is the UTC date, which in Houston
+// Not `toISOString().split('T')[0]`: that is the UTC date, which in Texas
 // turns into tomorrow every evening after 7 PM (6 PM in winter).
 
 /** YYYY-MM-DD for a Date, read in local time. */
@@ -43,7 +43,7 @@ export function slotLabel(slot: string): string {
   return m[3] === m[6] ? `${start} to ${end} ${m[6]} ${m[7]}` : `${start} ${m[3]} to ${end} ${m[6]} ${m[7]}`;
 }
 
-/** The appointment times both booking forms offer, in Houston time. */
+/** The appointment times both booking forms offer, in Central time. */
 export const TIME_SLOTS = [
   '09:00 AM - 10:00 AM CT',
   '10:00 AM - 11:00 AM CT',

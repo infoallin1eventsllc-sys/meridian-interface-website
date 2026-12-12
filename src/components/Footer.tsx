@@ -30,7 +30,7 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange, onOpenBookModal, on
             <MeridianLogo size={36} lightText subtext="INTERFACE" />
           </div>
           <p className="text-slate-300 text-xs max-w-sm pt-1">
-            Websites, video ads and live digital cards for local businesses in Katy and Houston
+            Websites, video ads and live digital cards for local businesses in your city or small town
           </p>
           <div className="text-xs text-slate-300 font-semibold pt-1 flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1">
             <a href="https://meridianinterface.com" className="inline-flex items-center gap-1.5 py-1 hover:text-white transition-colors">

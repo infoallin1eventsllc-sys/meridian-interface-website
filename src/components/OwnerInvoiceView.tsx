@@ -2118,7 +2118,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
                     DIGITAL DESIGN &amp; DEVELOPMENT STUDIO
                   </div>
                   <div className="text-xs text-slate-500 pt-2 leading-relaxed font-body">
-                    Houston, Texas, United States<br />
+                    Texas, United States<br />
                     Phone: <span className="font-semibold text-slate-900">281-882-9198</span><br />
                     Email: <span className="font-semibold text-slate-900">Meridianinterface@gmail.com</span><br />
                     Web: <span className="font-semibold text-slate-900">meridianinterface.com</span>

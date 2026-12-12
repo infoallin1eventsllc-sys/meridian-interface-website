@@ -19,7 +19,7 @@ import React from 'react';
 export const MERIDIAN = {
   name: 'Meridian Interface',
   tagline: 'Websites · Apps · Marketing Systems',
-  city: 'Houston, Texas',
+  city: 'Texas',
   site: 'https://meridianinterface.com',
   siteLabel: 'meridianinterface.com',
   email: 'otis@meridianinterface.com',
