@@ -367,7 +367,8 @@ def trade_page(t, others):
 def question_page(q):
     path = f"/answers/{q['slug']}/"
     title = f"{q['q']} | Meridian Interface"
-    desc = q["short"][:155].rsplit(" ", 1)[0] + "."
+    # The first whole sentence of the answer: a cut-off sentence reads as broken in search results.
+    desc = q["short"].split(". ")[0].rstrip(".") + "."
     parts = "".join(f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in q["body"])
     others = "".join(f'<a href="/answers/{o["slug"]}/">{e(o["q"])}</a>' for o in QUESTIONS if o is not q)
     trades = "".join(f'<a href="/for/{t["slug"]}/">{e(t["Who"])}</a>' for t in TRADES[:6])
