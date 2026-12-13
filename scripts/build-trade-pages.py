@@ -166,6 +166,34 @@ TRADES = [
          ("Behind the line", "Fifteen seconds of the cooks at work."),
          ("Today's special", "Fast, bright, and easy to post every week."),
      ]},
+    {"slug": "pool-and-spa-service", "who": "pool and spa services", "Who": "Pool and spa services", "biz": "Pool", "service": "web_design", "date": "2026-12-13",
+     "lede": "A website that fills your weekly route and books repairs, and video ads that show water people want to swim in.",
+     "needs": [
+         ("Weekly service plans, explained", "What a weekly visit includes, such as chemicals, skimming, brushing and filters, in a short checklist."),
+         ("Repair and equipment requests", "Pumps, heaters, filters and leaks, each with its own request button."),
+         ("Before and after photos of your own pools", "Green to clear, from real jobs, large and sharp."),
+         ("Request a quote in one step", "Address, pool size and contact: nothing more on the first form."),
+         ("The areas you serve", "Named neighbourhoods and towns, so local searches find you."),
+     ],
+     "ads": [
+         ("Green to clear", "The same pool before and after, in fifteen seconds."),
+         ("What a weekly visit includes", "The checklist, ticked off on screen."),
+         ("Equipment check", "The signs a pump or heater needs attention, filmed at the pool pad."),
+     ]},
+    {"slug": "painters", "who": "painters", "Who": "Painters", "biz": "Painting", "service": "web_design", "date": "2026-12-13",
+     "lede": "A website that turns searches for a painter into estimate requests, and video ads that show clean lines and finished rooms.",
+     "needs": [
+         ("A free estimate button on every screen", "One clear action, with call and text right beside it."),
+         ("Interior, exterior and cabinets", "Each with its own short section and photos of your own work."),
+         ("Before and after galleries", "Your own rooms and houses, large and sharp, not stock pictures."),
+         ("How you prep and clean up", "How you protect floors and furniture and how you leave the house, in plain words."),
+         ("Insurance and warranty near the top", "What homeowners check before they let a crew in."),
+     ],
+     "ads": [
+         ("Colour change", "One room, before and after, wall by wall."),
+         ("Clean lines", "A close-up of crisp edges and tidy prep."),
+         ("Cabinet refresh", "Old cabinets to a new colour, without replacing them."),
+     ]},
 ]
 
 QUESTIONS = [
@@ -210,6 +238,15 @@ QUESTIONS = [
          ("How people use it", "You share the link in a text or an email, or customers scan the QR code on your truck, counter or flyer."),
          ("Why it works better than paper", "It never runs out, you can update it any time, and the video shows your work before they call."),
          ("See one", "Our own card is at meridianinterface.com/card, with a video playing on it."),
+     ]},
+    {"slug": "how-much-does-a-video-ad-cost", "date": "2026-12-13",
+     "q": "How much does a video ad cost for a small business?",
+     "short": "A short video ad for social media usually costs about $250 to $2,500 from a freelancer and about $1,000 to $3,000 when it is professionally filmed. Simple ads edited from photos and clips you already have often cost about $100 to $500 each. The money you pay Facebook, Instagram or TikTok to show the ad is separate.",
+     "body": [
+         ("Where those numbers come from", "They are the ranges in public video pricing guides we found in December 2026. Brand films and full production shoots cost far more; do-it-yourself apps cost less but leave the work to you."),
+         ("What changes the price", "Filming on location versus using your own photos and clips, a voiceover, licensed music, how many versions you want, and how many shapes (Reels, feed, square, widescreen) are delivered."),
+         ("The cost of showing the ad", "Paying to show an ad is separate from making it. You set that budget yourself in Facebook, Instagram or TikTok, and you can start small and stop any time."),
+         ("How Meridian prices", "We make a free sample ad from your own photos first. If you like it, you get a written quote that lists every item. Nothing is owed until you have seen it and agreed to it."),
      ]},
 ]
 
@@ -373,7 +410,7 @@ def question_page(q):
     others = "".join(f'<a href="/answers/{o["slug"]}/">{e(o["q"])}</a>' for o in QUESTIONS if o is not q)
     trades = "".join(f'<a href="/for/{t["slug"]}/">{e(t["Who"])}</a>' for t in TRADES[:6])
     body = f"""<div class="w" style="padding-block:44px 8px"><h1 style="font-size:clamp(30px,4.6vw,46px);line-height:1.08;max-width:24ch">{e(q['q'])}</h1><p class="answer">{e(q['short'])}</p></div>
-<section style="border-top:0;padding-top:8px"><div class="w qa">{parts}<p style="margin-top:24px;color:var(--mut);font-size:15px">Updated {TODAY[8:]} December 2026 by Meridian Interface.</p></div></section>
+<section style="border-top:0;padding-top:8px"><div class="w qa">{parts}<p style="margin-top:24px;color:var(--mut);font-size:15px">Updated {int(q.get('date', TODAY)[8:])} December 2026 by Meridian Interface.</p></div></section>
 {cta_block('web_design')}
 <section><div class="w"><h2>More questions</h2><div class="links">{others}</div><h2 style="margin-top:28px">Trades we build for</h2><div class="links">{trades}</div></div></section>"""
     ld = {"@context": "https://schema.org", "@graph": [
@@ -407,9 +444,13 @@ def main():
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w") as f:
             f.write(doc)
-    # sitemap: replace the generated block between the markers
+    # sitemap: replace the generated block between the markers. Each page keeps
+    # the date it was last written (an entry's "date"); the hub takes the newest.
+    dates = {f"/for/{t['slug']}/": t.get("date", TODAY) for t in TRADES}
+    dates.update({f"/answers/{q['slug']}/": q.get("date", TODAY) for q in QUESTIONS})
+    dates["/for/"] = max(dates.values())
     sm = open("public/sitemap.xml").read()
-    block = "".join(f"  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{'0.8' if p.startswith('/for/') else '0.7'}</priority>\n  </url>\n" for p, _ in out)
+    block = "".join(f"  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{dates.get(p, TODAY)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{'0.8' if p.startswith('/for/') else '0.7'}</priority>\n  </url>\n" for p, _ in out)
     start, end = "  <!-- trade and question pages: scripts/build-trade-pages.py -->\n", "  <!-- end trade and question pages -->\n"
     sm = re.sub(re.escape(start) + r".*?" + re.escape(end), "", sm, flags=re.S)
     sm = sm.replace("</urlset>", start + block + end + "</urlset>")
