@@ -44,6 +44,34 @@ const KEY = (import.meta.env.VITE_PUBLIC_POSTHOG_KEY as string | undefined)?.tri
 const HOST = (import.meta.env.VITE_PUBLIC_POSTHOG_HOST as string | undefined)?.trim()
   || 'https://us.i.posthog.com';
 
+/**
+ * Where the visitor came from, as tagged on the link they clicked
+ * (utm_source and friends; Meta's fbclid; Google's gclid). Read once, when this
+ * module loads, because App removes `?samples=` and `?book=` from the address
+ * straight after; the tags are then sent with the first pageview so PostHog
+ * can say which email, card or ad brought each visitor (13 Dec 2026).
+ */
+const LANDING_TAGS: string = (() => {
+  if (typeof window === 'undefined') return '';
+  try {
+    const from = new URLSearchParams(window.location.search);
+    const keep = new URLSearchParams();
+    from.forEach((v, k) => {
+      if (/^(utm_(source|medium|campaign|content|term)|fbclid|gclid)$/.test(k)) keep.set(k, v.slice(0, 200));
+    });
+    const q = keep.toString();
+    return q ? `?${q}` : '';
+  } catch {
+    return '';
+  }
+})();
+let tagsSent = false;
+
+/** The two things the site is for. Counted as goals in PostHog. */
+export type Goal = 'samples_request' | 'call_request';
+/** Goals reached before the library finished loading, sent on arrival. */
+const pendingGoals: Array<[Goal, Record<string, string | boolean>]> = [];
+
 let started = false;
 /** Set once the portal has been opened. Never cleared: see note above. */
 let ownerSeen = false;
@@ -116,6 +144,10 @@ async function loadPostHog(): Promise<void> {
     pending = null;
     trackPage(tab);
   }
+  while (pendingGoals.length) {
+    const [goal, props] = pendingGoals.shift()!;
+    trackGoal(goal, props);
+  }
 }
 
 /** Report the section a visitor moved to, as though it were a page. */
@@ -135,9 +167,28 @@ export function trackPage(tab: TabType): void {
     return;
   }
 
+  const tags = tagsSent ? '' : LANDING_TAGS;
+  tagsSent = true;
   ph.capture('$pageview', {
-    $current_url: `${window.location.origin}${PATHS[tab] ?? '/'}`,
+    $current_url: `${window.location.origin}${PATHS[tab] ?? '/'}${tags}`,
   });
+}
+
+/**
+ * A visitor sent the free samples form or booked a call. Only the kind of
+ * request and the service go with it: never a name, email or phone number.
+ */
+export function trackGoal(goal: Goal, props: Record<string, string | boolean> = {}): void {
+  if (!KEY || !started || ownerSeen) return;
+  if (!ph) {
+    pendingGoals.push([goal, props]);
+    return;
+  }
+  try {
+    ph.capture(goal, props);
+  } catch {
+    // Analytics never gets in the way of a request.
+  }
 }
 
 /**

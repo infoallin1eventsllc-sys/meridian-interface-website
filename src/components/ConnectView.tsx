@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { TabType, ServiceCategory, Appointment } from '../types';
 import { SERVICES } from '../data/mockData';
 import { submitAppointment, newAppointmentId, NOT_DISCUSSED } from '../lib/leads';
+import { trackGoal } from '../lib/analytics';
 import { SpamTrap, caughtBySpamTrap } from './SpamTrap';
 import { nextBusinessDay, slotLabel, todayISO, TIME_SLOTS } from '../lib/dates';
 
@@ -80,12 +81,12 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
     // Route through the single submission seam: persists locally and, when the
     // marketing backend is connected, delivers to it. See src/lib/leads.ts.
     // A spam bot gets the confirmation and nothing is sent or saved.
-    const result = caughtBySpamTrap(e.currentTarget as HTMLFormElement)
-      ? { delivered: true }
-      : await submitAppointment(newApt);
+    const spam = caughtBySpamTrap(e.currentTarget as HTMLFormElement);
+    const result = spam ? { delivered: true } : await submitAppointment(newApt);
     sendingRef.current = false;
     setSending(false);
     setDelivered(result.delivered);
+    if (!spam) trackGoal(samples ? 'samples_request' : 'call_request', { service: selectedService, delivered: result.delivered, form: 'page' });
 
     if (onAppointmentCreated) {
       onAppointmentCreated(newApt);

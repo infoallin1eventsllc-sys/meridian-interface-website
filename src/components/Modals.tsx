@@ -5,6 +5,7 @@ import { projectSlug } from './ImpactView';
 import { useDialogFocus } from '../lib/useDialogFocus';
 import { MeridianLogo } from './MeridianLogo';
 import { submitAppointment, newAppointmentId, NOT_DISCUSSED } from '../lib/leads';
+import { trackGoal } from '../lib/analytics';
 import { SpamTrap, caughtBySpamTrap } from './SpamTrap';
 import { nextBusinessDay, slotLabel, todayISO, TIME_SLOTS } from '../lib/dates';
 
@@ -122,12 +123,12 @@ export const Modals: React.FC<ModalsProps> = ({
 
     // Single submission seam — persists locally and delivers to the backend when connected.
     // A spam bot gets the confirmation and nothing is sent or saved.
-    const result = caughtBySpamTrap(e.currentTarget as HTMLFormElement)
-      ? { delivered: true }
-      : await submitAppointment(newApt);
+    const spam = caughtBySpamTrap(e.currentTarget as HTMLFormElement);
+    const result = spam ? { delivered: true } : await submitAppointment(newApt);
     sendingRef.current = false;
     setSending(false);
     setDelivered(result.delivered);
+    if (!spam) trackGoal('call_request', { service: modalService, delivered: result.delivered, form: 'quick' });
 
     if (onAppointmentCreated) {
       onAppointmentCreated(newApt);
