@@ -124,7 +124,7 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ onTabChange, onOpenBookM
                 aria-label={`Watch ${item.title}${item.videoSeconds ? `, ${item.videoSeconds} seconds` : ''}`}
                 className="pointer-events-auto inline-flex items-center gap-2 pl-2 pr-4 py-2 rounded-full bg-[#0f172a]/90 text-white font-body font-bold text-xs uppercase tracking-wider shadow-lg hover:bg-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 transition-colors"
               >
-                <span className="material-symbols-outlined text-xl leading-none rounded-full bg-blue-600 p-1" aria-hidden="true">play_arrow</span>
+                <span className="material-symbols-outlined text-xl leading-none rounded-full bg-blue-600 py-1 pl-[5px] pr-[3px]" aria-hidden="true">play_arrow</span>
                 Watch{item.videoSeconds ? ` · ${Math.floor(item.videoSeconds / 60)}:${String(item.videoSeconds % 60).padStart(2, '0')}` : ''}
               </button>
             </div>

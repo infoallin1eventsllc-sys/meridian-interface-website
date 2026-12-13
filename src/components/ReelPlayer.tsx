@@ -188,7 +188,7 @@ export const ReelPlayer: React.FC<ReelPlayerProps> = ({
                 }}
               />
               <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-blue-600 shadow-lg transition-transform group-hover:scale-105">
-                <span className="material-symbols-outlined text-3xl" aria-hidden="true">play_arrow</span>
+                <span className="material-symbols-outlined text-3xl translate-x-[1.5px]" aria-hidden="true">play_arrow</span>
               </span>
               <span className="relative font-display text-sm font-bold tracking-wide">
                 {label}

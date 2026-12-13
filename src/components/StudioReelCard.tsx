@@ -103,7 +103,7 @@ export const StudioReelCard: React.FC<StudioReelCardProps> = ({ onTabChange }) =
             aria-label="Play the studio reel with sound, 31 seconds"
           >
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 shadow-lg">
-              <span className="material-symbols-outlined text-3xl" aria-hidden="true">play_arrow</span>
+              <span className="material-symbols-outlined text-3xl translate-x-[1.5px]" aria-hidden="true">play_arrow</span>
             </span>
             <span className="font-display text-xs font-bold uppercase tracking-widest">Play</span>
           </button>

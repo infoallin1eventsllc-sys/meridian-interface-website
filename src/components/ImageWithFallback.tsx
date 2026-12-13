@@ -58,6 +58,9 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
   frame = false,
 }) => {
   const [failed, setFailed] = useState(false);
+  // Loading state (polish rule, 12 Dec): a soft grey shimmer sits behind the
+  // photo until it has loaded, so a slow phone sees a placeholder, not a hole.
+  const [loaded, setLoaded] = useState(false);
 
   // A new src is a new attempt — otherwise swapping images (the owner's Photo
   // Control does exactly that) would stay stuck on the fallback forever.
@@ -65,6 +68,7 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
   if (src !== lastSrc) {
     setLastSrc(src);
     setFailed(false);
+    setLoaded(false);
   }
 
   // Frame mode decides cover-vs-contain from the real shapes, once loaded.
@@ -103,7 +107,7 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
     // `object-cover` in them belongs to the picture, so it moves inside.
     const shell = className.replace(/\bobject-(cover|contain|center|top|bottom)\b/g, '').trim();
     return (
-      <div ref={box} className={`relative overflow-hidden ${shell}`}>
+      <div ref={box} className={`relative overflow-hidden ${loaded ? '' : 'img-loading'} ${shell}`}>
         {fit === 'contain' && (
           <img
             src={src}
@@ -117,7 +121,7 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
           src={src}
           alt={alt}
           loading="lazy"
-          onLoad={measure}
+          onLoad={(e) => { measure(e); setLoaded(true); }}
           onError={() => setFailed(true)}
           className={`absolute inset-0 w-full h-full ${fit === 'cover' ? 'object-cover' : 'object-contain'}`}
         />
@@ -130,8 +134,9 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
       src={src}
       alt={alt}
       loading="lazy"
+      onLoad={() => setLoaded(true)}
       onError={() => setFailed(true)}
-      className={className}
+      className={`${loaded ? '' : 'img-loading '}${className}`}
     />
   );
 };
