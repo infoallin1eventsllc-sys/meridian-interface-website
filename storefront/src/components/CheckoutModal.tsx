@@ -23,9 +23,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     firstName: 'Sample',
     lastName: 'Customer',
     address: '1200 Main Street, Suite 400',
-    city: 'Houston',
+    city: 'Your City',
     state: 'TX',
-    zip: '77002',
+    zip: '12345',
   });
 
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
