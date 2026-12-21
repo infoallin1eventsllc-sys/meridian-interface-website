@@ -335,7 +335,7 @@ def page(title, desc, path, body, ld):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE}{path}">
-<meta property="og:image" content="{SITE}/images/og-card-2026-12b.jpg">
+<meta property="og:image" content="{SITE}/images/og-card-2026-12c.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
