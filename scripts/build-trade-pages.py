@@ -21,7 +21,7 @@ import os
 import re
 
 SITE = "https://meridianinterface.com"
-TODAY = "2026-12-12"
+TODAY = "2026-12-21"
 PHONE = "281-882-9198"
 EMAIL = "otis@meridianinterface.com"
 
@@ -166,7 +166,7 @@ TRADES = [
          ("Behind the line", "Fifteen seconds of the cooks at work."),
          ("Today's special", "Fast, bright, and easy to post every week."),
      ]},
-    {"slug": "pool-and-spa-service", "who": "pool and spa services", "Who": "Pool and spa services", "biz": "Pool", "service": "web_design", "date": "2026-12-13",
+    {"slug": "pool-and-spa-service", "who": "pool and spa services", "Who": "Pool and spa services", "biz": "Pool", "service": "web_design", "date": "2026-12-21",
      "lede": "A website that fills your weekly route and books repairs, and video ads that show water people want to swim in.",
      "needs": [
          ("Weekly service plans, explained", "What a weekly visit includes, such as chemicals, skimming, brushing and filters, in a short checklist."),
@@ -180,7 +180,7 @@ TRADES = [
          ("What a weekly visit includes", "The checklist, ticked off on screen."),
          ("Equipment check", "The signs a pump or heater needs attention, filmed at the pool pad."),
      ]},
-    {"slug": "painters", "who": "painters", "Who": "Painters", "biz": "Painting", "service": "web_design", "date": "2026-12-13",
+    {"slug": "painters", "who": "painters", "Who": "Painters", "biz": "Painting", "service": "web_design", "date": "2026-12-21",
      "lede": "A website that turns searches for a painter into estimate requests, and video ads that show clean lines and finished rooms.",
      "needs": [
          ("A free estimate button on every screen", "One clear action, with call and text right beside it."),
@@ -239,7 +239,7 @@ QUESTIONS = [
          ("Why it works better than paper", "It never runs out, you can update it any time, and the video shows your work before they call."),
          ("See one", "Our own card is at meridianinterface.com/card, with a video playing on it."),
      ]},
-    {"slug": "how-much-does-a-video-ad-cost", "date": "2026-12-13",
+    {"slug": "how-much-does-a-video-ad-cost", "date": "2026-12-21",
      "q": "How much does a video ad cost for a small business?",
      "short": "A short video ad for social media usually costs about $250 to $2,500 from a freelancer and about $1,000 to $3,000 when it is professionally filmed. Simple ads edited from photos and clips you already have often cost about $100 to $500 each. The money you pay Facebook, Instagram or TikTok to show the ad is separate.",
      "body": [
