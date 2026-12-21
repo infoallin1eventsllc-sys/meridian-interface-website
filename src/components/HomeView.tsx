@@ -21,8 +21,8 @@ interface HomeViewProps {
   onViewService: (serviceId: ServiceCategory) => void;
   /** Open the booking form on this service, with these notes already filled in. */
   onBookService: (serviceId: ServiceCategory, notes?: string) => void;
-  /** Open the free samples request form. */
-  onRequestSamples: () => void;
+  /** Open the quote request form. */
+  onRequestQuote: () => void;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({
@@ -30,7 +30,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onOpenBookModal,
   onViewService,
   onBookService,
-  onRequestSamples
+  onRequestQuote
 }) => {
   const [concept, setConcept] = useState<typeof PORTFOLIO[number] | null>(null);
   const [autoPlay, setAutoPlay] = useState(false);
@@ -90,8 +90,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
     offer.price ? (monthly ? `${offer.price} a month` : `From ${offer.price}`) : 'Price on your quote';
 
   const STEPS = [
-    { icon: 'visibility', title: 'Free samples', text: 'We build samples for your business first: a website, a video ad or a live card, so you see it before you pay anything.' },
-    { icon: 'description', title: 'Your quote', text: 'Pick what you like. You get a written quote that lists every item and what it includes.' },
+    { icon: 'call', title: 'Call or ask', text: 'Call 281-882-9198 or send the quote form. Tell us what your business needs: a website, video ads, a live card or all three.' },
+    { icon: 'description', title: 'Your quote', text: 'You get a written quote that lists every item and what it includes. Nothing is owed until you agree to it.' },
     { icon: 'payments', title: 'Deposit', text: 'A deposit starts the work. How to pay comes with your quote.' },
     { icon: 'draw', title: 'Build and review', text: 'We finish your website, ads and card. You review them and ask for changes.' },
     { icon: 'rocket_launch', title: 'Launch and grow', text: 'You approve, pay the balance and go live. A monthly plan keeps it fresh.' },
@@ -99,8 +99,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   const FAQ = [
     {
-      q: 'What are the free samples?',
-      a: 'We look at your business and build real samples for you: a website made from your own photos if your site needs one, a short video ad and a live digital card. They carry a SAMPLE mark until you buy. There is no cost and no obligation.',
+      q: 'How do I get a quote?',
+      a: 'Call 281-882-9198 or send the quote form. Tell us what your business needs: a website, video ads, a live digital card or all three. You get a written quote that lists every item, and nothing is owed until you have seen it and agreed to it.',
     },
     {
       q: 'How much will it cost?',
@@ -142,30 +142,38 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </h1>
 
             <p className="font-body text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed lg:[text-shadow:0_2px_18px_rgba(4,7,14,0.85)]">
-              We build it for your business first, free, so you see your new website, video ad and
-              live card before you pay. Then pick a package, and stay current with a monthly plan.
+              Call now and get a quote for your website, video ads and live card. Your written quote
+              lists every item, and a monthly plan keeps it current.
             </p>
 
             <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row lg:items-start gap-3 pt-1">
-              <button
-                type="button"
-                onClick={onRequestSamples}
+              {/* The two first steps (Otis, 21 Dec: "Call now and get a quote"):
+                  the call is the main one, the quote form the other. */}
+              <a
+                href="tel:+12818829198"
                 className="whitespace-nowrap w-full sm:w-auto px-7 py-4 bg-blue-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-blue-500 active:scale-[0.98] transition-all shadow-lg shadow-blue-950/40 flex items-center justify-center gap-2"
               >
-                Get free samples
-              </button>
+                <span className="material-symbols-outlined text-lg" aria-hidden="true">call</span>
+                Call now: <span className="tabular-nums">281-882-9198</span>
+              </a>
               <button
                 type="button"
-                onClick={() => goTo('packages')}
-                className="group whitespace-nowrap w-full sm:w-auto px-7 py-4 bg-transparent border border-slate-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-white/5 hover:border-slate-400 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                onClick={onRequestQuote}
+                className="whitespace-nowrap w-full sm:w-auto px-7 py-4 bg-transparent border border-slate-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-white/5 hover:border-slate-400 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
               >
-                See packages
-                <span className="material-symbols-outlined text-lg transition-transform group-hover:translate-y-0.5" aria-hidden="true">arrow_downward</span>
+                Get a quote
               </button>
             </div>
 
             <p className="font-body text-sm text-slate-400 lg:[text-shadow:0_2px_18px_rgba(4,7,14,0.85)]">
-              Or call <a href="tel:+12818829198" className="text-white font-semibold whitespace-nowrap hover:underline">281-882-9198</a>
+              <button
+                type="button"
+                onClick={() => goTo('packages')}
+                className="group inline-flex items-center gap-1 py-2 text-white font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded"
+              >
+                See packages
+                <span className="material-symbols-outlined text-base transition-transform group-hover:translate-y-0.5" aria-hidden="true">arrow_downward</span>
+              </button>
             </p>
           </div>
 
@@ -220,7 +228,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <p className="font-body text-xs font-bold uppercase tracking-widest text-orange-700">Packages</p>
           <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">Choose what fits your business</h2>
           <p className="font-body text-base text-slate-600 leading-relaxed">
-            Start with free samples, or choose a package and we will send your written quote.
+            Choose a package and we will send your written quote. Or call now: <a href="tel:+12818829198" className="inline-block py-1 font-semibold text-slate-900 whitespace-nowrap hover:underline">281-882-9198</a>.
           </p>
         </div>
         {/* The featured package gets the wider column. */}
@@ -277,7 +285,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <section id="how" className="mt-20 px-4 md:px-12 max-w-[1280px] mx-auto space-y-8 scroll-mt-20">
         <div className="max-w-2xl space-y-2">
           <p className="font-body text-xs font-bold uppercase tracking-widest text-orange-700">How it works</p>
-          <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">See it first, then decide</h2>
+          <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">From your quote to launch</h2>
         </div>
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {STEPS.map((s, i) => (
@@ -478,33 +486,42 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* Closing call to action: the same first step as the hero. */}
+      {/* Closing call to action: the same two first steps as the hero. */}
       <section className="mt-20 px-4 md:px-12 max-w-[1280px] mx-auto text-center space-y-6">
         <div className="max-w-2xl mx-auto space-y-3">
           <h2 className="font-display font-black text-3xl md:text-4xl text-slate-900">
-            See it built for your business first
+            Call now and get a quote at Meridian Interface
           </h2>
           <p className="font-body text-slate-600 text-base">
-            Tell us about your business and we will make your free samples. We answer within one business day.
+            Tell us what your business needs and we will send your written quote. We answer within one business day.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <button
-            type="button"
-            onClick={onRequestSamples}
+          <a
+            href="tel:+12818829198"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-blue-600 text-white text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-blue-500 transition-all shadow-lg active:scale-95"
           >
-            Get free samples
+            <span className="material-symbols-outlined text-lg" aria-hidden="true">call</span>
+            Call now: <span className="tabular-nums">281-882-9198</span>
+          </a>
+          <button
+            type="button"
+            onClick={onRequestQuote}
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0f172a] text-white text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-slate-800 transition-all active:scale-95"
+          >
+            Get a quote
           </button>
+        </div>
+        <p className="font-body text-sm text-slate-600">
+          Rather pick a time?{' '}
           <button
             type="button"
             onClick={() => onTabChange('booking')}
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0f172a] text-white text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-slate-800 transition-all active:scale-95"
+            className="py-2 font-semibold text-slate-900 underline underline-offset-2 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
           >
-            <span className="material-symbols-outlined text-lg" aria-hidden="true">event</span>
             Book a call
           </button>
-        </div>
+        </p>
       </section>
     </main>
   );

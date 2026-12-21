@@ -39,7 +39,7 @@ export default function App() {
     if (isUnsubscribe) return 'home';
     const query = new URLSearchParams(window.location.search);
     const remembered = (window.history.state as HistoryEntry | null)?.tab;
-    return query.get('project') ? 'portfolio' : query.has('book') || query.has('samples') ? 'booking' : remembered ?? 'home';
+    return query.get('project') ? 'portfolio' : query.has('book') || query.has('quote') || query.has('samples') ? 'booking' : remembered ?? 'home';
   });
 
   /* Analytics starts once, and never on the unsubscribe page: that page is
@@ -61,18 +61,20 @@ export default function App() {
   useEffect(() => {
     if (isUnsubscribe) return;
     const url = new URL(window.location.href);
-    // `?samples=<service>` (the trade and question pages, Dec 2026) opens the
-    // free samples form the same way.
-    const samples = url.searchParams.get('samples');
-    const want = url.searchParams.get('book') ?? samples;
+    // `?quote=<service>` (the trade and question pages) opens the quote form the
+    // same way. `?samples=` is the old name for it: links already out there
+    // (emails, shared pages) still land on the form.
+    const quote = url.searchParams.get('quote') ?? url.searchParams.get('samples');
+    const want = url.searchParams.get('book') ?? quote;
     if (want === null) return;
     const services: ServiceCategory[] = ['web_design', 'video_ads', 'live_cards', 'app_design', 'dashboards', 'logo_brand', 'systems', 'tech_stack', 'full_package'];
     if (services.includes(want as ServiceCategory)) setPreselectedService(want as ServiceCategory);
-    if (samples !== null) setBookingPurpose('samples');
+    if (quote !== null) setBookingPurpose('quote');
     setCurrentTab('booking');
     // Read once: left in the address, every refresh and every copied link reopened the form.
     url.searchParams.delete('book');
     url.searchParams.delete('samples');
+    url.searchParams.delete('quote');
     window.history.replaceState(window.history.state, '', url);
   }, [isUnsubscribe]);
 
@@ -126,8 +128,8 @@ export default function App() {
 
   // Notes a booking starts with: the brief from the Services page scope builder.
   const [bookingNotes, setBookingNotes] = useState('');
-  // What the booking form is for: a call, or a request for free samples.
-  const [bookingPurpose, setBookingPurpose] = useState<'appointment' | 'samples'>('appointment');
+  // What the booking form is for: a call, or a request for a written quote.
+  const [bookingPurpose, setBookingPurpose] = useState<'appointment' | 'quote'>('appointment');
   const handleQuickBookService = (serviceId: ServiceCategory, brief = '') => {
     setPreselectedService(serviceId);
     setBookingNotes(brief);
@@ -139,10 +141,10 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // "Get free samples" anywhere on the site: the same form, without a time to pick.
-  const handleRequestSamples = () => {
+  // "Get a quote" anywhere on the site: the same form, without a time to pick.
+  const handleRequestQuote = () => {
     handleQuickBookService('web_design', '');
-    setBookingPurpose('samples');
+    setBookingPurpose('quote');
   };
 
   // A section of the home page (Packages, How it works) from any page.
@@ -173,7 +175,7 @@ export default function App() {
       home: 'Websites, Video Ads & Live Digital Cards for Local Businesses | Meridian Interface',
       services: 'Services: Websites, Video Ads, Live Cards and Dashboards | Meridian Interface',
       portfolio: 'Our Work: Working Demos | Meridian Interface',
-      booking: bookingPurpose === 'samples' ? 'Get Free Samples | Meridian Interface' : 'Book a Call | Meridian Interface',
+      booking: bookingPurpose === 'quote' ? 'Get a Quote | Meridian Interface' : 'Book a Call | Meridian Interface',
       bucket: 'Your Saved List | Meridian Interface',
       appointments: 'My Appointments | Meridian Interface',
       owner_invoice: 'Studio Portal | Meridian Interface',
@@ -257,7 +259,7 @@ export default function App() {
         onOpenBookModal={() => setIsBookModalOpen(true)}
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
-        onRequestSamples={handleRequestSamples}
+        onRequestQuote={handleRequestQuote}
         onGoToSection={handleGoToSection}
       />
 
@@ -271,7 +273,7 @@ export default function App() {
             onOpenBookModal={() => setIsBookModalOpen(true)}
             onViewService={handleViewService}
             onBookService={handleQuickBookService}
-            onRequestSamples={handleRequestSamples}
+            onRequestQuote={handleRequestQuote}
           />
         )}
 
@@ -333,11 +335,11 @@ export default function App() {
         onTabChange={handleTabChange}
         onOpenBookModal={() => setIsBookModalOpen(true)}
         onOpenLegal={handleOpenLegal}
-        onRequestSamples={handleRequestSamples}
+        onRequestQuote={handleRequestQuote}
       />
 
       {/* Floating Bottom Navigation Bar for Mobile */}
-      <BottomNav currentTab={currentTab} onTabChange={handleTabChange} onRequestSamples={handleRequestSamples} onGoToSection={handleGoToSection} />
+      <BottomNav currentTab={currentTab} onTabChange={handleTabChange} onRequestQuote={handleRequestQuote} onGoToSection={handleGoToSection} />
 
       {/* All Interactive Modals & Drawers */}
       <Modals
@@ -348,7 +350,7 @@ export default function App() {
         isMobileMenuOpen={isMobileMenuOpen}
         onCloseMobileMenu={() => setIsMobileMenuOpen(false)}
         onTabChange={handleTabChange}
-        onRequestSamples={handleRequestSamples}
+        onRequestQuote={handleRequestQuote}
         onGoToSection={handleGoToSection}
         onViewService={handleViewService}
         onOpenProject={handleOpenProject}

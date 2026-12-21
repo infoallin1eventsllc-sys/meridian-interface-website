@@ -4,17 +4,17 @@ import { TabType } from '../types';
 interface BottomNavProps {
   currentTab: TabType;
   onTabChange: (tab: TabType) => void;
-  onRequestSamples: () => void;
+  onRequestQuote: () => void;
   /** Scroll to a section of the home page, e.g. 'packages'. */
   onGoToSection: (id: string) => void;
 }
 
 /*
- * The phone's bottom bar: the four places a visitor goes, with free samples,
+ * The phone's bottom bar: the four places a visitor goes, with Get a quote,
  * the first step of every job, raised in the middle. My appointments lives in
  * the footer and the menu; most visitors have none.
  */
-export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onTabChange, onRequestSamples, onGoToSection }) => {
+export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onTabChange, onRequestQuote, onGoToSection }) => {
   const item = (active: boolean) =>
     `flex flex-col items-center gap-0.5 px-1 min-[400px]:px-2 py-1 transition-colors ${
       active ? 'text-[#0f172a]' : 'text-slate-600 hover:text-slate-900'
@@ -34,10 +34,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onTabChange, o
         </button>
 
         <button
-          onClick={onRequestSamples}
+          onClick={onRequestQuote}
           className="flex items-center px-3.5 py-2.5 bg-blue-600 text-white rounded-full transition-transform active:scale-95 shadow-md -mt-4"
         >
-          <span className="font-body text-[10px] font-bold uppercase tracking-wider leading-tight text-center whitespace-nowrap">Free samples</span>
+          <span className="font-body text-[10px] font-bold uppercase tracking-wider leading-tight text-center whitespace-nowrap">Get a quote</span>
         </button>
 
         <button onClick={() => onGoToSection('packages')} className={item(false)}>

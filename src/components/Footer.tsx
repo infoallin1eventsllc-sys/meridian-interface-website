@@ -11,10 +11,10 @@ interface FooterProps {
   onOpenBookModal: () => void;
   /** Opens the legal page at one of its two documents. */
   onOpenLegal: (doc: 'privacy' | 'terms') => void;
-  onRequestSamples: () => void;
+  onRequestQuote: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onTabChange, onOpenBookModal, onOpenLegal, onRequestSamples }) => {
+export const Footer: React.FC<FooterProps> = ({ onTabChange, onOpenBookModal, onOpenLegal, onRequestQuote }) => {
   // The studio login is always reachable. An earlier version hid it whenever no
   // passcode was configured, on the theory that a gate nobody can pass should
   // not be advertised — but the effect was that the owner shipped the site and
@@ -114,10 +114,10 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange, onOpenBookModal, on
 
         <div className="text-center md:text-right space-y-2">
           <button
-            onClick={onRequestSamples}
+            onClick={onRequestQuote}
             className="px-5 py-2.5 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-blue-500 transition-all shadow-sm"
           >
-            Get free samples
+            Get a quote
           </button>
           <div className="flex flex-col items-center md:items-end gap-1.5 pt-1">
             <span className="font-body text-xs text-slate-400">

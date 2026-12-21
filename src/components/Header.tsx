@@ -9,7 +9,7 @@ interface HeaderProps {
   onOpenBookModal: () => void;
   onOpenSearch: () => void;
   onOpenMobileMenu: () => void;
-  onRequestSamples: () => void;
+  onRequestQuote: () => void;
   /** Scroll to a section of the home page, e.g. 'packages'. */
   onGoToSection: (id: string) => void;
 }
@@ -20,7 +20,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenBookModal,
   onOpenSearch,
   onOpenMobileMenu,
-  onRequestSamples,
+  onRequestQuote,
   onGoToSection
 }) => {
   const navClass = (active: boolean) =>
@@ -75,10 +75,10 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           <button
-            onClick={onRequestSamples}
+            onClick={onRequestQuote}
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider rounded-md hover:bg-blue-500 active:scale-[0.98] transition-all shadow-sm"
           >
-            Get free samples
+            Get a quote
           </button>
         </div>
       </div>

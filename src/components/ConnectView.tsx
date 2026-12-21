@@ -12,8 +12,8 @@ interface AppointmentBookingViewProps {
   /** Starts the notes field, e.g. with the brief built on the Services page. */
   initialNotes?: string;
   onAppointmentCreated?: (appointment: Appointment) => void;
-  /** 'samples': a request for free samples, with no call time to pick. */
-  purpose?: 'appointment' | 'samples';
+  /** 'quote': a request for a written quote, with no call time to pick. */
+  purpose?: 'appointment' | 'quote';
 }
 
 export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
@@ -23,7 +23,7 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
   onAppointmentCreated,
   purpose = 'appointment'
 }) => {
-  const samples = purpose === 'samples';
+  const quote = purpose === 'quote';
   const [website, setWebsite] = useState('');
   // Booking Form State
   const [selectedService, setSelectedService] = useState<ServiceCategory>(preselectedService);
@@ -66,15 +66,15 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
       clientPhone,
       companyName,
       serviceType: selectedService,
-      serviceTitle: samples ? `Free samples: ${activeServiceObj.title}` : activeServiceObj.title,
-      preferredDate: samples ? todayISO() : preferredDate,
-      preferredTimeSlot: samples ? 'No call needed: free samples request' : preferredTimeSlot,
+      serviceTitle: quote ? `Quote request: ${activeServiceObj.title}` : activeServiceObj.title,
+      preferredDate: quote ? todayISO() : preferredDate,
+      preferredTimeSlot: quote ? 'No call needed: quote request' : preferredTimeSlot,
       budgetRange,
-      notes: samples
-        ? ['Free samples request.', website.trim() && `Website or social page: ${website.trim()}`, notes.trim()].filter(Boolean).join(' ')
+      notes: quote
+        ? ['Quote request.', website.trim() && `Website or social page: ${website.trim()}`, notes.trim()].filter(Boolean).join(' ')
         : notes,
-      // A samples request books no call: it is in review until the samples go out.
-      status: samples ? 'In Review' : 'Scheduled',
+      // A quote request books no call: it is in review until the quote goes out.
+      status: quote ? 'In Review' : 'Scheduled',
       createdAt: todayISO()
     };
 
@@ -86,7 +86,7 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
     sendingRef.current = false;
     setSending(false);
     setDelivered(result.delivered);
-    if (!spam) trackGoal(samples ? 'samples_request' : 'call_request', { service: selectedService, delivered: result.delivered, form: 'page' });
+    if (!spam) trackGoal(quote ? 'quote_request' : 'call_request', { service: selectedService, delivered: result.delivered, form: 'page' });
 
     if (onAppointmentCreated) {
       onAppointmentCreated(newApt);
@@ -112,15 +112,15 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
       {/* Page Title */}
       <section className="mb-10 max-w-3xl space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#0f172a] text-white rounded-full text-xs font-bold uppercase tracking-widest">
-          {!samples && <span className="material-symbols-outlined text-sm" aria-hidden="true">calendar_add_on</span>}
-          {samples ? 'Free samples' : 'Book with Meridian'}
+          {!quote && <span className="material-symbols-outlined text-sm" aria-hidden="true">calendar_add_on</span>}
+          {quote ? 'Get a quote' : 'Book with Meridian'}
         </div>
         <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-slate-900 font-black leading-tight tracking-tight">
-          {samples ? 'Get free samples for your business' : 'Book a call'}
+          {quote ? 'Get a quote for your business' : 'Book a call'}
         </h1>
         <p className="font-body text-base md:text-lg text-slate-600 leading-relaxed">
-          {samples
-            ? 'Tell us about your business. We build samples of your website, video ad and live card from your own photos and brand, and email them to you. Free, with no obligation.'
+          {quote
+            ? <>Tell us what your business needs: a website, video ads, a live digital card or something bigger. You get a written quote that lists every item and what it includes. Or call now: <a href="tel:+12818829198" className="inline-block py-1 font-semibold text-slate-900 whitespace-nowrap hover:underline">281-882-9198</a>.</>
             : 'Talk one on one about your website, video ads, live card or dashboard'}
         </p>
       </section>
@@ -134,7 +134,7 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
 
           <div className="space-y-2">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">
-              {samples ? 'Request' : 'Appointment Reference'} #{createdAppointment.id}
+              {quote ? 'Request' : 'Appointment Reference'} #{createdAppointment.id}
             </span>
             <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">
               {delivered ? 'Request sent' : 'Saved on this device'}
@@ -157,7 +157,7 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               <span className="text-slate-500 font-semibold shrink-0">Service:</span>
               <span className="font-bold text-slate-900 text-right">{createdAppointment.serviceTitle}</span>
             </div>
-            {!samples && (<>
+            {!quote && (<>
             <div className="flex justify-between gap-4 border-b border-slate-200 pb-2">
               <span className="text-slate-500 font-semibold">Scheduled Date:</span>
               <span className="font-bold text-slate-900">{createdAppointment.preferredDate}</span>
@@ -195,11 +195,11 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               <span className="material-symbols-outlined text-base text-blue-700" aria-hidden="true">schedule</span>
               What happens next
             </div>
-            {samples ? (
+            {quote ? (
             <p className="text-xs text-slate-600 leading-relaxed">
-              We look at your business and email you your samples. There is no cost and no obligation. If you like
-              them, you get a written quote that lists every item and what it includes, and nothing is owed until
-              you have seen it and agreed to it.
+              We reply within one business day. Once we understand what you need, you get a written quote that
+              lists every item and says plainly what it does and does not include. Nothing is owed until you have
+              seen it and agreed to it.
             </p>
             ) : (
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -219,10 +219,10 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               View in My Appointments
             </button>
             <button
-              onClick={samples ? () => onTabChange && onTabChange('home') : handleReset}
+              onClick={quote ? () => onTabChange && onTabChange('home') : handleReset}
               className="px-6 py-3.5 bg-slate-100 text-slate-700 font-body font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-slate-200 transition-all"
             >
-              {samples ? 'Back to home' : 'Book another appointment'}
+              {quote ? 'Back to home' : 'Book another appointment'}
             </button>
           </div>
 
@@ -238,11 +238,11 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100 pb-2">
                   <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]">1</span>
-                  {samples ? 'What interests you most' : 'What do you need'}
+                  {quote ? 'What do you need a quote for' : 'What do you need'}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {(samples ? SERVICES.filter((x) => ['web_design', 'video_ads', 'live_cards'].includes(x.id)) : SERVICES).map((s) => (
+                  {SERVICES.map((s) => (
                     <button
                       type="button"
                       key={s.id}
@@ -272,7 +272,7 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
                 </div>
               </div>
 
-              {!samples && (<>
+              {!quote && (<>
               {/* Step 2: Date & Time Picker */}
               <div className="space-y-3 pt-2">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100 pb-2">
@@ -316,7 +316,7 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               {/* Step 3: Contact & Project Details */}
               <div className="space-y-3 pt-2">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100 pb-2">
-                  <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]">{samples ? 2 : 3}</span>
+                  <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]">{quote ? 2 : 3}</span>
                   Your details
                 </div>
 
@@ -384,13 +384,13 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
                   </div>
                 </div>
 
-                {samples && (
+                {quote && (
                   <div className="pt-2">
-                    <label htmlFor="sample-website" className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    <label htmlFor="quote-website" className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
                       Your website or social page
                     </label>
                     <input
-                      id="sample-website"
+                      id="quote-website"
                       type="text"
                       inputMode="url"
                       placeholder="e.g. yourbusiness.com or instagram.com/yourbusiness"
@@ -403,12 +403,12 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
 
                 <div className="pt-2">
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                    {samples ? 'Anything we should know' : 'Tell us about your project'}
+                    {quote ? 'Tell us what you need' : 'Tell us about your project'}
                   </label>
                   <textarea
                     rows={3}
                     aria-label="Project goals, description, or references"
-                    placeholder={samples ? 'What you sell, who your customers are, anything you would like to see' : 'A few words about your website, video ads, card or dashboard'}
+                    placeholder={quote ? 'What you sell, who your customers are, and what you want built' : 'A few words about your website, video ads, card or dashboard'}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     className="w-full border border-slate-200 bg-slate-50 rounded-lg p-3 text-sm outline-none focus:border-slate-900 transition-colors resize-none"
@@ -421,8 +421,8 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
                 disabled={sending}
                 className="w-full bg-[#0f172a] text-white py-4 font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-slate-800 active:scale-[0.98] transition-all shadow-md flex items-center justify-center gap-2 mt-4 disabled:opacity-60 disabled:cursor-wait"
               >
-                {!samples && <span className="material-symbols-outlined text-lg" aria-hidden="true">event_available</span>}
-                {sending ? 'Sending…' : samples ? 'Send my free samples request' : 'Request appointment'}
+                {!quote && <span className="material-symbols-outlined text-lg" aria-hidden="true">event_available</span>}
+                {sending ? 'Sending…' : quote ? 'Send my quote request' : 'Request appointment'}
               </button>
             </form>
           </div>
@@ -433,8 +433,8 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
                 <span className="material-symbols-outlined text-3xl text-blue-400" aria-hidden="true">verified</span>
                 <div>
-                  <h3 className="font-display font-bold text-lg">{samples ? 'Your free samples' : 'Your appointment'}</h3>
-                  <p className="text-slate-400 text-xs">{samples ? 'Made for your business by Otis' : 'One on one with Otis'}</p>
+                  <h3 className="font-display font-bold text-lg">{quote ? 'Your quote' : 'Your appointment'}</h3>
+                  <p className="text-slate-400 text-xs">{quote ? 'Written for your business by Otis' : 'One on one with Otis'}</p>
                 </div>
               </div>
 
@@ -452,10 +452,10 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               <div className="pt-4 border-t border-slate-800 space-y-2 text-[11px] text-slate-400">
                 <div className="flex items-center gap-1.5 text-emerald-400 font-bold">
                   <span className="material-symbols-outlined text-sm" aria-hidden="true">lock</span>
-                  {samples ? 'Free, with no obligation' : 'No commitment to book'}
+                  {quote ? 'Nothing owed until you agree' : 'No commitment to book'}
                 </div>
-                <p>{samples
-                  ? 'Samples carry a SAMPLE mark. If you like them, you get a written quote; nothing is owed until you agree to it.'
+                <p>{quote
+                  ? 'Your written quote lists every item and what it includes. You decide after you have read it.'
                   : 'To change or cancel, email otis@meridianinterface.com or call 281-882-9198. My appointments shows what you have booked.'}</p>
               </div>
             </div>

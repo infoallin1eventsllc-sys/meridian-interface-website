@@ -204,7 +204,7 @@ QUESTIONS = [
          ("Where those numbers come from", "They are the ranges we found on the public pricing pages of independent web studios in December 2026. Large agencies charge more; do-it-yourself builders charge less but leave the work to you."),
          ("What changes the price", "The number of pages, writing the words, professional photos, online booking or ordering, and whether you need a store. Ask for an itemised quote so you can see each line."),
          ("Monthly costs to plan for", "Hosting and care plans we found ran about $20 to $199 a month, depending on how many edits are included."),
-         ("How Meridian prices", "We build free samples for your business first. If you like them, you get a written quote that lists every item. Nothing is owed until you have seen it and agreed to it."),
+         ("How Meridian prices", "Call 281-882-9198 or send the quote form and tell us what you need. You get a written quote that lists every item. Nothing is owed until you have seen it and agreed to it."),
      ]},
     {"slug": "do-i-need-a-website-if-i-have-a-facebook-page",
      "q": "Do I need a website if I already have a Facebook page?",
@@ -229,7 +229,7 @@ QUESTIONS = [
      "body": [
          ("What takes the time", "Gathering photos and the words for each service usually takes longer than the build itself."),
          ("How to go faster", "Send your logo, your best photos and a list of your services at the start."),
-         ("At Meridian", "We build free samples first, so you see the direction before any work is paid for. Your quote gives the timeline for your project."),
+         ("At Meridian", "Your written quote gives the timeline for your project, so you know the dates before any work is paid for."),
      ]},
     {"slug": "what-is-a-live-digital-business-card",
      "q": "What is a live digital business card?",
@@ -246,7 +246,7 @@ QUESTIONS = [
          ("Where those numbers come from", "They are the ranges in public video pricing guides we found in December 2026. Brand films and full production shoots cost far more; do-it-yourself apps cost less but leave the work to you."),
          ("What changes the price", "Filming on location versus using your own photos and clips, a voiceover, licensed music, how many versions you want, and how many shapes (Reels, feed, square, widescreen) are delivered."),
          ("The cost of showing the ad", "Paying to show an ad is separate from making it. You set that budget yourself in Facebook, Instagram or TikTok, and you can start small and stop any time."),
-         ("How Meridian prices", "We make a free sample ad from your own photos first. If you like it, you get a written quote that lists every item. Nothing is owed until you have seen it and agreed to it."),
+         ("How Meridian prices", "Call 281-882-9198 or send the quote form and tell us what you want the ad to do. You get a written quote that lists every item. Nothing is owed until you have seen it and agreed to it."),
      ]},
 ]
 
@@ -344,7 +344,7 @@ def page(title, desc, path, body, ld):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<header><div class="w"><a class="brand" href="/"><img src="/brand/meridian-mark.png" alt="" width="30" height="30">Meridian Interface</a><a class="btn sm" href="/?samples=web_design">Get free samples</a></div></header>
+<header><div class="w"><a class="brand" href="/"><img src="/brand/meridian-mark.png" alt="" width="30" height="30">Meridian Interface</a><a class="btn sm" href="/?quote=web_design">Get a quote</a></div></header>
 <main>
 {body}
 </main>
@@ -360,13 +360,13 @@ def crumbs(items):
 
 
 def cta_block(service):
-    return f"""<section><div class="w"><div class="cta"><div><h2>See it built for your business first</h2><p>Tell us about your business. We build free samples of your website, video ad and live card and email them to you. No cost, no obligation.</p></div><div class="row"><a class="btn" href="/?samples={service}">Get free samples</a><a class="btn ghost" href="tel:+12818829198">Call {PHONE}</a></div></div></div></section>"""
+    return f"""<section><div class="w"><div class="cta"><div><h2>Call now and get a quote at Meridian Interface</h2><p>Tell us what your business needs. You get a written quote that lists every item, and nothing is owed until you agree to it.</p></div><div class="row"><a class="btn" href="tel:+12818829198">Call now: {PHONE}</a><a class="btn ghost" href="/?quote={service}">Get a quote</a></div></div></div></section>"""
 
 
 def trade_page(t, others):
     path = f"/for/{t['slug']}/"
     title = f"Websites and Video Ads for {t['Who']} | Meridian Interface"
-    desc = f"Websites, video ads and live digital business cards for {t['who']} in your city or small town. See free samples built for your business before you pay."
+    desc = f"Websites, video ads and live digital business cards for {t['who']} in your city or small town. Call now and get a written quote for your business."
     needs = "".join(f'<div class="need"><span class="n">{i + 1:02d}</span><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, (h, p) in enumerate(t["needs"]))
     ads = "".join(f'<div class="ad"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["ads"])
     mock = "".join(f"<div>{e(h)}</div>" for h, _ in t["needs"][1:4])
@@ -376,7 +376,7 @@ def trade_page(t, others):
   <div>
     <h1>Websites and video ads for {e(t['who'])} in your city or small town</h1>
     <p class="lede">{e(t['lede'])}</p>
-    <div class="row"><a class="btn" href="/?samples={t['service']}">Get free samples for your business</a><span class="call">or call <a href="tel:+12818829198">{PHONE}</a></span></div>
+    <div class="row"><a class="btn" href="/?quote={t['service']}">Get a quote for your business</a><span class="call">or call now: <a href="tel:+12818829198">{PHONE}</a></span></div>
   </div>
   <div class="phone" role="img" aria-label="Example layout of a {e(t['who'])} website on a phone">
     <div class="ph-top">Your {e(t['biz'])} Co.</div>
@@ -390,7 +390,7 @@ def trade_page(t, others):
 <section><div class="w"><h2>What a website for {e(t['who'])} needs on a phone</h2><p class="sub">Most of your visitors are on a phone, ready to call or book. These are the five things we build in first.</p><div class="needs">{needs}</div></div></section>
 <section><div class="w"><h2>Video ad ideas for {e(t['who'])}</h2><p class="sub">Short ads made from your own photos and footage, in every shape the social apps use. Paid clients get two versions of each ad, so you can see which one brings more calls.</p><div class="ads">{ads}</div></div></section>
 <section><div class="w"><h2>A live digital card that plays your ad</h2><p class="sub">A phone page your customers open from a link or the QR code on your truck or counter. Your video plays on it, and one tap calls, texts, books or saves your contact. <a href="/card/">See ours</a>.</p></div></section>
-<section><div class="w"><h2>How it works</h2><div class="steps"><div class="step"><h3>1. Free samples</h3><p>We look at your business and build samples of your website, video ad and card, from your own photos.</p></div><div class="step"><h3>2. Your quote</h3><p>Pick what you like. You get a written quote that lists every item. Nothing is owed until you agree.</p></div><div class="step"><h3>3. Launch</h3><p>We finish it, you review it, and it goes live. A monthly plan keeps it current.</p></div></div></div></section>
+<section><div class="w"><h2>How it works</h2><div class="steps"><div class="step"><h3>1. Call or ask</h3><p>Call {PHONE} or send the quote form. Tell us what your business needs: a website, video ads, a live card or all three.</p></div><div class="step"><h3>2. Your quote</h3><p>You get a written quote that lists every item. Nothing is owed until you agree.</p></div><div class="step"><h3>3. Launch</h3><p>We finish it, you review it, and it goes live. A monthly plan keeps it current.</p></div></div></div></section>
 {cta_block(t['service'])}
 <section><div class="w"><h2>Other trades we build for</h2><div class="links">{links}</div><h2 style="margin-top:28px">Questions owners ask</h2><div class="links">{qlinks}</div></div></section>"""
     ld = {"@context": "https://schema.org", "@graph": [

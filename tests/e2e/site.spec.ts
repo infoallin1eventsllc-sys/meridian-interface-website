@@ -129,3 +129,40 @@ test('publishes a security contact', async ({ request }) => {
   expect(res.ok()).toBe(true);
   expect(await res.text()).toContain('Contact: mailto:');
 });
+
+// The first step on the site is a call or a written quote (Otis, 21 Dec 2026:
+// "Call now and get a quote at Meridian Interface", in place of free samples).
+test.describe('asking for a quote', () => {
+  test('the home page offers a call and a quote, and no free samples', async ({ page, backend: _backend }) => {
+    await openHome(page);
+    await expect(page.locator('main a[href="tel:+12818829198"]').filter({ hasText: /Call now/i }).first()).toBeVisible();
+    await expect(page.locator('main button').filter({ hasText: /^Get a quote$/i }).first()).toBeVisible();
+    expect(await page.evaluate(() => /free samples?/i.test(document.body.innerText))).toBe(false);
+    expect(await sidewaysScroll(page)).toBe(0);
+  });
+
+  for (const link of ['/?quote=video_ads', '/?samples=video_ads']) {
+    test(`${link} opens the quote form`, async ({ page, backend: _backend }) => {
+      await page.goto(link);
+      await expect(page.locator('h1')).toContainText('Get a quote for your business');
+      await expect(page).toHaveTitle(/Get a Quote/);
+      // Read once, then taken out of the address.
+      expect(new URL(page.url()).search).toBe('');
+    });
+  }
+
+  test('a filled quote form is sent as a quote request', async ({ page, backend }) => {
+    await page.goto('/?quote=web_design');
+    const form = page.locator('main form');
+    for (const input of await form.locator('input:not([type=date]):not([tabindex="-1"])').all()) {
+      const type = await input.getAttribute('type');
+      await input.fill(type === 'email' ? 'visitor@example.com' : type === 'tel' ? '2815550100' : 'Test Visitor');
+    }
+    await form.locator('button[type=submit]').click();
+    await expect.poll(() => backend.intake.length).toBe(1);
+    const sent = backend.intake[0] as { type: string; payload: Record<string, string> };
+    expect(sent.payload.serviceTitle).toMatch(/^Quote request: /);
+    expect(sent.payload.preferredTimeSlot).toBe('No call needed: quote request');
+    expect(sent.payload.status).toBe('In Review');
+  });
+});

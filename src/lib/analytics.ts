@@ -68,7 +68,7 @@ const LANDING_TAGS: string = (() => {
 let tagsSent = false;
 
 /** The two things the site is for. Counted as goals in PostHog. */
-export type Goal = 'samples_request' | 'call_request';
+export type Goal = 'quote_request' | 'call_request';
 /** Goals reached before the library finished loading, sent on arrival. */
 const pendingGoals: Array<[Goal, Record<string, string | boolean>]> = [];
 
@@ -175,7 +175,7 @@ export function trackPage(tab: TabType): void {
 }
 
 /**
- * A visitor sent the free samples form or booked a call. Only the kind of
+ * A visitor sent the quote form or booked a call. Only the kind of
  * request and the service go with it: never a name, email or phone number.
  */
 export function trackGoal(goal: Goal, props: Record<string, string | boolean> = {}): void {

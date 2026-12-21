@@ -17,7 +17,7 @@ interface ModalsProps {
   isMobileMenuOpen: boolean;
   onCloseMobileMenu: () => void;
   onTabChange: (tab: TabType) => void;
-  onRequestSamples: () => void;
+  onRequestQuote: () => void;
   /** Scroll to a section of the home page, e.g. 'packages'. */
   onGoToSection: (id: string) => void;
   /** Open the Services page on one service. */
@@ -35,7 +35,7 @@ export const Modals: React.FC<ModalsProps> = ({
   isMobileMenuOpen,
   onCloseMobileMenu,
   onTabChange,
-  onRequestSamples,
+  onRequestQuote,
   onGoToSection,
   onViewService,
   onOpenProject,
@@ -435,12 +435,19 @@ export const Modals: React.FC<ModalsProps> = ({
               <button
                 onClick={() => {
                   onCloseMobileMenu();
-                  onRequestSamples();
+                  onRequestQuote();
                 }}
                 className="w-full bg-blue-600 text-white py-3 font-body font-bold text-xs uppercase tracking-widest rounded-lg"
               >
-                Get free samples
+                Get a quote
               </button>
+              <a
+                href="tel:+12818829198"
+                className="mt-3 w-full flex items-center justify-center gap-2 border border-slate-300 text-slate-900 py-3 font-body font-bold text-xs uppercase tracking-widest rounded-lg"
+              >
+                <span className="material-symbols-outlined text-base" aria-hidden="true">call</span>
+                Call now: <span className="tabular-nums">281-882-9198</span>
+              </a>
             </div>
           </div>
         </div>
