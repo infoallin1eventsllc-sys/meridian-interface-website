@@ -216,7 +216,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             icon="contactless"
             title="Live digital cards"
             text="A card that opens on any phone with your ad playing, and one tap to call, book, get directions or save your contact."
-            media={<img src="/card/share-card-3.jpg" alt="Otis Williams's live digital business card" className="w-full rounded-lg border border-slate-200 self-center" loading="lazy" />}
+            media={<img src="/card/share-card-4.jpg" alt="Otis Williams's live digital business card" className="w-full rounded-lg border border-slate-200 self-center" loading="lazy" />}
             action={{ label: 'Open my live card', href: '/card/' }}
           />
         </div>
