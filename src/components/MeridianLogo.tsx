@@ -10,8 +10,12 @@ import React from 'react';
  * as a fallback, because a wrong logo that renders looks exactly like a right
  * one and nobody goes looking.
  *
- * The mark is a cropped window onto his transparent master, so it is his
- * artwork to the pixel. The wordmark beside it is live text, which is what lets
+ * Since 29 Dec 2026 the mark is the colour logo from his ad endings (his word:
+ * "we can put that logo onto the Meridian Interface website too"), cut from
+ * the ad's own frame and never redrawn: /brand/meridian-mark-ads.png. Its legs
+ * are near-black, so on the navy footer it sits on a small light tile in the
+ * ad's own ground colour. His gray master stays at /brand/meridian-mark.png.
+ * The wordmark beside it is live text, which is what lets
  * it be dark on a light header and light on a dark footer — his lockup file has
  * the wordmark in near-black and would disappear on the navy footer. Where the
  * background is guaranteed light, prefer the whole lockup file instead: see
@@ -30,12 +34,29 @@ interface MeridianLogoProps {
 export const MeridianLogoMark: React.FC<{
   size?: number;
   className?: string;
-  /** Accepted and ignored: there is one mark, and it reads on both grounds.
-      Kept so existing call sites do not have to change. */
+  /** Kept so existing call sites do not have to change. */
   lightMode?: boolean;
-}> = ({ size = 36, className = '' }) => (
+  /** On a dark ground: put the mark on a light tile so its dark legs read. */
+  onDark?: boolean;
+}> = ({ size = 36, className = '', onDark = false }) => onDark ? (
+  <span
+    className={`shrink-0 inline-flex items-center justify-center rounded-lg bg-[#f9f4ef] ${className}`}
+    style={{ width: size + 10, height: size + 10 }}
+  >
+    <img
+      src="/brand/meridian-mark-ads.png"
+      width={size}
+      height={size}
+      alt=""
+      aria-hidden="true"
+      decoding="async"
+      className="object-contain"
+      style={{ width: size, height: size }}
+    />
+  </span>
+) : (
   <img
-    src="/brand/meridian-mark.png"
+    src="/brand/meridian-mark-ads.png"
     width={size}
     height={size}
     alt=""
@@ -60,7 +81,7 @@ export const MeridianLogo: React.FC<MeridianLogoProps> = ({
   return (
     <div className={`inline-flex items-center gap-3.5 ${className}`}>
       <span className="flex-shrink-0 flex items-center justify-center">
-        <MeridianLogoMark size={size} />
+        <MeridianLogoMark size={size} onDark={lightText} />
       </span>
 
       {!iconOnly &&

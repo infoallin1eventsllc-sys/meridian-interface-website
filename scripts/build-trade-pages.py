@@ -344,7 +344,7 @@ def page(title, desc, path, body, ld):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<header><div class="w"><a class="brand" href="/"><img src="/brand/meridian-mark.png" alt="" width="30" height="30">Meridian Interface</a><a class="btn sm" href="/?quote=web_design">Get a quote</a></div></header>
+<header><div class="w"><a class="brand" href="/"><img src="/brand/meridian-mark-ads.png" alt="" width="30" height="30">Meridian Interface</a><a class="btn sm" href="/?quote=web_design">Get a quote</a></div></header>
 <main>
 {body}
 </main>
