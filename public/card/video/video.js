@@ -1,24 +1,22 @@
-// The card's video: plays silently on a loop; the speaker button turns its sound on and off.
-// It stays a still picture for people who ask their phone for less motion.
+// The card's video starts by itself, silently (phones do not allow sound before a tap), and loops.
+// No button sits on it (Otis, 28 Dec 2026: "The volume button is an eyesore"): tapping the ad turns its sound on and off.
+// It stays a still picture for people who ask their phone for less motion, until they tap it.
 (function () {
+  // The old address of the animated card opens its own saved page now.
+  if (location.pathname.replace(/\/(index\.html)?$/, '') === '/card' && /[?&]v=b(&|$)/.test(location.search)) { location.replace('/card/animated/'); return; }
   var v = document.querySelector('.reel video');
   if (!v) return;
-  // The animated ad Otis kept for later: /card/?v=b shows the card with it instead.
-  if (/[?&]v=b(&|$)/.test(location.search)) {
-    var root = document.documentElement;
-    root.style.setProperty('--ratio', '720/406');
-    root.style.setProperty('--rn', '1.7734');
-    root.style.setProperty('--pos', '50% 50%');
-    root.style.setProperty('--vbg', '#29334b');
-    root.className = root.className.replace(/\bsq\b/, '');
-    v.poster = '/card/video/card-b.jpg';
-    v.src = '/card/video/card-b.mp4';
-  }
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function go() { var p = v.play(); if (p && p.catch) p.catch(function () { /* the phone refused; the still picture stays */ }); }
+  function sound() {
+    if (v.paused) { still = false; v.muted = false; go(); } else { v.muted = !v.muted; }
+    v.setAttribute('aria-pressed', String(!v.muted));
+  }
+  v.setAttribute('role', 'button'); v.setAttribute('tabindex', '0'); v.setAttribute('aria-pressed', 'false');
+  v.addEventListener('click', sound);
+  v.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sound(); } });
   if (still) { v.removeAttribute('autoplay'); v.pause(); } else { go(); }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && !still) go(); else if (document.hidden) v.muted = true, sync(); });
-  var b = document.querySelector('.snd');
-  function sync() { if (b) b.setAttribute('aria-pressed', String(!v.muted)); }
-  if (b) b.addEventListener('click', function () { v.muted = !v.muted; if (!v.muted) { still = false; go(); } sync(); });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && !still) go(); else if (document.hidden) { v.muted = true; v.setAttribute('aria-pressed', 'false'); }
+  });
 })();
