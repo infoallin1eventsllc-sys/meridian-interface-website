@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "motion": "^13.1.1",
-    "posthog-js": "^1.433.5",
+    "posthog-js": "^1.467.18",
     "qrcode": "^1.5.4",
     "react": "^19.0.1",
     "react-dom": "^19.0.1"
