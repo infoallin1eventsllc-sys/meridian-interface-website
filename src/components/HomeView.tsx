@@ -17,8 +17,8 @@ import { ConceptModal } from './ConceptModal';
 interface HomeViewProps {
   onTabChange: (tab: TabType) => void;
   onOpenBookModal: () => void;
-  /** Open the Services page on this service. */
-  onViewService: (serviceId: ServiceCategory) => void;
+  /** Open the Portfolio on one kind of work: the websites, or the video ads. */
+  onSeeWork: (kind: 'web_design' | 'video_ads') => void;
   /** Open the booking form on this service, with these notes already filled in. */
   onBookService: (serviceId: ServiceCategory, notes?: string) => void;
   /** Open the quote request form. */
@@ -28,7 +28,7 @@ interface HomeViewProps {
 export const HomeView: React.FC<HomeViewProps> = ({
   onTabChange,
   onOpenBookModal,
-  onViewService,
+  onSeeWork,
   onBookService,
   onRequestQuote
 }) => {
@@ -203,14 +203,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
             title="Websites"
             text="Big clear photos of your work, and your number and a way to book or ask for a quote on every screen."
             media={<PhoneFilm src="/video/big-boy-subs-phone.mp4" poster="/video/big-boy-subs-phone-poster.jpg" label="A restaurant website we built, scrolling on a phone" aspect="aspect-[9/16]" className="w-[58%] mx-auto" />}
-            action={{ label: 'See websites', onClick: () => onViewService('web_design') }}
+            action={{ label: 'See websites', onClick: () => onSeeWork('web_design') }}
           />
           <ProductCard
             icon="movie"
             title="Video ads"
             text="Short ads made from your own photos and brand, set to music that fits your trade, ready for every social app."
             media={<PhoneFilm src={BRAND_AD.local} poster={BRAND_AD.poster} label="A Meridian video ad" aspect="aspect-video" className="w-full self-center" frameless />}
-            action={{ label: 'See video ads', onClick: () => onViewService('video_ads') }}
+            action={{ label: 'See video ads', onClick: () => onSeeWork('video_ads') }}
           />
           <ProductCard
             icon="contactless"

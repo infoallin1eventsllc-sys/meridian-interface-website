@@ -6,8 +6,18 @@ import { PORTFOLIO } from '../data/mockData';
 import { useImageOverrides, resolveImage } from '../lib/imageStore';
 import { ImageWithFallback } from './ImageWithFallback';
 import { ConceptModal } from './ConceptModal';
+import { VideoAdsGallery } from './VideoAdsGallery';
+
+/** The kinds of work the Portfolio can be narrowed to. */
+export type WorkFilter = 'all' | 'web_design' | 'video_ads' | 'app_design' | 'systems' | 'dashboards' | 'logo_brand';
 
 interface ImpactViewProps {
+  /** Which kind of work is showing. Held by the app, so a home-page button can open the
+      Portfolio on the websites or the video ads, and Back returns to the same view. */
+  filter: WorkFilter;
+  onFilterChange: (filter: WorkFilter) => void;
+  /** Opened by "See websites" or "See video ads": start at the work, not at the page heading. */
+  landOnResults?: boolean;
   onTabChange: (tab: TabType) => void;
   onOpenBookModal: () => void;
   /** The piece whose panel should be open: from a ?project= link, Back/Forward, or search. */
@@ -24,8 +34,7 @@ interface ImpactViewProps {
  */
 export const projectSlug = (item: PortfolioItem) => item.slug ?? item.demo?.match(/\/demos\/([\w-]+)/)?.[1] ?? item.id;
 
-export const ImpactView: React.FC<ImpactViewProps> = ({ onTabChange, onOpenBookModal, openProject = null, onProjectChange }) => {
-  const [filter, setFilter] = useState<'all' | 'systems' | 'dashboards' | 'web_design' | 'app_design' | 'logo_brand'>('all');
+export const ImpactView: React.FC<ImpactViewProps> = ({ filter, onFilterChange, landOnResults = false, onTabChange, onOpenBookModal, openProject = null, onProjectChange }) => {
   const [activeItem, setActiveItem] = useState<PortfolioItem | null>(
     () => (openProject && PORTFOLIO.find(p => projectSlug(p) === openProject)) || null,
   );
@@ -51,9 +60,19 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ onTabChange, onOpenBookM
   // Re-render when the owner updates any managed image from the Photo Control portal.
   useImageOverrides();
 
+  // Read once, when the page opens. Two frames, so the cards have their height before the jump.
+  useEffect(() => {
+    if (!landOnResults) return;
+    requestAnimationFrame(() => requestAnimationFrame(() =>
+      document.getElementById('work-results')?.scrollIntoView({ block: 'start' })));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // The video ads are films, not demos: they have their own gallery below the demo cards.
   const filteredPortfolio = filter === 'all'
     ? PORTFOLIO
     : PORTFOLIO.filter(p => p.category === filter);
+  const showAds = filter === 'all' || filter === 'video_ads';
 
   return (
     <main className="pt-24 pb-24 md:pb-16 px-4 md:px-12 max-w-[1440px] mx-auto animate-fadeIn bg-slate-50 min-h-screen">
@@ -64,7 +83,7 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ onTabChange, onOpenBookM
           Working Demos
         </div>
         <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-slate-900 font-extrabold leading-tight tracking-tight">
-          Websites, apps, systems and brands
+          Websites, video ads, apps, systems and brands
         </h1>
         <p className="font-body text-base md:text-lg text-slate-600 leading-relaxed">
           Working demos we built to show what each kind of project becomes. Open one and try it.
@@ -76,6 +95,7 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ onTabChange, onOpenBookM
         {[
           { id: 'all', label: 'All projects', icon: 'apps' },
           { id: 'web_design', label: 'Web Design', icon: 'language' },
+          { id: 'video_ads', label: 'Video Ads', icon: 'movie' },
           { id: 'app_design', label: 'Mobile Apps', icon: 'phone_iphone' },
           { id: 'systems', label: 'Business Systems', icon: 'account_tree' },
           { id: 'dashboards', label: 'Dashboards', icon: 'dashboard' },
@@ -83,7 +103,7 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ onTabChange, onOpenBookM
         ].map(cat => (
           <button
             key={cat.id}
-            onClick={() => setFilter(cat.id as any)}
+            onClick={() => onFilterChange(cat.id as WorkFilter)}
             aria-pressed={filter === cat.id}
             className={`px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all ${
               filter === cat.id
@@ -97,7 +117,10 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ onTabChange, onOpenBookM
         ))}
       </section>
 
+      <div id="work-results" className="scroll-mt-24" />
+
       {/* Portfolio Grid */}
+      {filteredPortfolio.length > 0 && (
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
         {filteredPortfolio.map((item) => (
           /* One card, three things a visitor can do: save it, open the real
@@ -202,6 +225,9 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ onTabChange, onOpenBookM
           </div>
         ))}
       </section>
+      )}
+
+      {showAds && <VideoAdsGallery />}
 
       <ConceptModal
         item={activeItem}

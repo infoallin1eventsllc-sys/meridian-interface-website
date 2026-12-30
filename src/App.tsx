@@ -7,7 +7,7 @@ import { BottomNav } from './components/BottomNav';
 import { Footer } from './components/Footer';
 import { HomeView } from './components/HomeView';
 import { SolutionsView } from './components/SolutionsView';
-import { ImpactView } from './components/ImpactView';
+import { ImpactView, WorkFilter } from './components/ImpactView';
 import { ConnectView } from './components/ConnectView';
 import { DashboardView } from './components/DashboardView';
 import { LegalView } from './components/LegalView';
@@ -23,7 +23,7 @@ const OwnerInvoiceView = lazy(() =>
 
 /** What a browser history entry remembers: the section, which legal page and service it was
     showing, and how far down the visitor had scrolled when they left it. */
-type HistoryEntry = { tab: TabType; legal: 'privacy' | 'terms'; service: ServiceCategory; y?: number };
+type HistoryEntry = { tab: TabType; legal: 'privacy' | 'terms'; service: ServiceCategory; work?: WorkFilter; y?: number };
 
 export default function App() {
   // An unsubscribe link must work for someone who has never seen this site and
@@ -109,9 +109,19 @@ export default function App() {
   const rememberScroll = () =>
     window.history.replaceState({ ...window.history.state, y: window.scrollY }, '');
 
+  // Which kind of work the Portfolio opens on. The menu opens it on everything; the home page's
+  // "See websites" and "See video ads" open it on just those.
+  const [workFilter, setWorkFilter] = useState<WorkFilter>(
+    () => (window.history.state as HistoryEntry | null)?.work ?? 'all',
+  );
+  // True when the Portfolio was opened by one of those two buttons: it then opens at the work
+  // itself, below the page heading and the filter buttons, which fill a phone's first screen.
+  const [workLanding, setWorkLanding] = useState(false);
   const handleTabChange = (tab: TabType) => {
     rememberScroll();
     forgetProject();
+    setWorkLanding(false);
+    if (tab === 'portfolio') setWorkFilter('all');
     setCurrentTab(tab);
     trackPage(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -124,6 +134,15 @@ export default function App() {
   const handleViewService = (serviceId: ServiceCategory) => {
     setServicesFocus(serviceId);
     handleTabChange('services');
+  };
+  // "See websites" and "See video ads" on the home page: straight to the work itself.
+  const handleSeeWork = (kind: WorkFilter) => {
+    rememberScroll();
+    forgetProject();
+    setWorkFilter(kind);
+    setWorkLanding(true);
+    setCurrentTab('portfolio');
+    trackPage('portfolio');
   };
 
   // Notes a booking starts with: the brief from the Services page scope builder.
@@ -189,12 +208,14 @@ export default function App() {
   // returns to the previous section instead of leaving the site.
   useEffect(() => {
     if (isUnsubscribe) return;
-    const entry = { tab: currentTab, legal: legalDoc, service: servicesFocus };
+    const entry = { tab: currentTab, legal: legalDoc, service: servicesFocus, work: workFilter };
     const here = window.history.state as HistoryEntry | null;
     if (!here?.tab) window.history.replaceState({ ...here, ...entry }, '');
     else if (here.tab !== entry.tab || here.legal !== entry.legal || here.service !== entry.service)
       window.history.pushState(entry, '');
-  }, [currentTab, legalDoc, servicesFocus, isUnsubscribe]);
+    // Changing the kind of work shown is the same page: remember it, add no Back step.
+    else if (here.work !== entry.work) window.history.replaceState({ ...here, work: entry.work }, '');
+  }, [currentTab, legalDoc, servicesFocus, workFilter, isUnsubscribe]);
 
   useEffect(() => {
     if (isUnsubscribe) return;
@@ -205,6 +226,8 @@ export default function App() {
       if (!entry?.tab) return;
       setLegalDoc(entry.legal);
       setServicesFocus(entry.service);
+      setWorkFilter(entry.work ?? 'all');
+      setWorkLanding(false);
       setOpenProject(new URLSearchParams(window.location.search).get('project'));
       setCurrentTab(entry.tab);
       setIsMobileMenuOpen(false);
@@ -271,7 +294,7 @@ export default function App() {
           <HomeView
             onTabChange={handleTabChange}
             onOpenBookModal={() => setIsBookModalOpen(true)}
-            onViewService={handleViewService}
+            onSeeWork={handleSeeWork}
             onBookService={handleQuickBookService}
             onRequestQuote={handleRequestQuote}
           />
@@ -288,6 +311,9 @@ export default function App() {
 
         {currentTab === 'portfolio' && (
           <ImpactView
+            filter={workFilter}
+            onFilterChange={setWorkFilter}
+            landOnResults={workLanding}
             onTabChange={handleTabChange}
             onOpenBookModal={() => setIsBookModalOpen(true)}
             openProject={openProject}
