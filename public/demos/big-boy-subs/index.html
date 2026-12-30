@@ -52,7 +52,7 @@ h1{font-size:clamp(46px,12.4vw,84px)}
 #shade{position:absolute;left:19%;right:19%;top:84%;height:11%;border-radius:50%;background:radial-gradient(closest-side,rgba(28,16,6,.62),rgba(28,16,6,.25) 60%,transparent);transition:opacity .5s}
 [data-bg=monterey] #shade{opacity:0}
 #top{--p:115%;-webkit-mask-image:linear-gradient(97deg,#000 calc(var(--p) - 14%),transparent var(--p));mask-image:linear-gradient(97deg,#000 calc(var(--p) - 14%),transparent var(--p))}
-#base{visibility:hidden}#base.on{visibility:visible}
+#shade{display:none}#base{visibility:hidden}#base.on{visibility:visible}
 #top.wipe{transition:--p .95s cubic-bezier(.45,.05,.3,1)}
 .ctl{position:absolute;z-index:4;left:0;bottom:6px;display:flex;gap:8px}
 .ctl button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:rgba(6,44,62,.72);font-size:14px;font-weight:500}
