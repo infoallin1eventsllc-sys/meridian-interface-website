@@ -314,6 +314,7 @@ export default function App() {
             filter={workFilter}
             onFilterChange={setWorkFilter}
             landOnResults={workLanding}
+            onBookAd={(note) => handleQuickBookService('video_ads', note)}
             onTabChange={handleTabChange}
             onOpenBookModal={() => setIsBookModalOpen(true)}
             openProject={openProject}

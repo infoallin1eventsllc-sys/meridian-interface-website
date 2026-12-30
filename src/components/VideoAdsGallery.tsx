@@ -3,16 +3,19 @@ import { VIDEO_ADS, VideoAd, adCover, adFilm, adLength } from '../data/videoAds'
 
 /**
  * The video ads, as a wall of covers. Pressing one opens it large enough to watch on any
- * screen, with sound, and with one thing to do next: ask for a quote.
+ * screen, with sound, and with one thing to do next: book an appointment for an ad like it.
+ * The appointment form opens on video ads with the chosen ad named in its notes.
  *
  * No film loads until its cover is pressed (the <video> is not mounted before then), so
  * the whole wall costs a visitor only its small pictures. The player is a dialog: Escape, the
  * close button or a click outside closes it, and focus returns to the cover that opened it.
  */
-export const VideoAdsGallery: React.FC = () => {
+export const VideoAdsGallery: React.FC<{ onBook?: (note: string) => void }> = ({ onBook }) => {
   const [playing, setPlaying] = useState<VideoAd | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const closeButton = useRef<HTMLButtonElement | null>(null);
+
+  const bookClass = 'w-full py-3 bg-blue-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-blue-500 transition-colors flex items-center justify-center gap-1.5';
 
   const close = () => {
     setPlaying(null);
@@ -37,7 +40,7 @@ export const VideoAdsGallery: React.FC = () => {
       <div className="max-w-2xl space-y-2 mb-6">
         <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">Video ads</h2>
         <p className="font-body text-base text-slate-600 leading-relaxed">
-          Ads we made to show each kind of business what we build. Yours is made from your own photos, logo and colors. Press one to watch it.
+          Ads we made to show each kind of business what we build. Yours is made from your own photos, logo and colors. Press one to watch it, and book an appointment when you see one you like.
         </p>
       </div>
 
@@ -109,13 +112,21 @@ export const VideoAdsGallery: React.FC = () => {
               preload="auto"
               className="block rounded-xl bg-black aspect-[9/16] h-[min(72svh,40rem)] max-w-full shadow-2xl"
             />
-            <a
-              href="/?quote=video_ads"
-              className="w-full py-3 bg-blue-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-blue-500 transition-colors flex items-center justify-center gap-1.5"
-            >
-              Get a quote for your ad
-              <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
-            </a>
+            {onBook ? (
+              <button
+                type="button"
+                onClick={() => { const chosen = playing; setPlaying(null); onBook(`Video ad I liked: ${chosen.for}.`); }}
+                className={bookClass}
+              >
+                Book an appointment for this ad
+                <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+              </button>
+            ) : (
+              <a href="/?book=video_ads" className={bookClass}>
+                Book an appointment for this ad
+                <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+              </a>
+            )}
           </div>
         </div>
       )}

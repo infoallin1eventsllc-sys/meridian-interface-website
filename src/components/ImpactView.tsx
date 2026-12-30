@@ -18,6 +18,8 @@ interface ImpactViewProps {
   onFilterChange: (filter: WorkFilter) => void;
   /** Opened by "See websites" or "See video ads": start at the work, not at the page heading. */
   landOnResults?: boolean;
+  /** A visitor chose a video ad: open the appointment form on video ads, with that ad named in the notes. */
+  onBookAd?: (note: string) => void;
   onTabChange: (tab: TabType) => void;
   onOpenBookModal: () => void;
   /** The piece whose panel should be open: from a ?project= link, Back/Forward, or search. */
@@ -34,7 +36,7 @@ interface ImpactViewProps {
  */
 export const projectSlug = (item: PortfolioItem) => item.slug ?? item.demo?.match(/\/demos\/([\w-]+)/)?.[1] ?? item.id;
 
-export const ImpactView: React.FC<ImpactViewProps> = ({ filter, onFilterChange, landOnResults = false, onTabChange, onOpenBookModal, openProject = null, onProjectChange }) => {
+export const ImpactView: React.FC<ImpactViewProps> = ({ filter, onFilterChange, landOnResults = false, onBookAd, onTabChange, onOpenBookModal, openProject = null, onProjectChange }) => {
   const [activeItem, setActiveItem] = useState<PortfolioItem | null>(
     () => (openProject && PORTFOLIO.find(p => projectSlug(p) === openProject)) || null,
   );
@@ -227,7 +229,7 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ filter, onFilterChange, 
       </section>
       )}
 
-      {showAds && <VideoAdsGallery />}
+      {showAds && <VideoAdsGallery onBook={onBookAd} />}
 
       <ConceptModal
         item={activeItem}
