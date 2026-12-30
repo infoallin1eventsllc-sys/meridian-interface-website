@@ -84,10 +84,10 @@ function draw(focus){
 const press=()=>{if($('add'))$('add').textContent=`Add to order, ${usd(PRICE[pick.meat])}`;CATS.forEach(c=>c.o.forEach(o=>$('o-'+o[0]).setAttribute('aria-pressed',pick[c.id]===o[0])))};
 function show(wipe){ // the new sandwich wipes in from the left over the old one
  const src=file();clearTimeout(wt);
- topI.classList.remove('wipe');topI.style.maskImage=topI.style.webkitMaskImage=wipe?'':'none';if(wipe){base.src=topI.dataset.now||base.src;topI.style.setProperty('--p','0%')}
+ topI.classList.remove('wipe');topI.style.maskImage=topI.style.webkitMaskImage=wipe?'':'none';base.classList.toggle('on',!!wipe);if(wipe){base.src=topI.dataset.now||base.src;topI.style.setProperty('--p','0%')}
  topI.src=src;topI.dataset.now=src;topI.alt='Your sub: '+list();
  if(!wipe){base.src=src;topI.style.setProperty('--p','115%');return}
- const go=()=>{topI.offsetWidth;topI.style.removeProperty('mask-image');topI.style.removeProperty('-webkit-mask-image');topI.classList.add('wipe');topI.style.setProperty('--p','115%');wt=setTimeout(()=>{base.src=src;topI.classList.remove('wipe');topI.style.maskImage=topI.style.webkitMaskImage='none'},1000)};
+ const go=()=>{topI.offsetWidth;topI.style.removeProperty('mask-image');topI.style.removeProperty('-webkit-mask-image');topI.classList.add('wipe');topI.style.setProperty('--p','115%');wt=setTimeout(()=>{base.classList.remove('on');base.src=src;topI.classList.remove('wipe');topI.style.maskImage=topI.style.webkitMaskImage='none'},1000)};
  topI.decode?topI.decode().then(go,go):go();
 }
 /* the film plays once, and the panel follows it */
@@ -95,7 +95,10 @@ const BEATS=[[4.2,0,'seeded'],[5.6,1,'roastbeef'],[7.2,2,'cheddar']];
 function step(){if(!film)return;if(paint()&&base.style.opacity!=='0'){base.style.opacity=topI.style.opacity=0;cv.style.visibility='visible';cv.style.opacity=1}for(const[t,c,o]of BEATS)if(v.currentTime>=t&&pick[CATS[c].id]!==o){pick[CATS[c].id]=o;press()}requestAnimationFrame(step)}
 function endFilm(){film=false;show(false);const f=()=>{base.style.opacity=topI.style.opacity=1;requestAnimationFrame(()=>{cv.style.opacity=0});clearTimeout(ht);ht=setTimeout(()=>{if(!film)cv.style.visibility='hidden'},350);v.pause()};topI.decode?topI.decode().then(f,f):f();$('play').textContent='Watch it again';if(motion)$('float').classList.add('go')}
 function startFilm(){Object.assign(pick,{bread:'italian',meat:'turkey',cheese:'swiss'});draw();$('float').classList.remove('go');
- if(!paint){endFilm();return}try{v.currentTime=0}catch(e){}film=true;$('play').textContent='Skip';const p=v.play();if(p)p.then(step,()=>{if(film)endFilm()});else step()}
+ if(!paint){endFilm();return}try{v.currentTime=0}catch(e){}film=true;$('play').textContent='Skip';clearTimeout(ht);
+ const run=()=>{if(!film)return;const p=v.play();if(p)p.then(step,()=>{if(film)endFilm()});else step()};
+ if(!v.seeking||v.readyState<1){run();return}
+ v.addEventListener('seeked',()=>{if(!film)return;paint();cv.style.visibility='visible';cv.style.opacity=1;ht=setTimeout(()=>{if(film){base.style.opacity=topI.style.opacity=0;run()}},320)},{once:true})}
 v.addEventListener('ended',()=>{if(film)endFilm()});v.addEventListener('error',()=>{if(film)endFilm()},true);
 $('play').onclick=()=>{if(film){Object.assign(pick,{bread:'seeded',meat:'roastbeef',cheese:'cheddar'});press();endFilm()}else startFilm()};
 $('motion').onclick=e=>{motion=!motion;e.target.textContent=motion?'Motion off':'Motion on';e.target.setAttribute('aria-pressed',!motion);if(!motion){if(film)$('play').click();$('float').classList.remove('go')}else $('float').classList.add('go');setBg($('build').dataset.bg)};

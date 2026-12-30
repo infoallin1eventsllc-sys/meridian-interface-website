@@ -52,6 +52,7 @@ h1{font-size:clamp(46px,12.4vw,84px)}
 #shade{position:absolute;left:14%;right:14%;top:78%;height:13%;border-radius:50%;background:radial-gradient(closest-side,rgba(28,16,6,.62),rgba(28,16,6,.25) 60%,transparent);transition:opacity .5s}
 [data-bg=monterey] #shade{opacity:0}
 #top{--p:115%;-webkit-mask-image:linear-gradient(97deg,#000 calc(var(--p) - 14%),transparent var(--p));mask-image:linear-gradient(97deg,#000 calc(var(--p) - 14%),transparent var(--p))}
+#base{visibility:hidden}#base.on{visibility:visible}
 #top.wipe{transition:--p .95s cubic-bezier(.45,.05,.3,1)}
 .ctl{position:absolute;z-index:4;left:0;bottom:6px;display:flex;gap:8px}
 .ctl button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:rgba(6,44,62,.72);font-size:14px;font-weight:500}
@@ -164,7 +165,7 @@ body{padding-top:46px}html{scroll-padding-top:158px}.nav{top:46px}
 <section class="hero gut" id="build" data-bg="deck"><div class="scene" id="scene"></div><div class="wrap" id="hero">
  <div class="head"><h1>Stacked high by the sea.</h1><p>Build your sub and watch it come together. Ready in about 15 minutes.</p><p class="note"><b>For your business</b>Customers build their own order and see exactly what they are getting before they buy.</p></div>
  <div class="stage"><div class="film" id="film"><div id="shade"></div><div class="float" id="float">
-   <img id="base" src="img/seeded-roastbeef-cheddar.webp" alt=""><img id="top" src="img/seeded-roastbeef-cheddar.webp" alt="Your sub: seeded bread, roast beef and cheddar">
+   <img id="base" src="img/start.webp" alt=""><img id="top" src="img/start.webp" fetchpriority="high" alt="Your sub: Italian bread, turkey and Swiss">
    <canvas id="gl" width="1280" height="720" aria-hidden="true"></canvas></div></div>
   <div class="ctl"><button id="play">Skip</button><button id="motion" aria-pressed="false">Motion off</button></div></div>
  <div class="panel" id="panel"></div>
