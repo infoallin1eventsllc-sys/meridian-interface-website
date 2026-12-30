@@ -97,7 +97,7 @@ function endFilm(){film=false;show(false);const f=()=>{base.style.opacity=topI.s
 function startFilm(){Object.assign(pick,{bread:'italian',meat:'turkey',cheese:'swiss'});draw();$('float').classList.remove('go');
  if(!paint){endFilm();return}try{v.currentTime=0}catch(e){}film=true;$('play').textContent='Skip';clearTimeout(ht);
  const run=()=>{if(!film)return;const p=v.play();if(p)p.then(step,()=>{if(film)endFilm()});else step()};
- if(!v.seeking||v.readyState<1){run();return}
+ if(!v.seeking||v.readyState<1){clearTimeout(startFilm.t);startFilm.t=setTimeout(run,700);return}   // a beat on the whole sandwich before it opens
  v.addEventListener('seeked',()=>{if(!film)return;paint();cv.style.visibility='visible';cv.style.opacity=1;ht=setTimeout(()=>{if(film){base.style.opacity=topI.style.opacity=0;run()}},320)},{once:true})}
 v.addEventListener('ended',()=>{if(film)endFilm()});v.addEventListener('error',()=>{if(film)endFilm()},true);
 $('play').onclick=()=>{if(film){Object.assign(pick,{bread:'seeded',meat:'roastbeef',cheese:'cheddar'});press();endFilm()}else startFilm()};
