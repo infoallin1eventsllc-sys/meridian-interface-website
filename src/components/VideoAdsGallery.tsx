@@ -6,7 +6,7 @@ import { VIDEO_ADS, VideoAd, adCover, adFilm, adLength } from '../data/videoAds'
  * screen, with sound, and with one thing to do next: ask for a quote.
  *
  * No film loads until its cover is pressed (the <video> is not mounted before then), so
- * twelve ads cost a visitor twelve small pictures. The player is a dialog: Escape, the
+ * the whole wall costs a visitor only its small pictures. The player is a dialog: Escape, the
  * close button or a click outside closes it, and focus returns to the cover that opened it.
  */
 export const VideoAdsGallery: React.FC = () => {
