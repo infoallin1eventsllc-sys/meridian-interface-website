@@ -25,7 +25,6 @@ const LABEL = {
   'meridian-crm': 'Meridian CRM — operations hub',
   'modern-street': 'MODERN_STREET — streetwear storefront',
   'fog-city': 'Fog City Roasters — coffee brand site',
-  'big-boy-subs': 'Big Boy Subs — restaurant ordering site',
   healthcare: 'CarePulse — doctor-patient healthcare dashboard',
   'secrets-of-cint': 'Secrets of Cint — candle house website',
   'drone-command': 'Meridian Interface Drone Command — drone operations console',
@@ -39,6 +38,14 @@ const LABEL = {
  * hand-written page with no root div; its <main id="main"> plays that part.
  */
 const ROOT = { 'agent-dashboard': 'id="main"' };
+
+/**
+ * Pages that carry their own Meridian bar, title and structured data, because
+ * the bar also holds a control of the page. Big Boy Subs is one hand-written
+ * page whose bar has the "Show business notes" button; stamping it would remove
+ * that button. They are left exactly as they are.
+ */
+const OWN_BAR = new Set(['big-boy-subs']);
 
 const styles = `
 <style id="meridian-demo-bar-style">
@@ -157,6 +164,7 @@ let done = 0, updated = 0;
 for (const slug of readdirSync(DEMOS)) {
   const file = join(DEMOS, slug, 'index.html');
   if (!existsSync(file)) continue;
+  if (OWN_BAR.has(slug)) { console.log(`${slug}: carries its own bar, left alone`); continue; }
   const before = readFileSync(file, 'utf8');
   const had = before.includes('meridian-demo-bar');
   let html = unstamp(before);
