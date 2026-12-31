@@ -208,6 +208,67 @@ export const SERVICES: ServiceDetail[] = [
  * leads with the day it fixes and lets the term arrive afterwards, defined.
  */
 export const PORTFOLIO: PortfolioItem[] = [
+  // Otis, 31 Dec 2026: the websites lead, in this order: Outburst, Big Boy Subs, The Frame Shop.
+  {
+    id: 'p6',
+    title: 'Outburst',
+    explainerId: 'exp_ecommerce',
+    category: 'web_design',
+    categoryLabel: 'Online Store',
+    client: 'Clothing Brand',
+    year: '2026',
+    demo: '/demos/outburst/',
+    image: '/images/portfolio/outburst.jpg',
+    gallery: [
+      { src: '/images/portfolio/outburst.jpg', caption: 'The first screen: one jacket, one big idea and the price tag' },
+      { src: '/images/portfolio/outburst-film.jpg', caption: 'Scrolling plays the film: the jacket bursts open and people wear it' },
+      { src: '/images/portfolio/outburst-people.jpg', caption: 'Four people, four colors, each with height, size and a button to that jacket' },
+      { src: '/images/portfolio/outburst-poster.jpg', caption: 'The poster maker: shoppers put their own word behind the jacket' },
+      { src: '/images/portfolio/outburst-buy.jpg', caption: 'Color, size, a size finder and how many are left' },
+      { src: '/images/portfolio/outburst-checkout.jpg', caption: 'Checkout in two short steps. A demonstration, so nothing is charged' },
+      { src: '/images/portfolio/outburst-owner.jpg', caption: 'The owner\'s side: every order, stock by size and new products' },
+    ],
+    summary: 'A launch page for a clothing brand with one jacket to sell. Scrolling plays a film: the jacket bursts open, changes color and lands on four people. Shoppers find their size and check out in two short steps, and the owner sees the order arrive and the stock drop. It is a demonstration, so nothing gets charged.',
+    highlights: ['Film that plays as you scroll', 'Checkout in two short steps', 'Orders and stock for the owner'],
+  },
+  {
+    id: 'p4',
+    title: 'Big Boy Subs',
+    explainerId: 'exp_web_business',
+    category: 'web_design',
+    categoryLabel: 'Restaurant Website',
+    client: 'Food & Beverage',
+    year: '2026',
+    demo: '/demos/big-boy-subs/',
+    image: '/images/portfolio/big-boy-subs-cover.jpg',
+    gallery: [
+      { src: '/images/portfolio/big-boy-subs-cover.jpg', caption: 'The whole visit on a phone: build it, pick it, check out' },
+      { src: '/images/portfolio/big-boy-subs-build.jpg', caption: 'The sub builder: choose the bread, meat and cheese and watch the sub stack up' },
+      { src: '/images/portfolio/big-boy-subs-picks.jpg', caption: 'Top picks, each with its photo, price and one button' },
+      { src: '/images/portfolio/big-boy-subs-order.jpg', caption: 'The order, with chips, drinks and cookies offered before checkout' },
+      { src: '/images/portfolio/big-boy-subs-catering.jpg', caption: 'The catering planner works out the platters from the headcount' },
+    ],
+    summary: 'A one-page website for a seaside sandwich shop. Visitors build a sub and watch it stack up, add sides, choose pickup or delivery and see the total. It also has a catering planner and three shops with live hours. A button shows business owners what each part does for them. It is a demonstration, so nothing gets charged.',
+    highlights: ['Sub that builds as you choose', 'Full order with sides and total', 'Catering planner'],
+  },
+  {
+    id: 'p2',
+    title: 'The Frame Shop',
+    explainerId: 'exp_web_business',
+    category: 'web_design',
+    categoryLabel: 'Trade Business Website',
+    client: 'Motorcycle Service',
+    year: '2026',
+    demo: '/demos/frame-shop/',
+    image: '/images/portfolio/frame-shop.jpg',
+    gallery: [
+      { src: '/images/portfolio/frame-shop.jpg', caption: 'The shop front page: what it does, and one way in' },
+      { src: '/images/portfolio/frame-shop-booking.jpg', caption: 'Booking an inspection: the bike, the symptom, a time slot' },
+      { src: '/images/portfolio/frame-shop-work.jpg', caption: 'Case studies, each with the measurement before and after' },
+    ],
+    summary: 'A working site for a motorcycle frame and alignment shop. It explains each service in plain terms, shows real laser measurements before and after and gives every booking a ticket number. The shop tracks each job and takes payment at the counter from the back office.',
+    highlights: ['Booking issues a real ticket number', 'Case studies show the measurement', 'Counter till and job tracking']
+  },
   {
     id: 'p10',
     title: 'Tech Stack for Growing Businesses',
@@ -324,24 +385,6 @@ export const PORTFOLIO: PortfolioItem[] = [
     highlights: ['Agents suggest, you approve', 'Seven layouts, from sales teams to salons', 'Safe to try, nothing gets sent']
   },
   {
-    id: 'p2',
-    title: 'The Frame Shop',
-    explainerId: 'exp_web_business',
-    category: 'web_design',
-    categoryLabel: 'Trade Business Website',
-    client: 'Motorcycle Service',
-    year: '2026',
-    demo: '/demos/frame-shop/',
-    image: '/images/portfolio/frame-shop.jpg',
-    gallery: [
-      { src: '/images/portfolio/frame-shop.jpg', caption: 'The shop front page: what it does, and one way in' },
-      { src: '/images/portfolio/frame-shop-booking.jpg', caption: 'Booking an inspection: the bike, the symptom, a time slot' },
-      { src: '/images/portfolio/frame-shop-work.jpg', caption: 'Case studies, each with the measurement before and after' },
-    ],
-    summary: 'A working site for a motorcycle frame and alignment shop. It explains each service in plain terms, shows real laser measurements before and after and gives every booking a ticket number. The shop tracks each job and takes payment at the counter from the back office.',
-    highlights: ['Booking issues a real ticket number', 'Case studies show the measurement', 'Counter till and job tracking']
-  },
-  {
     id: 'p1',
     title: 'CarePulse',
     explainerId: 'exp_web_app',
@@ -410,26 +453,6 @@ export const PORTFOLIO: PortfolioItem[] = [
     highlights: ['A real working back end', 'Sends updates to the firm\'s tools', 'Candidates deleted on request']
   },
   {
-    id: 'p4',
-    title: 'Big Boy Subs',
-    explainerId: 'exp_web_business',
-    category: 'web_design',
-    categoryLabel: 'Restaurant Website',
-    client: 'Food & Beverage',
-    year: '2026',
-    demo: '/demos/big-boy-subs/',
-    image: '/images/portfolio/big-boy-subs-cover.jpg',
-    gallery: [
-      { src: '/images/portfolio/big-boy-subs-cover.jpg', caption: 'The whole visit on a phone: build it, pick it, check out' },
-      { src: '/images/portfolio/big-boy-subs-build.jpg', caption: 'The sub builder: choose the bread, meat and cheese and watch the sub stack up' },
-      { src: '/images/portfolio/big-boy-subs-picks.jpg', caption: 'Top picks, each with its photo, price and one button' },
-      { src: '/images/portfolio/big-boy-subs-order.jpg', caption: 'The order, with chips, drinks and cookies offered before checkout' },
-      { src: '/images/portfolio/big-boy-subs-catering.jpg', caption: 'The catering planner works out the platters from the headcount' },
-    ],
-    summary: 'A one-page website for a seaside sandwich shop. Visitors build a sub and watch it stack up, add sides, choose pickup or delivery and see the total. It also has a catering planner and three shops with live hours. A button shows business owners what each part does for them. It is a demonstration, so nothing gets charged.',
-    highlights: ['Sub that builds as you choose', 'Full order with sides and total', 'Catering planner'],
-  },
-  {
     id: 'p5',
     title: 'Fog City Roasters',
     explainerId: 'exp_brand_full',
@@ -449,28 +472,6 @@ export const PORTFOLIO: PortfolioItem[] = [
     summary: 'Brand identity for a San Francisco coffee roaster. A gold wordmark on fog gray, a packaging line of three roasts including Morning Fog and Sutro Sunset, and photos that place the bags in the city they are named for.',
     highlights: ['Custom wordmark', 'Packaging line', 'Promotional photography']
   },
-  {
-    id: 'p6',
-    title: 'Outburst',
-    explainerId: 'exp_ecommerce',
-    category: 'web_design',
-    categoryLabel: 'Online Store',
-    client: 'Clothing Brand',
-    year: '2026',
-    demo: '/demos/outburst/',
-    image: '/images/portfolio/outburst.jpg',
-    gallery: [
-      { src: '/images/portfolio/outburst.jpg', caption: 'The first screen: one jacket, one big idea and the price tag' },
-      { src: '/images/portfolio/outburst-film.jpg', caption: 'Scrolling plays the film: the jacket bursts open and people wear it' },
-      { src: '/images/portfolio/outburst-people.jpg', caption: 'Four people, four colors, each with height, size and a button to that jacket' },
-      { src: '/images/portfolio/outburst-poster.jpg', caption: 'The poster maker: shoppers put their own word behind the jacket' },
-      { src: '/images/portfolio/outburst-buy.jpg', caption: 'Color, size, a size finder and how many are left' },
-      { src: '/images/portfolio/outburst-checkout.jpg', caption: 'Checkout in two short steps. A demonstration, so nothing is charged' },
-      { src: '/images/portfolio/outburst-owner.jpg', caption: 'The owner\'s side: every order, stock by size and new products' },
-    ],
-    summary: 'A launch page for a clothing brand with one jacket to sell. Scrolling plays a film: the jacket bursts open, changes color and lands on four people. Shoppers find their size and check out in two short steps, and the owner sees the order arrive and the stock drop. It is a demonstration, so nothing gets charged.',
-    highlights: ['Film that plays as you scroll', 'Checkout in two short steps', 'Orders and stock for the owner'],
-  }
 ];
 
 export const INITIAL_APPOINTMENTS: Appointment[] = [
