@@ -218,7 +218,7 @@ export const PORTFOLIO: PortfolioItem[] = [
     client: 'Clothing Brand',
     year: '2026',
     demo: '/demos/outburst/',
-    image: '/images/portfolio/outburst.jpg',
+    image: '/images/portfolio/outburst-card.jpg',
     gallery: [
       { src: '/images/portfolio/outburst.jpg', caption: 'The first screen: one jacket, one big idea and the price tag' },
       { src: '/images/portfolio/outburst-film.jpg', caption: 'Scrolling plays the film: the jacket bursts open and people wear it' },

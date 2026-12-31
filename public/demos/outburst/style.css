@@ -30,7 +30,7 @@ nav{display:flex;align-items:center;gap:6px}
 #hero{position:absolute;inset:0;text-transform:uppercase;pointer-events:none}
 #hero span{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;line-height:.76}
 #hero .a{font-size:var(--ha);top:var(--ta);font-stretch:140%;letter-spacing:-.02em}
-#hero .b{transform-origin:50% 0;font-size:var(--hb);top:var(--tb);font-stretch:150%;letter-spacing:-.05em}
+#hero .b{left:-.08em;transform-origin:50% 0;font-size:var(--hb);top:var(--tb);font-stretch:150%;letter-spacing:-.05em}
 #front{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;max-width:none}
 #cap{position:absolute;left:var(--l);right:var(--r);bottom:calc(env(safe-area-inset-bottom,0px) + 132px);pointer-events:none}
 .say{font-size:clamp(34px,4.1vw,70px);line-height:.92;font-stretch:115%;letter-spacing:-.02em;max-width:9em;text-wrap:balance;opacity:0;transform:translateY(24px);transition:opacity .25s,transform .45s cubic-bezier(.2,1.5,.4,1)}
