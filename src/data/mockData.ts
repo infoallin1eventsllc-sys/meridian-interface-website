@@ -464,10 +464,12 @@ export const PORTFOLIO: PortfolioItem[] = [
       { src: '/images/portfolio/outburst-film.jpg', caption: 'Scrolling plays the film: the jacket bursts open and people wear it' },
       { src: '/images/portfolio/outburst-people.jpg', caption: 'Four people, four colors, each with height, size and a button to that jacket' },
       { src: '/images/portfolio/outburst-poster.jpg', caption: 'The poster maker: shoppers put their own word behind the jacket' },
-      { src: '/images/portfolio/outburst-buy.jpg', caption: 'Color, size and a size finder. A demonstration, so nothing is charged' },
+      { src: '/images/portfolio/outburst-buy.jpg', caption: 'Color, size, a size finder and how many are left' },
+      { src: '/images/portfolio/outburst-checkout.jpg', caption: 'Checkout in two short steps. A demonstration, so nothing is charged' },
+      { src: '/images/portfolio/outburst-owner.jpg', caption: 'The owner\'s side: every order, stock by size and new products' },
     ],
-    summary: 'A launch page for a clothing brand with one jacket to sell. Scrolling plays a film: the jacket bursts open, changes color and lands on four people. Shoppers can make a poster with their own word, find their size and check out. It is a demonstration, so nothing gets charged.',
-    highlights: ['Film that plays as you scroll', 'Shoppers make their own poster', 'Size finder and checkout'],
+    summary: 'A launch page for a clothing brand with one jacket to sell. Scrolling plays a film: the jacket bursts open, changes color and lands on four people. Shoppers find their size and check out in two short steps, and the owner sees the order arrive and the stock drop. It is a demonstration, so nothing gets charged.',
+    highlights: ['Film that plays as you scroll', 'Checkout in two short steps', 'Orders and stock for the owner'],
   }
 ];
 

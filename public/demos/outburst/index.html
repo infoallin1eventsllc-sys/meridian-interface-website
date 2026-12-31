@@ -6,7 +6,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://meridianinterface.com/demos/outburst/"><meta property="og:title" content="Outburst: wear your mood"><meta property="og:description" content="Scroll and a red puffer jacket bursts open, changes color and lands on four people. A demonstration clothing brand page by Meridian Interface."><meta property="og:image" content="https://meridianinterface.com/demos/outburst/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Outburst: clothing brand website", "url": "https://meridianinterface.com/demos/outburst/", "description": "A working demonstration designed and built by Meridian Interface, a design and development studio. This page is a demonstration hosted on meridianinterface.com.", "creator": {"@type": "ProfessionalService", "@id": "https://meridianinterface.com/#studio", "name": "Meridian Interface", "url": "https://meridianinterface.com/"}, "isPartOf": {"@type": "WebSite", "name": "Meridian Interface", "url": "https://meridianinterface.com/"}}</script></head><body>
-<aside id="meridian-demo-bar" aria-label="About this demonstration"><img src="brand/meridian-mark.png" alt="Meridian Interface"><span class="mb-built">Built by Meridian Interface</span><span class="mb-tag">Demonstration</span><a class="mb-home" href="/"><span class="mb-long">meridianinterface.com &rarr;</span><span class="mb-short">Meridian &rarr;</span></a></aside>
+<aside id="meridian-demo-bar" aria-label="About this demonstration"><img src="brand/meridian-mark.png" alt="Meridian Interface"><span class="mb-built"><span class="mb-long">Built by Meridian Interface</span><span class="mb-short">Demo by Meridian</span></span><span class="mb-tag">Demonstration</span><button id="owner" type="button" aria-haspopup="dialog">For your brand</button><a class="mb-home" href="/"><span class="mb-long">meridianinterface.com &rarr;</span><span class="mb-short">Meridian &rarr;</span></a></aside>
 
 <header id="top">
   <a class="logo" href="#top" aria-label="Outburst, back to the top">OUTBURST</a>
@@ -23,7 +23,7 @@
       <canvas id="film" role="img" aria-label="A red puffer jacket bursts open, then four people wear it in four colors as you scroll"></canvas>
       <h1 id="hero" aria-label="Wear your mood"><span class="a" aria-hidden="true">Wear your</span><span class="b" aria-hidden="true"><i aria-hidden="true">M</i><i aria-hidden="true">o</i><i aria-hidden="true">o</i><i aria-hidden="true">d</i></span></h1>
       <img id="front" src="i/open.webp" alt="">
-      <button id="tag" data-go="get" aria-label="The jacket is $148. Go to it."><b>$148</b><span>Get it</span></button>
+      <button id="tag" data-go="get"><b data-price>$148</b> <span>Get it</span></button>
       <div id="under" aria-hidden="true"><p>Your<br>turn.</p></div>
       <canvas id="zip" aria-hidden="true"></canvas>
       <div id="cap" aria-live="polite"><p class="say" id="say"></p></div>
@@ -70,18 +70,25 @@
       <div class="gpic" data-cur="Next color"><b id="gword" aria-hidden="true">Rage</b><img id="gimg" src="i/rage.webp" alt="The Outburst puffer in Rage" width="1900" height="1458"></div>
       <div class="gbuy">
         <h2 id="gh">The Outburst puffer</h2>
-        <p class="price">$148</p>
+        <p class="price" data-price>$148</p>
         <div class="moods" id="getMoods" role="group" aria-label="Jacket color"></div>
         <fieldset id="sizes"><legend>Your size</legend></fieldset>
+        <p id="sizeMsg" role="status"></p>
         <details id="fit"><summary>Not sure? Find my size</summary>
           <p>I usually wear</p><div class="seg" id="usual"></div>
           <p>I want it</p><div class="seg" id="want"></div>
           <p id="fitOut" class="fitout" aria-live="polite"></p>
         </details>
-        <button class="pill big" id="add">Pick a size</button>
-        <p class="calmline">Free shipping. 30 days to send it back.</p>
+        <form id="back" novalidate hidden><label for="backTel">Text me when it is back</label><div class="field"><input id="backTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your phone number" aria-describedby="backMsg"><button class="pill">Text me</button></div><p id="backMsg" role="status"></p></form>
+        <div id="buyrow"><button class="pill big" id="add">Add to bag</button></div>
+        <p class="calmline">Free shipping. 30 days to send it back.<br><span>Sample stock numbers for this demo.</span></p>
       </div>
     </div>
+  </section>
+
+  <section id="also" aria-labelledby="ah" hidden>
+    <h2 id="ah">Also in this drop</h2>
+    <div id="shelf"></div>
   </section>
 
   <section id="facts" aria-labelledby="fh">
@@ -123,12 +130,43 @@
   <h2 id="mh">Want this for your brand?</h2>
   <p>Meridian Interface designed and built this page. We can build one around what you sell.</p>
   <a class="pill call" href="tel:+12818829198">Call now and get a quote<b>281-882-9198</b></a>
-  <a class="site" href="/?book=web_design">Book a time</a>
+  <div class="two"><button class="site" id="owner2" type="button" aria-haspopup="dialog">See the owner's side</button><a class="site" href="/?book=web_design">Book a time</a></div>
 </section>
 
-<dialog id="bag" aria-labelledby="bh"><div class="dh"><h2 id="bh">Your bag</h2><button class="x" data-close>Close</button></div><div id="items"></div><div id="done" hidden></div></dialog>
+<dialog id="bag" aria-labelledby="bh"><div class="dh"><h2 id="bh">Your bag</h2><button class="x" data-close>Close</button></div><div id="items"></div></dialog>
+<dialog id="co" aria-label="Checkout">
+  <div class="dh"><ol id="steps"><li>Delivery</li><li>Pay</li><li>Done</li></ol><button class="x" data-close>Close</button></div>
+  <form id="s1" novalidate><h2 tabindex="-1">Where is it going?</h2>
+    <p class="demo">Demo checkout. Nothing you type is saved or sent. <button type="button" class="x" id="fill">Fill it in for me</button></p>
+    <div class="f"><label for="cMail">Email</label><input id="cMail" type="email" autocomplete="email" aria-describedby="cMailE"><p class="err" id="cMailE" role="status"></p></div><div class="f"><label for="cName">Full name</label><input id="cName" type="text" autocomplete="name" aria-describedby="cNameE"><p class="err" id="cNameE" role="status"></p></div><div class="f"><label for="cAddr">Street address</label><input id="cAddr" type="text" autocomplete="street-address" aria-describedby="cAddrE"><p class="err" id="cAddrE" role="status"></p></div>
+    <div class="g3"><div class="f"><label for="cCity">City</label><input id="cCity" type="text" autocomplete="address-level2" aria-describedby="cCityE"><p class="err" id="cCityE" role="status"></p></div><div class="f"><label for="cState">State</label><input id="cState" type="text" autocomplete="address-level1" aria-describedby="cStateE" maxlength=2 autocapitalize=characters><p class="err" id="cStateE" role="status"></p></div><div class="f"><label for="cZip">ZIP</label><input id="cZip" type="text" autocomplete="postal-code" aria-describedby="cZipE" inputmode=numeric maxlength=10><p class="err" id="cZipE" role="status"></p></div></div>
+    <fieldset><legend>How fast?</legend><label class="opt"><input type="radio" name="ship" value="0" checked><span><b>Free</b><small>3 to 5 days</small></span></label><label class="opt"><input type="radio" name="ship" value="1"><span><b>$14</b><small>2 days</small></span></label></fieldset>
+    <p class="due"></p>
+    <button class="pill big" id="toPay">Next: pay</button><button type="button" class="x mid" id="coBag">Back to bag</button></form>
+  <form id="s2" novalidate hidden><h2 tabindex="-1">How do you want to pay?</h2>
+    <fieldset><legend class="vh">Payment</legend><label class="opt"><input type="radio" name="payby" value="Apple Pay"><span><b>Apple Pay</b><small>One tap on an iPhone</small></span></label><label class="opt"><input type="radio" name="payby" value="Google Pay"><span><b>Google Pay</b><small>One tap on Android</small></span></label><label class="opt"><input type="radio" name="payby" value="Card"><span><b>Card</b><small>Credit or debit</small></span></label><label class="opt"><input type="radio" name="payby" value="Pay in 4"><span><b>Pay in 4</b><small>Split it into four payments</small></span></label></fieldset><p class="err" id="payE" role="status"></p>
+    <p class="demo">Demo checkout, so no card number is asked for and nothing is charged.</p>
+    <div class="sum"></div>
+    <button class="pill big" id="place">Place order</button><button type="button" class="x mid" id="payBack">Back to delivery</button></form>
+  <div id="s3" hidden><h2 tabindex="-1" id="okName">Order placed.</h2><p class="demo">This was a demonstration. Nothing was charged and nothing will ship.</p><dl id="okList"></dl>
+    <button class="pill big" id="seeOwn">See this order as the owner</button><button class="x mid" data-close>Back to the page</button></div>
+</dialog>
+<dialog id="own" aria-labelledby="oh">
+  <div class="dh"><h2 id="oh">What your brand gets</h2><button class="x" data-close>Close</button></div>
+  <div id="tabs" role="tablist" aria-label="The owner's side"><button role="tab" id="t-get-it" aria-controls="o-get-it">How it works</button><button role="tab" id="t-orders" aria-controls="o-orders">Orders</button><button role="tab" id="t-stock" aria-controls="o-stock">Stock</button><button role="tab" id="t-items" aria-controls="o-items">Products</button></div>
+  <div role="tabpanel" id="o-get-it" aria-labelledby="t-get-it"><p class="lead">This page is a working sample. Yours is built around your name, your clothes and your prices.</p><ul class="gets"><li><div><h3>A first screen people stop for</h3><p>Your product opens the page in a film that plays as they scroll.</p></div><button class="ghostb" data-to="top" aria-label="Show me: A first screen people stop for">Show me</button></li><li><div><h3>Buying takes a few taps</h3><p>Color, size, delivery, pay. On a phone the buy bar follows them down the page.</p></div><button class="ghostb" data-to="get" aria-label="Show me: Buying takes a few taps">Show me</button></li><li><div><h3>The right size the first time</h3><p>A size finder and flat measurements answer the question before they ask it.</p></div><button class="ghostb" data-to="facts" aria-label="Show me: The right size the first time">Show me</button></li><li><div><h3>Posters with your name on them</h3><p>Shoppers make one, save it and share it. Each one shows off your brand.</p></div><button class="ghostb" data-to="poster" aria-label="Show me: Posters with your name on them">Show me</button></li><li><div><h3>A phone list for the next drop</h3><p>People ask to hear from you, for a new drop or a size that sold out.</p></div><button class="ghostb" data-to="drop" aria-label="Show me: A phone list for the next drop">Show me</button></li><li><div><h3>Every order in one place</h3><p>What sold, who it is for and what still needs packing.</p></div><button class="ghostb" data-tab="orders" aria-label="Open orders: Every order in one place">Open orders</button></li><li><div><h3>Stock that counts itself</h3><p>Each sale takes one off. The page says when a size is low or gone.</p></div><button class="ghostb" data-tab="stock" aria-label="Open stock: Stock that counts itself">Open stock</button></li><li><div><h3>New items without calling us</h3><p>Add a name, a price and a photo, and it is for sale.</p></div><button class="ghostb" data-tab="items" aria-label="Open products: New items without calling us">Open products</button></li></ul>
+    <p class="money"><b>Getting paid:</b> we connect the payment service you choose, and the money goes to your account.</p>
+    <a class="pill call" href="tel:+12818829198">Call now and get a quote<b>281-882-9198</b></a></div>
+  <div role="tabpanel" id="o-orders" aria-labelledby="t-orders" hidden><div id="oOrders"></div><p class="fine">Sample orders. They clear when the page is closed.</p></div>
+  <div role="tabpanel" id="o-stock" aria-labelledby="t-stock" hidden><p class="lead">Change a number and the page changes with it. Zero means sold out.</p><div id="oStock"></div><p class="fine">Sample numbers. They reset when the page is closed.</p></div>
+  <div role="tabpanel" id="o-items" aria-labelledby="t-items" hidden><p class="lead">Change the jacket's price, or add something new. It goes on the page right away.</p>
+    <div class="f"><label for="oPrice">The Outburst puffer, price in dollars</label><input id="oPrice" type="number" inputmode="decimal" min="1" max="9999"></div><div id="oList"></div>
+    <form id="oNew" novalidate><h3>Add a product</h3><div class="g2"><div class="f"><label for="nName">Name</label><input id="nName" maxlength="24" autocomplete="off" placeholder="The hoodie"></div><div class="f"><label for="nPrice">Price in dollars</label><input id="nPrice" type="number" inputmode="decimal" min="1" max="9999" placeholder="85"></div></div>
+      <div class="pick"><label class="ghostb" for="nPic">Choose a photo</label><input id="nPic" type="file" accept="image/*"><span id="nPicN">No photo yet</span></div><button class="pill big">Put it on the page</button><p id="nMsg" role="status"></p></form><p class="fine">A photo you choose stays on your device. It is not uploaded.</p></div>
+</dialog>
 <dialog id="sheet" aria-labelledby="sh"><div class="dh"><h2 id="sh">Your poster</h2><button class="x" data-close>Close</button></div><p>Save it, or press and hold the picture to add it to your photos.</p><a class="pill" id="dl" download="outburst-poster.jpg">Save the picture</a><img id="out" alt="Your finished poster"></dialog>
 <dialog id="movie" aria-label="The jacket film"><button class="x" data-close>Close</button><video id="mv" src="film.mp4" controls playsinline preload="none"></video></dialog>
+<aside id="buybar" aria-label="Buy the jacket" inert><p id="barMsg" role="status"></p><select id="bC" aria-label="Color"></select><select id="bS" aria-label="Size"></select><button class="pill" id="bA">Add</button></aside>
 <div id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div id="cur" aria-hidden="true"></div>
 <script src="app.js"></script>

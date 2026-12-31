@@ -71,7 +71,7 @@ function paint(t,p){const i=cl(Math.round(t*24),0,N-1);head=i;for(let d=0;d<8;d+
 const setStage=moods($('#stageMoods'),k=>glide(REST[k]));
 const say=$('#say');let cur='',mood='rage';
 function chrome(p,t){const f=t*24,m=f<54?'rage':f<88?'heat':f<134?'acid':f<178?'ghost':'rage';
- if(m!==mood||!cur){mood=m;setStage(m);document.documentElement.style.setProperty('--m',by(m).c);cur=m}
+ if(m!==mood||!cur){mood=m;setStage(m);document.documentElement.style.setProperty('--m',by(m).c);if(cur&&!chose)pick(m,1);cur=m}
  const on=Math.abs(p-REST[m])<(m==='rage'?.055:.05)&&zipP()<.015;if(on&&say.textContent!==by(m).say)say.textContent=by(m).say;say.classList.toggle('on',on);
  $('#hint').style.opacity=p<.05?1:0}
 const CUT=calm?1:.84,full=()=>stage.offsetHeight-innerHeight+BAR,span=()=>full()*CUT,prog=()=>cl((scrollY-stage.offsetTop+BAR)/span(),0,1),zipP=()=>calm?0:cl((scrollY-stage.offsetTop+BAR-span())/(full()-span()),0,1);
@@ -197,8 +197,9 @@ async function poster(){const id=++tok,j=await jacket(pk);if(id!==tok)return;con
  px.font='900 44px Anybody,"Arial Black",sans-serif';px.textBaseline='alphabetic';px.fillText('OUTBURST',50,h-58);const n=by(pk).n;px.fillText(n,w-50-px.measureText(n).width,h-58);
  pc.setAttribute('aria-label',`Your poster: the word ${t} behind a jacket in ${n}`)}
 const setPoster=moods($('#posterMoods'),k=>pick(k)),setGet=moods($('#getMoods'),k=>pick(k));
-function pick(k){pk=k;setPoster(k);setGet(k);$('html').style.setProperty('--p',by(k).c);$('html').style.setProperty('--g',by(k).c);$('html').style.setProperty('--gc',by(k).c);$('html').style.setProperty('--hot',k==='acid'?'#ff9228':by(k).c);gword(by(k).n);
- const g=$('#gimg');person(k);g.src=`i/${k}.webp`;g.alt=`The Outburst puffer in ${by(k).n}`;g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop');poster()}
+let chose=false;
+function pick(k,auto){if(!auto)chose=true;pk=k;setPoster(k);setGet(k);$('html').style.setProperty('--p',by(k).c);$('html').style.setProperty('--g',by(k).c);$('html').style.setProperty('--gc',by(k).c);$('html').style.setProperty('--hot',k==='acid'?'#ff9228':by(k).c);gword(by(k).n);
+ const g=$('#gimg');person(k);g.src=`i/${k}.webp`;g.alt=`The Outburst puffer in ${by(k).n}`;g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop');stockUI();poster()}
 word.addEventListener('input',poster);word.addEventListener('keydown',e=>{if(e.key==='Enter')word.blur()});
 $('#dice').onclick=()=>{let w;do w=IDEAS[Math.random()*IDEAS.length|0];while(w===word.value);word.value=w;poster()};
 $('#mix').onclick=()=>{lay=(lay+1)%3;jx=jy=0;poster()};
@@ -217,24 +218,110 @@ clock();setInterval(clock,1000);
 $('#txt').addEventListener('submit',e=>{e.preventDefault();const t=$('#tel'),n=t.value.replace(/\D/g,''),m=$('#telm');m.classList.add('big');if(n.length<10||n.length>15){m.textContent='That number looks short. Try it with the area code.';t.setAttribute('aria-invalid','true');t.focus();return}
  t.removeAttribute('aria-invalid');t.value='';t.blur();m.textContent='You would be on the list. This is a demo, so your number was not saved and no text is coming.'});
 
-/* ---------- size and bag ---------- */
-const S=['XS','S','M','L','XL','2XL'];let size_='',bag=[];
-$('#sizes').insertAdjacentHTML('beforeend',S.map(s=>`<button type="button" aria-pressed="false">${s}</button>`).join(''));
+/* ---------- the shop: one set of numbers runs the page, the bag, the checkout and the owner's view ---------- */
+const S=['XS','S','M','L','XL','2XL'],esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let price=148,size_='',bag=[],extra=[],ship=0,orderNo=1048;
+/* sample stock: how many of each size are left, by color */
+const stock={rage:[4,9,3,12,6,2],heat:[0,7,11,8,5,3],acid:[5,2,8,10,0,4],ghost:[6,8,14,0,7,1]};
+const orders=[{no:1047,who:'Sample shopper',what:'Heat L',n:1,tot:148,when:'Today',sent:false},{no:1046,who:'Sample shopper',what:'Rage M and Ghost S',n:2,tot:296,when:'Yesterday',sent:true},{no:1045,who:'Sample shopper',what:'Acid XL',n:1,tot:148,when:'Yesterday',sent:true}];
+const item=k=>{const e=extra.find(x=>x.k===k);return e||{k,n:by(k).n,p:price,img:`i/${k}.webp`,c:by(k).c,left:stock[k]}};
+const left=(k,s)=>item(k).left[S.indexOf(s)];
+const usd=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
+const count=()=>bag.reduce((a,b)=>a+b.n,0),goods=()=>bag.reduce((a,b)=>a+b.n*item(b.k).p,0);
+/* the bag survives a refresh; it holds colors and sizes only, never anything typed at checkout */
+const saveBag=()=>{try{localStorage.setItem('outburst-bag',JSON.stringify(bag.filter(b=>stock[b.k])))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem('outburst-bag')||'[]');if(Array.isArray(o))bag=o.filter(b=>stock[b.k]&&S.includes(b.s)&&b.n>0&&left(b.k,b.s)>0).map(b=>({k:b.k,s:b.s,n:Math.min(b.n|0,left(b.k,b.s))}))}catch(e){}
+
+$('#sizes').insertAdjacentHTML('beforeend',S.map(s=>`<button type="button" data-s="${s}" aria-pressed="false"><b>${s}</b> <small></small></button>`).join(''));
 const press=(b,v)=>b.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===v));
-const setSize=s=>{size_=s;press($('#sizes'),s);$('#add').textContent=`Add ${s} to bag`};
-$('#sizes').onclick=e=>{if(e.target.tagName==='BUTTON')setSize(e.target.textContent)};
 const seg=(el,a)=>{el.innerHTML=a.map(x=>`<button type="button" aria-pressed="false">${x}</button>`).join('')};
+const bC=$('#bC'),bS=$('#bS');bC.innerHTML=M.map(m=>`<option value="${m.k}">${m.n}</option>`).join('');
+function stockUI(){const L=stock[pk];$$('#sizes button').forEach((x,i)=>{const n=L[i],on=S[i]===size_;x.setAttribute('aria-pressed',on);x.classList.toggle('out',!n);x.lastChild.textContent=n?n<4?`${n} left`:'':'Sold out'});
+ bC.value=pk;bS.innerHTML='<option value="">Size</option>'+S.map((s,i)=>`<option value="${s}">${s}${L[i]?L[i]<4?`, ${L[i]} left`:'':', sold out'}</option>`).join('');bS.value=size_;$('#buybar').style.setProperty('--c',by(pk).c);
+ const n=size_?left(pk,size_):-1,m=$('#sizeMsg');if(size_)m.classList.remove('warn');m.textContent=n===0?`${by(pk).n} is sold out in ${size_}. Try another color, or get a text when it is back.`:n>0&&n<4?`Only ${n} left in ${size_}.`:size_?`${size_} is in stock. Ready to ship.`:m.classList.contains('warn')?m.textContent:'';
+ $('#back').hidden=n!==0;$('#add').hidden=n===0;$('#add').textContent=size_?`Add ${size_} to bag, ${usd(price)}`:`Add to bag, ${usd(price)}`;$('#bA').textContent=n===0?'Text me':`Add ${usd(price)}`;
+ $$('[data-price]').forEach(e=>e.textContent=usd(price))}
+const setSize=s=>{size_=s;stockUI()};
+$('#sizes').onclick=e=>{const t=e.target.closest('button');if(t)setSize(t.dataset.s)};
 seg($('#usual'),S);seg($('#want'),['Neat','Roomy','Huge']);let us='',wa='';
 $('#fit').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;const p=e.target.parentNode;press(p,e.target.textContent);p.id==='usual'?us=e.target.textContent:wa=e.target.textContent;
  if(us&&wa){const i=S.indexOf(us)+['Neat','Roomy','Huge'].indexOf(wa),s=S[Math.min(i,5)];setSize(s);$('#fitOut').textContent=`Go for ${s}. We picked it for you.`}});
-$('#add').onclick=()=>{if(!size_){$('#sizes').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});$('#sizes button').focus({preventScroll:true});return}
- const f=bag.find(b=>b.k===pk&&b.s===size_);f?f.n++:bag.push({k:pk,s:size_,n:1});fly().then(()=>{draw();$('.bagb').classList.remove('bump');void $('.bagb').offsetWidth;$('.bagb').classList.add('bump');$('#bag').showModal()})};
-function draw(){const n=bag.reduce((a,b)=>a+b.n,0);$('#bagN').textContent=n;$('#done').hidden=true;$('#items').hidden=false;
- $('#items').innerHTML=n?bag.map((b,i)=>`<div class="item"><div class="sw" style="--c:var(--${b.k})"><img src="i/${b.k}.webp" alt=""></div><div><b>${by(b.k).n}, ${b.s}</b><span>${b.n} at $148</span></div><button class="x" data-rm="${i}" aria-label="Remove ${by(b.k).n} ${b.s}">Remove</button></div>`).join('')+`<div class="tot"><span>Total</span><span>$${n*148}</span></div><button class="pill big" id="pay">Check out</button>`:`<p class="empty">Nothing in here yet.</p><button class="pill big" id="shop">Pick a jacket</button>`}
-$('#items').onclick=e=>{const t=e.target;if(t.dataset.rm){bag.splice(+t.dataset.rm,1);draw()}
+const nudge=el=>{el.classList.remove('nudge');void el.offsetWidth;el.classList.add('nudge')};
+function needSize(){const m=$('#sizeMsg');m.classList.add('warn');m.textContent='Pick a size first, then add it to your bag.';nudge($('#sizes'))}
+function put(k,s){const f=bag.find(b=>b.k===k&&b.s===s),max=left(k,s);if(f&&f.n>=max){bagNote=`That is every ${s} we have in ${item(k).n}.`;return false}f?f.n++:bag.push({k,s,n:1});return true}
+let bagNote='';
+const openBag=()=>{draw();$('.bagb').classList.remove('bump');void $('.bagb').offsetWidth;$('.bagb').classList.add('bump');$('#bag').showModal()};
+$('#add').onclick=()=>{if(!size_){needSize();$('#sizes').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});$('#sizes button').focus({preventScroll:true});return}bagNote='';put(pk,size_)?fly().then(openBag):openBag()};
+
+/* the buy bar that follows a phone */
+bC.onchange=()=>pick(bC.value);bS.onchange=()=>{setSize(bS.value);$('#barMsg').textContent=''};
+$('#bA').onclick=()=>{if(!size_){needSize();$('#barMsg').textContent='Pick a size first';nudge(bS);bS.focus();try{bS.showPicker&&bS.showPicker()}catch(e){}return}
+ if(!left(pk,size_)){go('get');setTimeout(()=>$('#backTel').focus({preventScroll:true}),1300);return}bagNote='';put(pk,size_);openBag()};
+const phone=matchMedia('(max-width:899px) and (min-height:481px)');let seen=false,barOn=null;
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;buybar()},{rootMargin:'-120px 0px 0px'}).observe($('#buyrow'));
+function buybar(){const on=phone.matches&&!seen&&scrollY>innerHeight*.55&&$('#mi').getBoundingClientRect().top>innerHeight*.75;if(on!==barOn){barOn=on;document.body.classList.toggle('bb',on);$('#buybar').inert=!on}}
+addEventListener('scroll',buybar,{passive:true});phone.addEventListener('change',buybar);
+
+/* back in stock, and anything else that asks for a phone number */
+const phoneOK=t=>{const n=t.value.replace(/\D/g,'');return n.length>=10&&n.length<=15};
+$('#back').addEventListener('submit',e=>{e.preventDefault();const t=$('#backTel'),m=$('#backMsg');if(!phoneOK(t)){m.textContent='That number looks short. Try it with the area code.';t.setAttribute('aria-invalid','true');t.focus();return}
+ t.removeAttribute('aria-invalid');t.value='';m.textContent=`You would get a text the minute ${size_} is back. This is a demo, so your number was not saved.`});
+
+/* the bag */
+function draw(){$('#bagN').textContent=count();saveBag();
+ $('#items').innerHTML=bag.length?bag.map((b,i)=>{const it=item(b.k),max=left(b.k,b.s);return`<div class="item"><div class="sw" style="--c:${it.c}">${it.img?`<img src="${it.img}" alt="">`:`<b>${esc(it.n)}</b>`}</div><div class="what"><b>${esc(it.n)}</b><span>${usd(it.p)}</span><label>Size <select data-size="${i}" id="line${i}">${S.map((s,j)=>`<option${s===b.s?' selected':''}${it.left[j]?'':' disabled'}>${s}</option>`).join('')}</select></label></div><div class="qty"><div><button data-less="${i}" aria-label="One less">&minus;</button><output>${b.n}</output><button data-more="${i}" aria-label="One more"${b.n>=max?' disabled':''}>+</button></div><button class="x" data-rm="${i}" aria-label="Remove ${esc(it.n)} ${b.s}">Remove</button></div></div>`}).join('')+`<p class="bagnote" role="status">${esc(bagNote)}</p><div class="tot"><span>Total</span><span>${usd(goods())}</span></div><button class="pill big" id="pay">Check out</button><p class="fine">Free shipping. 30 days to send it back.</p>`:`<p class="empty">Nothing in here yet.</p><button class="pill big" id="shop">Pick a jacket</button>`}
+$('#items').onclick=e=>{const t=e.target,d=t.dataset;bagNote='';
+ if(d.rm){bag.splice(+d.rm,1);draw()}
+ if(d.more){const b=bag[+d.more];if(b.n<left(b.k,b.s))b.n++;if(b.n>=left(b.k,b.s))bagNote=`That is every ${b.s} we have in ${item(b.k).n}.`;draw();refocus('more',d.more)}
+ if(d.less){const b=bag[+d.less];b.n>1?b.n--:bag.splice(+d.less,1);draw();refocus('less',d.less)}
  if(t.id==='shop'){$('#bag').close();go('get')}
- if(t.id==='pay'){$('#items').hidden=true;$('#done').hidden=false;$('#done').innerHTML='<p style="font-size:20px;font-weight:600;padding:6px 0 18px">That is the whole checkout. This is a demo store, so nothing was charged and nothing will ship.</p><p style="padding:0 0 18px">Want a store like this for your brand? <a href="tel:+12818829198" style="color:inherit;font-weight:700">Call 281-882-9198</a> and get a quote.</p><button class="pill big" data-close>Back to the page</button>'}};
-$('#bagOpen').onclick=()=>{draw();$('#bag').showModal()};
+ if(t.id==='pay'){$('#bag').close();checkout(1)}};
+const refocus=(w,i)=>{const x=$(`#items [data-${w}="${i}"]`)||$('#items button');if(x)(x.disabled?$(`#items [data-less="${i}"]`):x).focus()};
+$('#items').addEventListener('change',e=>{const i=e.target.dataset.size;if(i===undefined)return;const b=bag[+i],s=e.target.value,o=bag.find(x=>x!==b&&x.k===b.k&&x.s===s),m=left(b.k,s);bagNote='';b.s=s;if(o){o.n+=b.n;bag.splice(+i,1)}const z=o||b;if(z.n>m){z.n=m;bagNote=`We only have ${m} in ${s}, so that is what is in your bag.`}draw();($('#line'+Math.min(+i,bag.length-1))||$('#pay')).focus()});
+$('#bagOpen').onclick=()=>{bagNote='';draw();$('#bag').showModal()};
+
+/* checkout: delivery, pay, done. Nothing typed here is saved or sent anywhere. */
+const SHIP=[[0,'Free','3 to 5 days',3,5],[14,'$14','2 days',2,2]],co=$('#co');
+const day=n=>{const d=new Date;while(n>0){d.setDate(d.getDate()+1);if(d.getDay()%6)n--}return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
+const due=()=>{const[, , ,a,b]=SHIP[ship];return a===b?`Arrives ${day(a)}`:`Arrives ${day(a)} to ${day(b)}`};
+function sums(){const t=goods()+SHIP[ship][0];$$('.sum').forEach(e=>e.innerHTML=`<div><span>${count()} ${count()===1?'item':'items'}</span><span>${usd(goods())}</span></div><div><span>Shipping</span><span>${SHIP[ship][1]}</span></div><div><span>Tax</span><span>Added by address on a live store</span></div><div class="tot"><span>Total</span><span>${usd(t)}</span></div>`);$('#place').textContent=`Place order, ${usd(t)}`;$$('.due').forEach(e=>e.textContent=due());return t}
+function checkout(n){[1,2,3].forEach(i=>$('#s'+i).hidden=i!==n);$$('#steps li').forEach((l,i)=>{l.classList.toggle('did',i+1<n);i+1===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});if(n<3)sums();if(!co.open)co.showModal();co.scrollTop=0;const h=$(`#s${n} h2`);h.focus({preventScroll:true})}
+const FIELDS={cMail:[v=>/^\S+@\S+\.\S{2,}$/.test(v),'Add an email so the receipt has somewhere to go.'],cName:[v=>v.length>1,'Add a name for the label.'],cAddr:[v=>v.length>4,'Add a street address.'],cCity:[v=>v.length>1,'Add a city.'],cState:[v=>/^[a-z]{2}$/i.test(v),'Two letters.'],cZip:[v=>/^\d{5}(-\d{4})?$/.test(v),'Five numbers.']};
+const check=id=>{const e=$('#'+id),ok=FIELDS[id][0](e.value.trim()),m=$(`#${id}E`);e.setAttribute('aria-invalid',!ok);m.textContent=ok?'':FIELDS[id][1];return ok};
+Object.keys(FIELDS).forEach(id=>$('#'+id).addEventListener('input',()=>{if($('#'+id).getAttribute('aria-invalid')==='true')check(id)}));
+$('#fill').onclick=()=>{const v={cMail:'shopper@example.com',cName:'Sample Shopper',cAddr:'100 Main Street',cCity:'Your Town',cState:'NY',cZip:'10001'};for(const k in v){$('#'+k).value=v[k];check(k)}$('#toPay').focus()};
+$('#s1').addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(FIELDS).filter(id=>!check(id));if(bad.length){$('#'+bad[0]).focus();return}checkout(2)});
+$$('[name=payby]').forEach(x=>x.onchange=()=>$('#payE').textContent='');
+$$('[name=ship]').forEach(r=>r.onchange=()=>{ship=+r.value;sums()});
+$('#s2').addEventListener('submit',e=>{e.preventDefault();const p=$('[name=payby]:checked');if(!p){$('#payE').textContent='Pick a way to pay.';$('[name=payby]').focus();return}$('#payE').textContent='';
+ const t=sums(),n=count(),what=bag.map(b=>`${item(b.k).n} ${b.s}${b.n>1?' x'+b.n:''}`),first=$('#cName').value.trim().split(' ')[0];bag.forEach(b=>item(b.k).left[S.indexOf(b.s)]-=b.n);
+ orders.unshift({no:orderNo,who:$('#cName').value.trim(),what:what.join(' and '),n,tot:t,when:'Just now',sent:false,you:true});
+ $('#okName').textContent=`Order placed. Thanks, ${first}.`;$('#okList').innerHTML=`<div><dt>Order</dt><dd>OB-${orderNo}</dd></div><div><dt>Items</dt><dd>${esc(what.join(', '))}</dd></div><div><dt>Going to</dt><dd>${esc($('#cCity').value.trim())}, ${esc($('#cState').value.trim().toUpperCase())}</dd></div><div><dt>Delivery</dt><dd>${due()}</dd></div><div><dt>Total</dt><dd>${usd(t)}, ${esc(p.value)}</dd></div>`;orderNo++;bag=[];bagNote='';draw();
+ if(size_&&!left(pk,size_))size_='';stockUI();also();$('#s1').reset();$('#s2').reset();ship=0;Object.keys(FIELDS).forEach(id=>{$('#'+id).removeAttribute('aria-invalid')});checkout(3)});
+$('#payBack').onclick=()=>checkout(1);$('#coBag').onclick=()=>{co.close();draw();$('#bag').showModal()};
+$('#seeOwn').onclick=()=>{co.close();owner('orders')};
+
+/* the owner's side */
+const own=$('#own'),TABS=['get-it','orders','stock','items'];
+function owner(t){TABS.forEach(x=>{const on=x===t,b=$('#t-'+x);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#o-'+x).hidden=!on});if(t==='orders')oOrders();if(t==='stock')oStock();if(t==='items')oItems();if(!own.open)own.showModal();own.scrollTop=0}
+$('#owner').onclick=()=>owner('get-it');$('#owner2').onclick=()=>owner('get-it');
+$('#tabs').onclick=e=>{const b=e.target.closest('[role=tab]');if(b)owner(b.id.slice(2))};
+$('#tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const i=TABS.findIndex(x=>$('#t-'+x).tabIndex===0),n=TABS[(i+d+4)%4];owner(n);$('#t-'+n).focus()};
+$('#o-get-it').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tab)return owner(b.dataset.tab);own.close();b.dataset.to==='top'?wipe(()=>scrollTo(0,0)):go(b.dataset.to)};
+function oOrders(){const w=orders.filter(o=>!o.sent).length;$('#oOrders').innerHTML=`<p class="lead">${w?`${w} to pack`:'All packed'}. ${orders[0].you?'Your test order is at the top.':'Place a test order and it shows up here.'}</p>`+orders.map((o,i)=>`<div class="ord${o.you?' you':''}"><div><b>OB-${o.no}</b><span>${esc(o.who)}, ${o.when.toLowerCase()}</span></div><div>${esc(o.what)}</div><div class="amt">${usd(o.tot)}</div><button class="${o.sent?'ghostb':'pill'}" data-sent="${i}">${o.sent?'Shipped':'Mark shipped'}</button></div>`).join('')}
+$('#oOrders').onclick=e=>{const i=e.target.dataset.sent;if(i!==undefined){orders[i].sent=!orders[i].sent;oOrders();$(`[data-sent="${i}"]`).focus()}};
+function oStock(){$('#oStock').innerHTML=`<table><thead><tr><td></td>${S.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${[...M,...extra].map(m=>`<tr><th scope="row">${esc(m.n)}</th>${item(m.k).left.map((n,i)=>`<td><input id="q-${m.k}-${i}" type="number" inputmode="numeric" min="0" max="999" value="${n}" class="${n?n<4?'low':'':'zero'}" data-k="${m.k}" data-i="${i}" aria-label="${esc(m.n)} ${S[i]}"></td>`).join('')}</tr>`).join('')}</tbody></table>`}
+$('#oStock').addEventListener('input',e=>{const t=e.target,n=cl(parseInt(t.value)||0,0,999);item(t.dataset.k).left[+t.dataset.i]=n;t.className=n?n<4?'low':'':'zero';bag=bag.map(b=>({...b,n:Math.min(b.n,left(b.k,b.s))})).filter(b=>b.n>0);draw();stockUI();also()});
+function oItems(){$('#oPrice').value=price;$('#oList').innerHTML=extra.map((x,i)=>`<div class="ord"><div><b>${esc(x.n)}</b><span>Live on the page</span></div><div class="amt">${usd(x.p)}</div><button class="ghostb" data-off="${i}">Take down</button></div>`).join('')}
+$('#oPrice').addEventListener('input',e=>{const n=Math.round(parseFloat(e.target.value)*100)/100;if(n>0&&n<10000){price=n;stockUI();draw()}});
+$('#oList').onclick=e=>{const i=e.target.dataset.off;if(i===undefined)return;const k=extra[i].k;extra.splice(+i,1);bag=bag.filter(b=>b.k!==k);draw();also();oItems()};
+let photo='',made=0;$('#nPic').onchange=e=>{const f=e.target.files[0];photo='';$('#nPicN').textContent='No photo yet';if(!f||!/^image\//.test(f.type))return;const r=new FileReader;r.onload=()=>{photo=r.result;$('#nPicN').textContent='Photo added'};r.readAsDataURL(f)};
+$('#oNew').addEventListener('submit',e=>{e.preventDefault();const n=$('#nName').value.trim(),p=Math.round(parseFloat($('#nPrice').value)*100)/100,m=$('#nMsg');if(!n||!(p>0&&p<10000)){m.textContent=n?'Add a price.':'Give it a name.';(n?$('#nPrice'):$('#nName')).focus();return}
+ extra.push({k:'x'+ ++made,n,p,img:photo,c:M[made%4].c,left:[8,8,8,8,8,8]});photo='';e.target.reset();$('#nPicN').textContent='No photo yet';m.innerHTML=`${esc(n)} is on the page. <button type="button" class="x" id="nSee">See it</button>`;also();oItems()});
+$('#nMsg').onclick=e=>{if(e.target.id==='nSee'){own.close();go('also')}};
+/* items the owner added, for sale on the page */
+function also(){$('#also').hidden=!extra.length;$('#shelf').innerHTML=extra.map(x=>`<article><div class="pic" style="--c:${x.c}">${x.img?`<img src="${x.img}" alt="${esc(x.n)}">`:`<b>${esc(x.n)}</b>`}</div><h3>${esc(x.n)}</h3><p>${usd(x.p)}</p><div class="line"><select id="as-${x.k}" aria-label="Size for ${esc(x.n)}">${S.map((s,i)=>`<option${x.left[i]?'':' disabled'}${s==='M'?' selected':''}>${s}</option>`).join('')}</select><button class="pill" data-buy="${x.k}">Add to bag</button></div></article>`).join('')}
+$('#shelf').onclick=e=>{const k=e.target.dataset.buy;if(k){bagNote='';put(k,$('#as-'+k).value);openBag()}};
 $('#watch').onclick=$('#reel').onclick=()=>{$('#movie').showModal();$('#mv').play().catch(()=>{})};
 $('#movie').addEventListener('close',()=>$('#mv').pause());
 document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){$('#mv').pause();c.closest('dialog').close()}if(e.target.tagName==='DIALOG')e.target.close();const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
@@ -243,7 +330,7 @@ $('.logo').addEventListener('click',e=>{e.preventDefault();stop();wipe(()=>scrol
 
 const stag=(sel,skip)=>{const e=$(sel);e.classList.add('pops');[...e.children].forEach((c,i)=>c.style.setProperty('--i',i))};stag('#posterMoods');stag('.row');stag('#getMoods');stag('#sizes');
 $$('.rise,.pops').forEach(e=>io.observe(e));
-addEventListener('resize',()=>{size();measure();lay2()});size();measure();pick('rage');lay2();chrome(0,0);
+addEventListener('resize',()=>{size();measure();lay2()});size();measure();pick('rage',1);lay2();chrome(0,0);draw();buybar();
 load().then(()=>0);setTimeout(()=>{load();load()},60);requestAnimationFrame(tick);
 document.fonts.load('900 40px Anybody').then(()=>{size();measure();lay2();gword(by(pk).n);poster();dirty=true});
 }
