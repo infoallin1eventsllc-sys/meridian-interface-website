@@ -23,7 +23,6 @@ const LABEL = {
   'frame-shop': 'The Frame Shop — motorcycle frame & alignment',
   orchestra: 'ORCHESTRA — cloud console',
   'meridian-crm': 'Meridian CRM — operations hub',
-  'modern-street': 'MODERN_STREET — streetwear storefront',
   'fog-city': 'Fog City Roasters — coffee brand site',
   healthcare: 'CarePulse — doctor-patient healthcare dashboard',
   'secrets-of-cint': 'Secrets of Cint — candle house website',
@@ -43,9 +42,10 @@ const ROOT = { 'agent-dashboard': 'id="main"' };
  * Pages that carry their own Meridian bar, title and structured data, because
  * the bar also holds a control of the page. Big Boy Subs is one hand-written
  * page whose bar has the "Show business notes" button; stamping it would remove
- * that button. They are left exactly as they are.
+ * that button. Outburst is one hand-written page too: it sizes
+ * its scrolling film around the bar. They are left exactly as they are.
  */
-const OWN_BAR = new Set(['big-boy-subs']);
+const OWN_BAR = new Set(['big-boy-subs', 'outburst']);
 
 const styles = `
 <style id="meridian-demo-bar-style">

@@ -20,7 +20,7 @@ export const HOTLINK_IMAGES = {
   // studio's own. FinSight and then the Analytics Hub were the dashboard here;
   // both were taken off the site (13 Oct). The card reads "Data Analyst, CRM &
   // Financial Dashboards", so it shows the Meridian CRM's invoices screen.
-  webDesign: '/images/portfolio/modern-street.jpg',
+  webDesign: '/images/portfolio/outburst-people.jpg',
   // Was the private-banking concept, removed 17 Sep. The studio has no
   // app-design PRODUCT to show, so this is the nearest true thing: the frame
   // shop's own site photographed on a phone, which is real work and really is
@@ -451,23 +451,23 @@ export const PORTFOLIO: PortfolioItem[] = [
   },
   {
     id: 'p6',
-    title: 'MODERN_STREET',
+    title: 'Outburst',
     explainerId: 'exp_ecommerce',
     category: 'web_design',
     categoryLabel: 'Online Store',
-    client: 'Online Retail',
+    client: 'Clothing Brand',
     year: '2026',
-    demo: '/demos/modern-street/',
-    image: '/images/portfolio/modern-street-hero.jpg',
+    demo: '/demos/outburst/',
+    image: '/images/portfolio/outburst.jpg',
     gallery: [
-      { src: '/images/portfolio/modern-street-hero.jpg', caption: 'The storefront opens on the season\'s editorial: one image, one line, one way in' },
-      { src: '/images/portfolio/modern-street.jpg', caption: 'The catalogue: every garment photographed on the same ground' },
-      { src: '/images/portfolio/modern-street-product.jpg', caption: 'A product, with a second view, colourway and size' },
-      { src: '/images/portfolio/modern-street-cart.jpg', caption: 'The bag, with quantities and a promo code' },
-      { src: '/images/portfolio/modern-street-checkout.jpg', caption: 'Checkout: a demonstration, so no card is asked for and nothing is charged' },
+      { src: '/images/portfolio/outburst.jpg', caption: 'The first screen: one jacket, one big idea and the price tag' },
+      { src: '/images/portfolio/outburst-film.jpg', caption: 'Scrolling plays the film: the jacket bursts open and people wear it' },
+      { src: '/images/portfolio/outburst-people.jpg', caption: 'Four people, four colors, each with height, size and a button to that jacket' },
+      { src: '/images/portfolio/outburst-poster.jpg', caption: 'The poster maker: shoppers put their own word behind the jacket' },
+      { src: '/images/portfolio/outburst-buy.jpg', caption: 'Color, size and a size finder. A demonstration, so nothing is charged' },
     ],
-    summary: 'A bold streetwear store with a magazine feel. Shoppers browse essentials and seasonal collections, pick a color and size and check out in three quick steps.',
-    highlights: ['Magazine style layout', 'Color and size options', 'Checkout in three steps'],
+    summary: 'A launch page for a clothing brand with one jacket to sell. Scrolling plays a film: the jacket bursts open, changes color and lands on four people. Shoppers can make a poster with their own word, find their size and check out. It is a demonstration, so nothing gets charged.',
+    highlights: ['Film that plays as you scroll', 'Shoppers make their own poster', 'Size finder and checkout'],
   }
 ];
 

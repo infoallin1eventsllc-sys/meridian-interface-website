@@ -340,7 +340,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
   },
 
   {
-    // Added 5 Nov 2026 so every product has an answer (MODERN_STREET, p6).
+    // Added 5 Nov 2026 so every product has an answer (the online store demo, p6).
     id: 'exp_ecommerce',
     title: 'Online Store',
     category: 'Websites',

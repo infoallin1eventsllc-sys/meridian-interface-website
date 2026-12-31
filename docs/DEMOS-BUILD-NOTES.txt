@@ -9,7 +9,7 @@ of its own:
   /demos/frame-shop/     -> The Frame Shop, the 8 Oct version with the video hero, from its published build (artifact 6GNnNSJjNXPWXdLApS9NM6); packaged by node tools/package-frame-shop.mjs, see its header. frame-shop/ in this repo is the OLDER source (before the video hero).
   /demos/orchestra/      -> ORCHESTRA cloud console
   /demos/meridian-crm/   -> CRM-dashboard-operations-hub (built with VITE_DEMO_MODE=true)
-  /demos/modern-street/  -> storefront/          (this repo)
+  /demos/outburst/       -> one hand-written page (index.html, style.css, app.js, film.mp4, f/ film frames, i/ pictures, fonts/), edited in place since 31 Dec 2026; no build step, and it carries its own Meridian bar (--bar in style.css), so brand-demos.mjs leaves it alone. It replaced MODERN_STREET (/demos/modern-street/, which now redirects here). storefront/ in this repo is that OLDER store, kept as source only.
   /demos/fog-city/       -> fog-city/            (this repo)
   /demos/big-boy-subs/   -> one hand-written page (index.html, app.js, two films, img/), edited in place since 30 Dec 2026; no build step, and it carries its own Meridian bar, so brand-demos.mjs leaves it alone. big-boy-subs/ in this repo is the OLDER ordering app it replaced, kept as source only.
   /demos/healthcare/     -> healthcare/          (this repo, CarePulse; see below)
@@ -22,11 +22,6 @@ from, then copy the build here. For the planner, which lives in this repo:
 
   cd planner && DEMO_BASE=/demos/stack-planner/ npm run build
   rm -rf ../public/demos/stack-planner && cp -r dist ../public/demos/stack-planner
-
-The storefront lives here too, for the same reason:
-
-  cd storefront && DEMO_BASE=/demos/modern-street/ npm run build
-  rm -rf ../public/demos/modern-street && cp -r dist ../public/demos/modern-street
 
 DEMO_BASE matters: without it every asset points at the site root and the demo
 loads a blank page.

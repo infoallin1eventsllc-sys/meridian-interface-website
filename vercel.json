@@ -144,8 +144,18 @@
       "permanent": true
     },
     {
+      "source": "/demos/outburst",
+      "destination": "/demos/outburst/",
+      "permanent": true
+    },
+    {
       "source": "/demos/modern-street",
-      "destination": "/demos/modern-street/",
+      "destination": "/demos/outburst/",
+      "permanent": true
+    },
+    {
+      "source": "/demos/modern-street/(.*)",
+      "destination": "/demos/outburst/",
       "permanent": true
     },
     {

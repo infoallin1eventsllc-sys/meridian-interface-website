@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Outburst: clothing brand website demo by Meridian Interface</title>
+<meta name="description" content="Scroll and a red puffer jacket bursts open, changes color and lands on four people. A demonstration clothing brand page by Meridian Interface.">
+<link rel="canonical" href="https://meridianinterface.com/demos/outburst/"><link rel="icon" type="image/png" href="brand/meridian-mark.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://meridianinterface.com/demos/outburst/"><meta property="og:title" content="Outburst: wear your mood"><meta property="og:description" content="Scroll and a red puffer jacket bursts open, changes color and lands on four people. A demonstration clothing brand page by Meridian Interface."><meta property="og:image" content="https://meridianinterface.com/demos/outburst/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Outburst: clothing brand website", "url": "https://meridianinterface.com/demos/outburst/", "description": "A working demonstration designed and built by Meridian Interface, a design and development studio. This page is a demonstration hosted on meridianinterface.com.", "creator": {"@type": "ProfessionalService", "@id": "https://meridianinterface.com/#studio", "name": "Meridian Interface", "url": "https://meridianinterface.com/"}, "isPartOf": {"@type": "WebSite", "name": "Meridian Interface", "url": "https://meridianinterface.com/"}}</script></head><body>
+<aside id="meridian-demo-bar" aria-label="About this demonstration"><img src="brand/meridian-mark.png" alt="Meridian Interface"><span class="mb-built">Built by Meridian Interface</span><span class="mb-tag">Demonstration</span><a class="mb-home" href="/"><span class="mb-long">meridianinterface.com &rarr;</span><span class="mb-short">Meridian &rarr;</span></a></aside>
+
+<header id="top">
+  <a class="logo" href="#top" aria-label="Outburst, back to the top">OUTBURST</a>
+  <nav>
+    <button class="link" data-go="poster">Make a poster</button>
+    <button class="pill" data-go="get">Get <span>the jacket</span><i>it</i></button>
+    <button class="bagb" id="bagOpen">Bag <b id="bagN">0</b></button>
+  </nav>
+</header>
+
+<main>
+  <section id="stage" aria-label="One jacket in four moods">
+    <div class="pin">
+      <canvas id="film" role="img" aria-label="A red puffer jacket bursts open, then four people wear it in four colors as you scroll"></canvas>
+      <h1 id="hero" aria-label="Wear your mood"><span class="a" aria-hidden="true">Wear your</span><span class="b" aria-hidden="true"><i aria-hidden="true">M</i><i aria-hidden="true">o</i><i aria-hidden="true">o</i><i aria-hidden="true">d</i></span></h1>
+      <img id="front" src="i/open.webp" alt="">
+      <button id="tag" data-go="get" aria-label="The jacket is $148. Go to it."><b>$148</b><span>Get it</span></button>
+      <div id="under" aria-hidden="true"><p>Your<br>turn.</p></div>
+      <canvas id="zip" aria-hidden="true"></canvas>
+      <div id="cap" aria-live="polite"><p class="say" id="say"></p></div>
+      <div class="dock">
+        <div class="moods" id="stageMoods" role="group" aria-label="Pick a mood"></div>
+        <p class="hint" id="hint">Scroll, or tap a color</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="poster"><section class="pin2" aria-labelledby="ph">
+    <div class="pw">
+      <div class="pform">
+        <h2 id="ph">Put your word behind it.</h2>
+        <label for="word">Your word</label>
+        <div class="field"><input id="word" maxlength="10" value="LATE" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"><button id="dice" class="ghostb">Give me one</button></div>
+        <div class="moods" id="posterMoods" role="group" aria-label="Poster color"></div>
+        <div class="row"><button id="mix" class="ghostb">Switch the layout</button><button id="save" class="pill">Save my poster</button></div>
+      </div>
+      <div class="pshow"><canvas id="pc" data-cur="Drag" width="1080" height="1920" role="img" aria-label="Your poster"></canvas><p class="drag">Drag the jacket</p></div>
+    </div>
+  </section></div>
+
+  <div id="sheetb">
+  <section id="strip" aria-hidden="true"><div id="run"></div></section>
+  <section id="show" aria-labelledby="ch">
+    <div class="pin3">
+      <canvas id="reel" data-cur="Play" role="img" aria-label="Close-ups: the zipper splitting the name, the fabric changing color, the zipper closing again"></canvas>
+      <h2 id="ch"><span>Get</span> <span>closer.</span></h2>
+      <p id="note" aria-hidden="true"></p>
+      <button class="pill lite" id="watch">Watch with sound</button>
+    </div>
+  </section>
+  <section id="people" aria-labelledby="wh">
+    <h2 id="wh">Who are you today?</h2>
+    <div id="crew"></div>
+    <p class="small">AI-made models. Sample heights and sizes.</p>
+  </section>
+  </div>
+
+  <section id="get" aria-labelledby="gh">
+    <div class="flood" aria-hidden="true"></div>
+    <div class="gw">
+      <div class="gpic" data-cur="Next color"><b id="gword" aria-hidden="true">Rage</b><img id="gimg" src="i/rage.webp" alt="The Outburst puffer in Rage" width="1900" height="1458"></div>
+      <div class="gbuy">
+        <h2 id="gh">The Outburst puffer</h2>
+        <p class="price">$148</p>
+        <div class="moods" id="getMoods" role="group" aria-label="Jacket color"></div>
+        <fieldset id="sizes"><legend>Your size</legend></fieldset>
+        <details id="fit"><summary>Not sure? Find my size</summary>
+          <p>I usually wear</p><div class="seg" id="usual"></div>
+          <p>I want it</p><div class="seg" id="want"></div>
+          <p id="fitOut" class="fitout" aria-live="polite"></p>
+        </details>
+        <button class="pill big" id="add">Pick a size</button>
+        <p class="calmline">Free shipping. 30 days to send it back.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="facts" aria-labelledby="fh">
+    <div class="care" id="care">
+      <h2 id="fh">The facts</h2>
+      <dl>
+        <div><dt>Outside</dt><dd>Recycled nylon. Rain rolls off.</dd></div>
+        <div><dt>Inside</dt><dd>Black quilted lining, thick synthetic fill, no feathers.</dd></div>
+        <div><dt>Warm to</dt><dd>15°F with a hoodie under it.</dd></div>
+        <div><dt>Wash</dt><dd>Cold, inside out. Hang it dry.</dd></div>
+        <div><dt>Shipping</dt><dd>At your door in 3 to 5 days.</dd></div>
+        <div><dt>Returns</dt><dd>Use the bag it came in. We cover the label.</dd></div>
+      </dl>
+      <table><caption>Measured flat, in inches</caption><thead><tr><td></td><th scope="col">XS</th><th scope="col">S</th><th scope="col">M</th><th scope="col">L</th><th scope="col">XL</th><th scope="col">2XL</th></tr></thead><tbody><tr><th scope="row">Chest</th><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27.5</td></tr><tr><th scope="row">Length</th><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td></tr><tr><th scope="row">Sleeve</th><td>32</td><td>33</td><td>34</td><td>35</td><td>36</td><td>37</td></tr></tbody></table>
+      <p class="sample">Sample details for this demo store.</p>
+    </div>
+  </section>
+
+  <section id="drop" aria-labelledby="dh">
+    <div class="dw">
+      <div class="dpic" aria-hidden="true"><b>Soon</b><img src="i/rage.webp" alt="" loading="lazy" width="1900" height="1458"></div>
+      <div class="dform">
+        <h2 id="dh">Mood five is coming.</h2>
+        <div id="clock" role="timer" aria-live="off"></div>
+        <form id="txt" novalidate>
+          <label for="tel">Get a text before anyone else</label>
+          <div class="field"><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your phone number" aria-describedby="telm"><button class="pill">Text me</button></div>
+          <p id="telm" role="status">Only drop news. Reply STOP to quit.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="big" aria-hidden="true"><i>O</i><i>U</i><i>T</i><i>B</i><i>U</i><i>R</i><i>S</i><i>T</i></div><p>This is a demo store. The brand is made up and nothing here is for sale.</p></footer>
+
+<section id="mi" aria-labelledby="mh">
+  <img src="i/meridian.webp" alt="" width="200">
+  <h2 id="mh">Want this for your brand?</h2>
+  <p>Meridian Interface designed and built this page. We can build one around what you sell.</p>
+  <a class="pill call" href="tel:+12818829198">Call now and get a quote<b>281-882-9198</b></a>
+  <a class="site" href="/?book=web_design">Book a time</a>
+</section>
+
+<dialog id="bag" aria-labelledby="bh"><div class="dh"><h2 id="bh">Your bag</h2><button class="x" data-close>Close</button></div><div id="items"></div><div id="done" hidden></div></dialog>
+<dialog id="sheet" aria-labelledby="sh"><div class="dh"><h2 id="sh">Your poster</h2><button class="x" data-close>Close</button></div><p>Save it, or press and hold the picture to add it to your photos.</p><a class="pill" id="dl" download="outburst-poster.jpg">Save the picture</a><img id="out" alt="Your finished poster"></dialog>
+<dialog id="movie" aria-label="The jacket film"><button class="x" data-close>Close</button><video id="mv" src="film.mp4" controls playsinline preload="none"></video></dialog>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="cur" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body></html>
