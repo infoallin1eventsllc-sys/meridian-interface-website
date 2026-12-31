@@ -4,6 +4,7 @@
 <meta name="description" content="Scroll and a red puffer jacket bursts open, changes color and lands on four people. A demonstration clothing brand page by Meridian Interface.">
 <link rel="canonical" href="https://meridianinterface.com/demos/outburst/"><link rel="icon" type="image/png" href="brand/meridian-mark.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://meridianinterface.com/demos/outburst/"><meta property="og:title" content="Outburst: wear your mood"><meta property="og:description" content="Scroll and a red puffer jacket bursts open, changes color and lands on four people. A demonstration clothing brand page by Meridian Interface."><meta property="og:image" content="https://meridianinterface.com/demos/outburst/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="i/open.webp" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Outburst: clothing brand website", "url": "https://meridianinterface.com/demos/outburst/", "description": "A working demonstration designed and built by Meridian Interface, a design and development studio. This page is a demonstration hosted on meridianinterface.com.", "creator": {"@type": "ProfessionalService", "@id": "https://meridianinterface.com/#studio", "name": "Meridian Interface", "url": "https://meridianinterface.com/"}, "isPartOf": {"@type": "WebSite", "name": "Meridian Interface", "url": "https://meridianinterface.com/"}}</script></head><body>
 <aside id="meridian-demo-bar" aria-label="About this demonstration"><img src="brand/meridian-mark.png" alt="Meridian Interface"><span class="mb-built"><span class="mb-long">Built by Meridian Interface</span><span class="mb-short">Demo by Meridian</span></span><span class="mb-tag">Demonstration</span><button id="owner" type="button" aria-haspopup="dialog">For your brand</button><a class="mb-home" href="/"><span class="mb-long">meridianinterface.com &rarr;</span><span class="mb-short">Meridian &rarr;</span></a></aside>
@@ -18,6 +19,7 @@
 </header>
 
 <main>
+<noscript><p style="padding:120px 20px 20px">This demonstration page needs JavaScript. To talk to Meridian Interface, call 281-882-9198.</p></noscript>
   <section id="stage" aria-label="One jacket in four moods">
     <div class="pin">
       <canvas id="film" role="img" aria-label="A red puffer jacket bursts open, then four people wear it in four colors as you scroll"></canvas>
@@ -71,6 +73,7 @@
       <div class="gbuy">
         <h2 id="gh">The Outburst puffer</h2>
         <p class="price" data-price>$148</p>
+        <p class="colr">Color: <b id="colName">Rage, red</b></p>
         <div class="moods" id="getMoods" role="group" aria-label="Jacket color"></div>
         <fieldset id="sizes"><legend>Your size</legend></fieldset>
         <p id="sizeMsg" role="status"></p>

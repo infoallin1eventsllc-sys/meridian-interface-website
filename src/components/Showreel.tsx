@@ -38,7 +38,7 @@ export const Showreel: React.FC = () => (
           <>
             Every screen is a product we designed and built.{' '}
             <a
-              href={REEL.landscape}
+              href={REEL.local}
               className="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800"
             >
               Download the film

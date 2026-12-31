@@ -1,11 +1,13 @@
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* iOS 15 has no roundRect: square corners there instead of a stopped page */
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const M=[
- {k:'rage',d:[1748,1012],n:'Rage',say:'Not in the mood.',c:'#ff4838',who:'5 ft 11, wearing L'},
- {k:'heat',d:[735,975],n:'Heat',say:'Turn it up.',c:'#ff9228',who:'5 ft 7, wearing M'},
- {k:'acid',d:[459,900],n:'Acid',say:'Loud on purpose.',c:'#b8f02a',who:'5 ft 9, wearing M'},
- {k:'ghost',d:[725,983],n:'Ghost',say:'Left on read.',c:'#d6dee0',who:'5 ft 8, wearing S'}];
+ {k:'rage',col:'red',d:[1748,1012],n:'Rage',say:'Not in the mood.',c:'#ff4838',who:'5 ft 11, wearing L'},
+ {k:'heat',col:'orange',d:[735,975],n:'Heat',say:'Turn it up.',c:'#ff9228',who:'5 ft 7, wearing M'},
+ {k:'acid',col:'lime',d:[459,900],n:'Acid',say:'Loud on purpose.',c:'#b8f02a',who:'5 ft 9, wearing M'},
+ {k:'ghost',col:'white',d:[725,983],n:'Ghost',say:'Left on read.',c:'#d6dee0',who:'5 ft 8, wearing S'}];
 const by=k=>M.find(m=>m.k===k),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t;
 
 /* ---------- mood switches ---------- */
@@ -25,7 +27,8 @@ async function load(){while(next<8){const k=next++;try{const r=await fetch(`f/${
 const decode=b=>self.createImageBitmap?createImageBitmap(b):new Promise((y,n)=>{const m=new Image;m.onload=()=>y(m);m.onerror=n;m.src=URL.createObjectURL(b)});
 function need(i){if(bmp.has(i)||want.has(i)||!blobs[i])return;want.add(i);decode(blobs[i]).then(b=>{bmp.set(i,b);want.delete(i);dirty=true;trim()},()=>want.delete(i))}
 let head=0,dirty=true;const keep=new Set();
-function trim(){if(bmp.size<52)return;[...bmp.keys()].filter(i=>!keep.has(i)).sort((a,b)=>Math.abs(b-head)-Math.abs(a-head)).slice(0,bmp.size-46).forEach(i=>{const b=bmp.get(i);b.close&&b.close();bmp.delete(i)})}
+const lite=matchMedia('(pointer:coarse)').matches,MAX=lite?28:52,HOLD=lite?22:46;
+function trim(){if(bmp.size<MAX)return;[...bmp.keys()].filter(i=>!keep.has(i)).sort((a,b)=>Math.abs(b-head)-Math.abs(a-head)).slice(0,bmp.size-HOLD).forEach(i=>{const b=bmp.get(i);b.close&&b.close();bmp.delete(i)})}
 function near(i){for(let d=0;d<N;d++){if(bmp.has(i-d))return bmp.get(i-d);if(bmp.has(i+d))return bmp.get(i+d)}}
 
 /* scroll place -> picture number. It rests on each person and jumps clean over the film's own cuts. */
@@ -60,12 +63,12 @@ function box(t,p){const cover=Math.max(vw/W,vh/H),tall=vw/vh<1;let s=cover,fx=.5
  const w=W*s,h=H*s;let x=vw*.5-w*fx+lean,y=mix((vh-h)*(tall?.46:.5)+dy,vh-h,fl);
  if(w>=vw&&!lean)x=cl(x,vw-w,0);return[x,y,w,h]}
 function paint(t,p){const i=cl(Math.round(t*24),0,N-1);head=i;for(let d=0;d<8;d++){need(i+d);need(i-d)}
- const b=bmp.get(i)||near(i);if(!b)return;const[x,y,w,h]=box(t,p);cx.setTransform(dpr,0,0,dpr,0,0);cx.imageSmoothingQuality='high';
+ const b=bmp.get(i)||near(i),[x,y,w,h]=box(t,p);place(x,y,w,h,p);if(!b)return;cx.setTransform(dpr,0,0,dpr,0,0);cx.imageSmoothingQuality='high';
  if(x>0){cx.drawImage(b,1,0,2,H,-1,y,x+2,h);cx.drawImage(b,W-3,0,2,H,x+w-1,y,vw-x-w+2,h)}
  cx.drawImage(b,x,y,w,h);
  if(y>.5){const q=(y+h*.05);sky(b,1,0,q,true);cx.drawImage(soft,0,0,64,64,Math.min(x,0),-1,x>0?vw:w,q+1)}
- if(y+h<vh-.5){const q=vh-y-h+h*.05;sky(b,H-4,0,q,false);cx.drawImage(soft,0,0,64,64,Math.min(x,0),vh-q,x>0?vw:w,q+1)}
- const out=cl((p-.022)/.05,0,1),E=out*out;front.style.opacity=hero.style.opacity=out<1?1:0;tagE.style.visibility=out<.9&&vh>560?'visible':'hidden';
+ if(y+h<vh-.5){const q=vh-y-h+h*.05;sky(b,H-4,0,q,false);cx.drawImage(soft,0,0,64,64,Math.min(x,0),vh-q,x>0?vw:w,q+1)}}
+function place(x,y,w,h,p){const out=cl((p-.022)/.05,0,1),E=out*out;front.style.opacity=hero.style.opacity=out<1?1:0;tagE.style.visibility=out<.9&&vh>560?'visible':'hidden';
  if(out<1){front.style.width=w+'px';front.style.transform=`translate(${x}px,${y}px)`;hang(x,y,w,h,out);ha.style.transform=`translate(${-ptr.x*vw*.018}px,${-E*vh*.5}px)`;hb.style.transform=`translate(${-ptr.x*vw*.008}px,${-E*vh*.75}px) scale(${1+E*.5},${tallK})`}}
 
 const setStage=moods($('#stageMoods'),k=>glide(REST[k]));
@@ -120,9 +123,9 @@ function gword(n){gw.textContent=n;gw.style.fontSize='200px';const k=gw.offsetWi
 
 /* 6 media showcase: the clip grows to fill the screen, then the next close-up wipes over it */
 const CL=[[8,20,'One zip splits the name.'],[86,97,'Watch the color take over.'],[174,184,'Zip it, and it all comes back.']];
-new IntersectionObserver(e=>{const on=e[0].isIntersecting;sh.on=on;for(const[a,b]of CL)for(let i=a;i<=b;i++)on?keep.add(i):keep.delete(i)},{rootMargin:'400px'}).observe(sh);
+new IntersectionObserver(e=>{const on=e[0].isIntersecting;sh.on=on;for(const[a,b]of CL)for(let i=a;i<=b;i+=lite?2:1)on?keep.add(i):keep.delete(i)},{rootMargin:'400px'}).observe(sh);
 let nt='';
-function clip(c,n,x,y,w,h,z,py){const[a,b]=CL[c],L=b-a,u=calm?0:(n/1000*10)%(2*L),i=a+Math.round(u>L?2*L-u:u);for(let j=a;j<=b;j++)need(j);const m=bmp.get(i)||bmp.get(a)||bmp.get(b);if(!m)return;
+function clip(c,n,x,y,w,h,z,py){const[a,b]=CL[c],L=b-a,u=calm?0:(n/1000*10)%(2*L),q=lite?2:1,i=a+Math.round((u>L?2*L-u:u)/q)*q;for(let j=a;j<=b;j+=q)need(j);const m=bmp.get(i)||bmp.get(a)||bmp.get(b);if(!m)return;
  const s=Math.max(w/W,h/H)*z;rlx.save();rlx.beginPath();rlx.roundRect(x,y,w,h,Math.min(30*dpr,(rl.width-w)/6));rlx.clip();rlx.drawImage(m,x+(w-W*s)/2,y+(h-H*s)/2+py,W*s,H*s);rlx.restore()}
 function showcase(n){if(!sh.on)return;const r=sh.getBoundingClientRect(),p=calm?.6:cl((BAR-r.top)/(r.height-innerHeight+BAR),0,1),lead=calm?1:cl((innerHeight-r.top)/innerHeight,0,1);
  const w=rl.clientWidth*dpr|0,h=rl.clientHeight*dpr|0;if(rl.width!==w||rl.height!==h){rl.width=w;rl.height=h}rlx.clearRect(0,0,w,h);
@@ -130,7 +133,7 @@ function showcase(n){if(!sh.on)return;const r=sh.getBoundingClientRect(),p=calm?
  rlx.save();const tilt=(1-e)*-.05;rlx.translate(w/2,h/2);rlx.rotate(tilt);rlx.translate(-w/2,-h/2);clip(0,n,x,y,cw,ch,mix(tall?1.5:2.1,tall?1.02:1.32,e),(1-lead)*h*.1);rlx.restore();
  const steps=[.5,.76];let c=0;steps.forEach((at_,i)=>{const q=cl((p-at_+.07)/.1,0,1);if(q>0){const k=q*q*(3-2*q),hh=h*k;clip(i+1,n,0,h-hh,w,hh,1.04+(1-k)*.25,0)}if(q>.5)c=i+1});
  hs[0].style.translate=`${-e*70}vw 0`;hs[1].style.translate=`${e*70}vw 0`;$('#ch').style.visibility=e<1?'visible':'hidden';
- const on=p>.25;if(on&&nt!==CL[c][2]){nt=CL[c][2];note.classList.remove('on');note.textContent=nt;void note.offsetWidth}note.classList.toggle('on',on);wb.style.opacity=on?1:0;wb.style.pointerEvents=on?'':'none';
+ const on=p>.25;if(on&&nt!==CL[c][2]){nt=CL[c][2];note.classList.remove('on');note.textContent=nt;void note.offsetWidth}note.classList.toggle('on',on);wb.style.opacity=on?1:0;wb.style.visibility=on?'visible':'hidden';
  rl.style.filter=on?'brightness(.86)':''}
 
 /* 4 scroll animations: words rise, controls come in one by one */
@@ -226,6 +229,7 @@ const stock={rage:[4,9,3,12,6,2],heat:[0,7,11,8,5,3],acid:[5,2,8,10,0,4],ghost:[
 const orders=[{no:1047,who:'Sample shopper',what:'Heat L',n:1,tot:148,when:'Today',sent:false},{no:1046,who:'Sample shopper',what:'Rage M and Ghost S',n:2,tot:296,when:'Yesterday',sent:true},{no:1045,who:'Sample shopper',what:'Acid XL',n:1,tot:148,when:'Yesterday',sent:true}];
 const item=k=>{const e=extra.find(x=>x.k===k);return e||{k,n:by(k).n,p:price,img:`i/${k}.webp`,c:by(k).c,left:stock[k]}};
 const left=(k,s)=>item(k).left[S.indexOf(s)];
+const list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 const usd=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
 const count=()=>bag.reduce((a,b)=>a+b.n,0),goods=()=>bag.reduce((a,b)=>a+b.n*item(b.k).p,0);
 /* the bag survives a refresh; it holds colors and sizes only, never anything typed at checkout */
@@ -240,7 +244,7 @@ function stockUI(){const L=stock[pk];$$('#sizes button').forEach((x,i)=>{const n
  bC.value=pk;bS.innerHTML='<option value="">Size</option>'+S.map((s,i)=>`<option value="${s}">${s}${L[i]?L[i]<4?`, ${L[i]} left`:'':', sold out'}</option>`).join('');bS.value=size_;$('#buybar').style.setProperty('--c',by(pk).c);
  const n=size_?left(pk,size_):-1,m=$('#sizeMsg');if(size_)m.classList.remove('warn');m.textContent=n===0?`${by(pk).n} is sold out in ${size_}. Try another color, or get a text when it is back.`:n>0&&n<4?`Only ${n} left in ${size_}.`:size_?`${size_} is in stock. Ready to ship.`:m.classList.contains('warn')?m.textContent:'';
  $('#back').hidden=n!==0;$('#add').hidden=n===0;$('#add').textContent=size_?`Add ${size_} to bag, ${usd(price)}`:`Add to bag, ${usd(price)}`;$('#bA').textContent=n===0?'Text me':`Add ${usd(price)}`;
- $$('[data-price]').forEach(e=>e.textContent=usd(price))}
+ $$('[data-price]').forEach(e=>e.textContent=usd(price));$('#colName').textContent=`${by(pk).n}, ${by(pk).col}`}
 const setSize=s=>{size_=s;stockUI()};
 $('#sizes').onclick=e=>{const t=e.target.closest('button');if(t)setSize(t.dataset.s)};
 seg($('#usual'),S);seg($('#want'),['Neat','Roomy','Huge']);let us='',wa='';
@@ -250,7 +254,7 @@ const nudge=el=>{el.classList.remove('nudge');void el.offsetWidth;el.classList.a
 function needSize(){const m=$('#sizeMsg');m.classList.add('warn');m.textContent='Pick a size first, then add it to your bag.';nudge($('#sizes'))}
 function put(k,s){const f=bag.find(b=>b.k===k&&b.s===s),max=left(k,s);if(f&&f.n>=max){bagNote=`That is every ${s} we have in ${item(k).n}.`;return false}f?f.n++:bag.push({k,s,n:1});return true}
 let bagNote='';
-const openBag=()=>{draw();$('.bagb').classList.remove('bump');void $('.bagb').offsetWidth;$('.bagb').classList.add('bump');$('#bag').showModal()};
+const openBag=()=>{draw();$('.bagb').classList.remove('bump');void $('.bagb').offsetWidth;$('.bagb').classList.add('bump');if(!$('#bag').open)$('#bag').showModal()};
 $('#add').onclick=()=>{if(!size_){needSize();$('#sizes').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});$('#sizes button').focus({preventScroll:true});return}bagNote='';put(pk,size_)?fly().then(openBag):openBag()};
 
 /* the buy bar that follows a phone */
@@ -269,7 +273,7 @@ $('#back').addEventListener('submit',e=>{e.preventDefault();const t=$('#backTel'
 
 /* the bag */
 function draw(){$('#bagN').textContent=count();saveBag();
- $('#items').innerHTML=bag.length?bag.map((b,i)=>{const it=item(b.k),max=left(b.k,b.s);return`<div class="item"><div class="sw" style="--c:${it.c}">${it.img?`<img src="${it.img}" alt="">`:`<b>${esc(it.n)}</b>`}</div><div class="what"><b>${esc(it.n)}</b><span>${usd(it.p)}</span><label>Size <select data-size="${i}" id="line${i}">${S.map((s,j)=>`<option${s===b.s?' selected':''}${it.left[j]?'':' disabled'}>${s}</option>`).join('')}</select></label></div><div class="qty"><div><button data-less="${i}" aria-label="One less">&minus;</button><output>${b.n}</output><button data-more="${i}" aria-label="One more"${b.n>=max?' disabled':''}>+</button></div><button class="x" data-rm="${i}" aria-label="Remove ${esc(it.n)} ${b.s}">Remove</button></div></div>`}).join('')+`<p class="bagnote" role="status">${esc(bagNote)}</p><div class="tot"><span>Total</span><span>${usd(goods())}</span></div><button class="pill big" id="pay">Check out</button><p class="fine">Free shipping. 30 days to send it back.</p>`:`<p class="empty">Nothing in here yet.</p><button class="pill big" id="shop">Pick a jacket</button>`}
+ $('#items').innerHTML=bag.length?bag.map((b,i)=>{const it=item(b.k),max=left(b.k,b.s);return`<div class="item"><div class="sw" style="--c:${it.c}">${it.img?`<img src="${it.img}" alt="">`:`<b>${esc(it.n)}</b>`}</div><div class="what"><b>${stock[b.k]?'Outburst puffer':esc(it.n)}</b><span>${stock[b.k]?`${it.n}, ${by(b.k).col}, `:''}${usd(it.p)}</span><label>Size <select data-size="${i}" id="line${i}">${S.map((s,j)=>`<option${s===b.s?' selected':''}${it.left[j]?'':' disabled'}>${s}</option>`).join('')}</select></label></div><div class="qty"><div><button data-less="${i}" aria-label="One less">&minus;</button><output>${b.n}</output><button data-more="${i}" aria-label="One more"${b.n>=max?' disabled':''}>+</button></div><button class="x" data-rm="${i}" aria-label="Remove ${esc(it.n)} ${b.s}">Remove</button></div></div>`}).join('')+`<p class="bagnote" role="status">${esc(bagNote)}</p><div class="tot"><span>Total</span><span>${usd(goods())}</span></div><button class="pill big" id="pay">Check out</button><p class="fine">Free shipping. 30 days to send it back.</p>`:`<p class="empty">Nothing in here yet.</p><button class="pill big" id="shop">Pick a jacket</button>`}
 $('#items').onclick=e=>{const t=e.target,d=t.dataset;bagNote='';
  if(d.rm){bag.splice(+d.rm,1);draw()}
  if(d.more){const b=bag[+d.more];if(b.n<left(b.k,b.s))b.n++;if(b.n>=left(b.k,b.s))bagNote=`That is every ${b.s} we have in ${item(b.k).n}.`;draw();refocus('more',d.more)}
@@ -282,10 +286,14 @@ $('#bagOpen').onclick=()=>{bagNote='';draw();$('#bag').showModal()};
 
 /* checkout: delivery, pay, done. Nothing typed here is saved or sent anywhere. */
 const SHIP=[[0,'Free','3 to 5 days',3,5],[14,'$14','2 days',2,2]],co=$('#co');
-const day=n=>{const d=new Date;while(n>0){d.setDate(d.getDate()+1);if(d.getDay()%6)n--}return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
+const OFF=['1/1','7/4','12/25'];
+const day=n=>{const d=new Date;while(n>0){d.setDate(d.getDate()+1);if(d.getDay()%6&&!OFF.includes(d.getMonth()+1+'/'+d.getDate()))n--}return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
 const due=()=>{const[, , ,a,b]=SHIP[ship];return a===b?`Arrives ${day(a)}`:`Arrives ${day(a)} to ${day(b)}`};
 function sums(){const t=goods()+SHIP[ship][0];$$('.sum').forEach(e=>e.innerHTML=`<div><span>${count()} ${count()===1?'item':'items'}</span><span>${usd(goods())}</span></div><div><span>Shipping</span><span>${SHIP[ship][1]}</span></div><div><span>Tax</span><span>Added by address on a live store</span></div><div class="tot"><span>Total</span><span>${usd(t)}</span></div>`);$('#place').textContent=`Place order, ${usd(t)}`;$$('.due').forEach(e=>e.textContent=due());return t}
-function checkout(n){[1,2,3].forEach(i=>$('#s'+i).hidden=i!==n);$$('#steps li').forEach((l,i)=>{l.classList.toggle('did',i+1<n);i+1===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});if(n<3)sums();if(!co.open)co.showModal();co.scrollTop=0;const h=$(`#s${n} h2`);h.focus({preventScroll:true})}
+/* the second half of a double tap must not press whatever the next step put under the finger */
+let stepAt=-1e3;
+co.addEventListener('click',e=>{if(performance.now()-stepAt<400&&e.detail){e.preventDefault();e.stopPropagation()}},true);
+function checkout(n){stepAt=performance.now();[1,2,3].forEach(i=>$('#s'+i).hidden=i!==n);$$('#steps li').forEach((l,i)=>{l.classList.toggle('did',i+1<n);i+1===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});if(n<3)sums();if(!co.open)co.showModal();co.scrollTop=0;const h=$(`#s${n} h2`);h.focus({preventScroll:true})}
 const FIELDS={cMail:[v=>/^\S+@\S+\.\S{2,}$/.test(v),'Add an email so the receipt has somewhere to go.'],cName:[v=>v.length>1,'Add a name for the label.'],cAddr:[v=>v.length>4,'Add a street address.'],cCity:[v=>v.length>1,'Add a city.'],cState:[v=>/^[a-z]{2}$/i.test(v),'Two letters.'],cZip:[v=>/^\d{5}(-\d{4})?$/.test(v),'Five numbers.']};
 const check=id=>{const e=$('#'+id),ok=FIELDS[id][0](e.value.trim()),m=$(`#${id}E`);e.setAttribute('aria-invalid',!ok);m.textContent=ok?'':FIELDS[id][1];return ok};
 Object.keys(FIELDS).forEach(id=>$('#'+id).addEventListener('input',()=>{if($('#'+id).getAttribute('aria-invalid')==='true')check(id)}));
@@ -295,8 +303,8 @@ $$('[name=payby]').forEach(x=>x.onchange=()=>$('#payE').textContent='');
 $$('[name=ship]').forEach(r=>r.onchange=()=>{ship=+r.value;sums()});
 $('#s2').addEventListener('submit',e=>{e.preventDefault();const p=$('[name=payby]:checked');if(!p){$('#payE').textContent='Pick a way to pay.';$('[name=payby]').focus();return}$('#payE').textContent='';
  const t=sums(),n=count(),what=bag.map(b=>`${item(b.k).n} ${b.s}${b.n>1?' x'+b.n:''}`),first=$('#cName').value.trim().split(' ')[0];bag.forEach(b=>item(b.k).left[S.indexOf(b.s)]-=b.n);
- orders.unshift({no:orderNo,who:$('#cName').value.trim(),what:what.join(' and '),n,tot:t,when:'Just now',sent:false,you:true});
- $('#okName').textContent=`Order placed. Thanks, ${first}.`;$('#okList').innerHTML=`<div><dt>Order</dt><dd>OB-${orderNo}</dd></div><div><dt>Items</dt><dd>${esc(what.join(', '))}</dd></div><div><dt>Going to</dt><dd>${esc($('#cCity').value.trim())}, ${esc($('#cState').value.trim().toUpperCase())}</dd></div><div><dt>Delivery</dt><dd>${due()}</dd></div><div><dt>Total</dt><dd>${usd(t)}, ${esc(p.value)}</dd></div>`;orderNo++;bag=[];bagNote='';draw();
+ orders.unshift({no:orderNo,who:$('#cName').value.trim(),what:list(what),n,tot:t,when:'Just now',sent:false,you:true});
+ $('#okName').textContent=`Order placed. Thanks, ${first}.`;$('#okList').innerHTML=`<div><dt>Order</dt><dd>OB-${orderNo}</dd></div><div><dt>Items</dt><dd>${esc(list(what))}</dd></div><div><dt>Going to</dt><dd>${esc($('#cCity').value.trim())}, ${esc($('#cState').value.trim().toUpperCase())}</dd></div><div><dt>Delivery</dt><dd>${due()}</dd></div><div><dt>Total</dt><dd>${usd(t)}, ${esc(p.value)}</dd></div>`;orderNo++;bag=[];bagNote='';draw();
  if(size_&&!left(pk,size_))size_='';stockUI();also();$('#s1').reset();$('#s2').reset();ship=0;Object.keys(FIELDS).forEach(id=>{$('#'+id).removeAttribute('aria-invalid')});checkout(3)});
 $('#payBack').onclick=()=>checkout(1);$('#coBag').onclick=()=>{co.close();draw();$('#bag').showModal()};
 $('#seeOwn').onclick=()=>{co.close();owner('orders')};
@@ -324,7 +332,7 @@ function also(){$('#also').hidden=!extra.length;$('#shelf').innerHTML=extra.map(
 $('#shelf').onclick=e=>{const k=e.target.dataset.buy;if(k){bagNote='';put(k,$('#as-'+k).value);openBag()}};
 $('#watch').onclick=$('#reel').onclick=()=>{$('#movie').showModal();$('#mv').play().catch(()=>{})};
 $('#movie').addEventListener('close',()=>$('#mv').pause());
-document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){$('#mv').pause();c.closest('dialog').close()}if(e.target.tagName==='DIALOG')e.target.close();const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){$('#mv').pause();c.closest('dialog').close()}if(e.target.tagName==='DIALOG'&&(e.clientX||e.clientY)){const q=e.target.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)e.target.close()}const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
 const go=id=>{stop();wipe(()=>{const e=$('#'+id);scrollTo(0,e.getBoundingClientRect().top+scrollY-BAR)})};
 $('.logo').addEventListener('click',e=>{e.preventDefault();stop();wipe(()=>scrollTo(0,0))});
 
