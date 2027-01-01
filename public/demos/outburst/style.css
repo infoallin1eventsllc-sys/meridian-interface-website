@@ -348,3 +348,27 @@ select{font:inherit;font-weight:700;color:inherit;border:0;border-radius:10px;mi
 /* wide screens: the whole poster fits under the menu, whatever the height of the laptop */
 @media(min-width:900px){.pin2{padding-top:clamp(84px,12svh,130px);padding-bottom:clamp(22px,4svh,90px)}#pc{width:min(100%,max(250px,calc((100svh - var(--bar,0px) - 196px)*.5625)));margin-inline:auto}.pshow .drag{text-align:center}}
 @media(min-width:720px){.ord>.amt{text-align:right}.ord>button{justify-self:end}}
+
+/* ---------- phone fixes, 1 Jan 2027 ---------- */
+@media(max-width:899px){
+ .hues #bC{display:none}
+ #poster{height:calc(var(--ph2,100vh) + 100vh);margin-top:-8svh}#sheetb{margin-top:-70vh}
+ .post #buybar{transform:translateY(130%);visibility:hidden}
+ .pin2{padding:78px var(--r) 20px var(--l)}
+ .pw{--pw:clamp(128px,calc((100svh - var(--bar) - 342px)*.5625),230px);grid-template:"h h" auto "p l" auto "p f" auto "p d" auto "p m" auto "p g" 1fr "c c" auto "s s" auto/var(--pw) minmax(0,1fr);gap:10px 20px;align-items:start;max-width:560px}
+ .pshow,.field,.pform .row{display:contents}
+ #ph{grid-area:h;font-size:clamp(34px,10vw,56px);margin-bottom:4px}#pc{grid-area:p;width:100%}
+ .pform label{grid-area:l;margin:0 0 -8px}#word{grid-area:f;width:100%;font-size:clamp(28px,8vw,44px);border-bottom:4px solid var(--ink)}
+ .field #dice{grid-area:d;padding:0 10px}#mix{grid-area:m;padding:0 10px;font-size:15px;min-height:44px!important}
+ .drag{grid-area:g;margin:0;align-self:center;justify-self:center}
+ #posterMoods{grid-area:c;width:100%;height:54px;margin-top:6px}#posterMoods button{height:54px}#save{grid-area:s;width:100%;min-height:52px!important}
+ .js #poster .row>*{opacity:1;translate:none}
+ #sizeMsg:empty{min-height:0;margin:-18px 0 0}.gbuy{gap:14px}#sizeMsg:empty+#fit{margin-top:-6px}
+ #get{padding-bottom:26px}#facts{padding-top:20px}
+}
+@media(max-width:719px){
+ #s1 .demo{text-wrap:balance}#fill{display:block;min-height:44px;margin:0 0 -10px}
+ #tabs{gap:5px}#tabs button{flex:1 1 auto;padding:0 8px;font-size:15px}
+}
+@media(max-width:359px){#tabs button{padding:0 4px;font-size:13px}.say{font-size:24px}#mix{font-size:14px}}
+@media(max-width:899px) and (prefers-reduced-motion:reduce){#poster{height:auto;margin-top:0}#sheetb{margin-top:0}}

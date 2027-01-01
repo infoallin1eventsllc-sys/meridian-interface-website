@@ -156,6 +156,37 @@ body{padding-top:46px}html{scroll-padding-top:158px}.nav{top:46px}
 .mb-quote{color:#fff;font-weight:600;white-space:nowrap}.mb-home{flex:none;color:#fff;font-weight:600;text-decoration:none;background:#2563eb;padding:10px 12px;border-radius:8px}.mb-home:hover{background:#1d4ed8}.mb-short{display:none}
 #meridian-demo-bar :focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:959px){.mb-quote{display:none}}@media(max-width:700px){.mb-tag,.mb-long{display:none}.mb-short{display:inline}.mb-built{margin-right:auto}#meridian-demo-bar{gap:8px;padding-inline:10px;font-size:12px}#notes{padding:0 10px;font-size:12px}.mb-home{padding:9px 10px}}
+
+/* phone fixes, 1 Jan 2027 */
+.planner[hidden]{display:none}.only{display:none}
+@media(max-width:959px){
+ .brand img{transform-origin:0 0;transition:transform .25s}.down .brand img{transform:translateY(5px) scale(.6)}
+ .hero .wrap{padding-block:20px 22px;grid-template-areas:"head" "stage" "panel" "ctl"}
+ .head h1{font-size:clamp(38px,11vw,72px)}.head p{margin-top:8px;font-size:16px;line-height:1.4}
+ .stage{height:calc(52vw + 6px);max-height:420px;margin-top:0}.film{transform:translate(-50%,-50%)}
+ .panel{padding:14px;border-radius:22px;display:grid;gap:8px}.panel fieldset{margin:0}
+ .panel legend{float:left;width:58px;margin:0;line-height:50px;font-size:15px}.panel .two{gap:8px}
+ .panel .opt{min-height:50px;padding:4px 6px 4px 5px;gap:8px;font-size:15px;border-radius:13px}.panel .opt i{width:38px;height:38px;border-radius:9px}
+ .panel .btn{margin-top:4px}.with{order:1;margin:2px 0 0;font-size:14px;line-height:1.4;text-align:center}
+ .ctl{grid-area:ctl;position:static;justify-content:center;gap:22px;margin-top:8px}.ctl button{border:0;background:none;padding:0 6px;text-decoration:underline;text-underline-offset:4px}
+}
+@media(max-width:619px){
+ .pc{display:none}.only{display:inline}
+ .cards{gap:0;margin-top:20px}.card{display:grid;grid-template-columns:126px minmax(0,1fr);gap:0 18px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+ .card[data-k=club]{display:none}
+ .card .art{grid-row:1/4;height:118px;border-radius:18px;align-self:center}.card .art img{width:106%;max-width:none;max-height:118px;bottom:auto;top:50%;transform:translate(-50%,-50%);object-position:50% 50%}.card:hover .art img{transform:translate(-50%,-50%)}
+ .card .tag{position:static;display:none}.card h3{font-size:26px;margin:0 0 4px}.card p{font-size:15px;line-height:1.4}.card .buy{margin-top:8px;gap:8px}.card .buy .pr{font-size:26px}.card .btn{min-width:0;padding:0 18px;min-height:44px}
+ .card:first-child{display:block;border:0;padding-top:0}.card:first-child .art{height:170px}.card:first-child .art img{width:104%;max-height:210px;top:46%}.card:first-child .tag{display:block;position:absolute}.card:first-child h3{font-size:32px;margin:14px 0 4px}.card:first-child p{font-size:16px}
+ .planner .btn{width:100%}
+ .quote .wrap{gap:18px}.quote img{width:76px;height:76px;padding:9px;border-radius:18px}.quote .wrap>div{display:flex;flex-direction:column}.quote h2{font-size:42px}.quote p{font-size:17px;margin-top:10px}
+ .quote .act{margin-top:20px}.quote .act .btn{width:100%}.quote ul{order:1;margin-top:26px}.quote .num{display:none}
+ .act .tel{flex-direction:column;padding-block:10px;line-height:1.25}.act .tel .only{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+}
+@media(max-width:359px){
+ .panel{padding:12px 10px}.panel legend{width:50px;font-size:13px}.panel .two{gap:6px}.panel .opt{gap:6px;font-size:13px;padding:4px}.panel .opt i{width:30px;height:32px}
+ .card{grid-template-columns:100px minmax(0,1fr);gap:0 14px}.card .art{height:96px}.card .buy .pr{font-size:22px}.card .buy .btn{padding:0 12px;font-size:14px}.card:first-child .buy .btn{padding:0 18px;font-size:16px}
+ .tray li img{width:52px}.more4 button{grid-template-columns:28px 1fr;font-size:13px;padding:6px}.more4 img{width:30px}
+}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Big Boy Subs: restaurant website","url":"https://meridianinterface.com/demos/big-boy-subs/","description":"A working demonstration designed and built by Meridian Interface, a design and development studio. This page is a demonstration hosted on meridianinterface.com.","creator":{"@type":"ProfessionalService","@id":"https://meridianinterface.com/#studio","name":"Meridian Interface","url":"https://meridianinterface.com/"},"isPartOf":{"@type":"WebSite","name":"Meridian Interface","url":"https://meridianinterface.com/"}}</script>
 </head><body>
 <aside id="meridian-demo-bar" aria-label="About this demonstration"><img src="brand/meridian-mark.png" alt=""><span class="mb-built">Built by Meridian Interface</span><span class="mb-tag">Demonstration</span><button id="notes" type="button" aria-pressed="false">Show business notes</button><a class="mb-quote" href="#quote">Get a page like this</a><a class="mb-home" href="/"><span class="mb-long">meridianinterface.com &rarr;</span><span class="mb-short">Meridian &rarr;</span></a></aside>
@@ -175,7 +206,7 @@ body{padding-top:46px}html{scroll-padding-top:158px}.nav{top:46px}
  <div class="seg" role="group" aria-label="How you want it"><button aria-pressed="true">Pickup</button><button aria-pressed="false">Delivery</button></div>
  <label>Your shop<select id="shop" class="shopsel"><option>Monterey, 482 Alvarado St</option><option>Pacific Grove, 542 Lighthouse Ave</option><option>Carmel-by-the-Sea, Ocean Ave &amp; Mission St</option></select></label>
  <p id="eta"><b>About 15 minutes</b>Made when you order</p><a class="btn" href="#menu">See top picks</a><p class="note"><b>For your business</b>Pickup or delivery, which shop, and how long it takes are answered here, so fewer people have to call and ask.</p></div></section>
-<section class="sec gut" id="menu"><div class="wrap"><h2>Top picks</h2><p class="lead">Six subs people drive down the coast for. Tap one to add it to your order.</p><p class="note"><b>For your business</b>Your best sellers go first, with a photo that sells them and one button to order.</p><div class="cards" id="cards"></div>
+<section class="sec gut" id="menu"><div class="wrap"><h2>Top picks</h2><p class="lead"><span class="pc">Six</span><span class="only">Five</span> subs people drive down the coast for. Tap one to add it to your order.</p><p class="note"><b>For your business</b>Your best sellers go first, with a photo that sells them and one button to order.</p><div class="cards" id="cards"></div>
  <div class="meal" id="sides"><div><h3>Make it a meal</h3><p>Chips, a cold drink and something sweet.</p><p class="note"><b>For your business</b>Sides are offered here and again in the bag, so a small order has two easy chances to grow.</p></div><ul id="sidelist"></ul></div></div></section>
 <section class="band big gut"><div class="wrap"><div><h2>The one that takes two hands</h2><p>The Monterey Club: smoked ham folded thick, ripe tomato, crunchy dill pickles and cool lettuce on a baguette that came out of the oven this hour.</p><p class="note"><b>For your business</b>One big spot for whatever you want to push this week: a special, a new item, a holiday deal.</p><button class="btn alt" data-add="club">Add the Monterey Club, $11.95</button></div><img src="img/club.webp" alt="Monterey Club sub with ham, tomato, pickles and lettuce" loading="lazy" width="1200" height="713"></div></section>
 <section class="sec gut" id="fresh"><div class="wrap"><h2>Made fresh. Every hour.</h2><p class="lead">Slicing subs in Monterey since 1978, the same way every day.</p><p class="note"><b>For your business</b>Three pictures that show why you are worth it. A salon, a shop or a contractor would show their own work here.</p><div class="fresh">
@@ -192,7 +223,7 @@ body{padding-top:46px}html{scroll-padding-top:158px}.nav{top:46px}
 <section class="quote gut" id="quote"><div class="wrap"><img src="img/meridian.webp" alt="Meridian Interface" loading="lazy" width="260" height="260"><div><h2>Want a page like this for your business?</h2>
  <p>Big Boy Subs is a made-up shop. The page, the logo, the moving sandwich and the ordering were designed and built by Meridian Interface. We can do the same for a business in your city or small town.</p>
  <ul><li><b>Just starting out?</b>Bring your name and your idea. We help with the rest.</li><li><b>Already have a page?</b>We rebuild it around what you sell most.</li></ul>
- <div class="act"><a class="btn" href="tel:+12818829198">Call now and get a quote</a><a class="btn lite" href="/?book=web_design">Book a time</a></div><p class="num">281-882-9198</p></div></div></section>
+ <div class="act"><a class="btn tel" href="tel:+12818829198">Call now and get a quote<b class="only">281-882-9198</b></a><a class="btn lite" href="/?book=web_design">Book a time</a></div><p class="num">281-882-9198</p></div></div></section>
 </main>
 <aside class="tray" id="tray" aria-label="Your order" hidden></aside>
 

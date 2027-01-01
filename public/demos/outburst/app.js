@@ -36,11 +36,11 @@ const PT=[[0,0],[.07,0],[.115,6],[.165,21],[.166,22],[.2,26],[.201,27],[.235,32]
 const at=p=>{for(let i=1;i<PT.length;i++)if(p<=PT[i][0]){const[a,x]=PT[i-1],[b,y]=PT[i];return mix(x,y,(p-a)/(b-a))/24}return 199/24};
 const REST={rage:.285,heat:.48,acid:.675,ghost:.82};
 /* on a tall phone: how much the picture fills the height (0 wide, 1 full), where to look, and whether it stands on the floor */
-const FR=[[0,0,.5,0],[4,0,.5,0],[9,.2,.5,1],[21,.32,.5,1],[22,.2,.5,1],[26,.18,.5,1],[27,.34,.5,1],[42,.38,.5,1],[65,.6,.47,1],[66,.62,.5,1],[81,.66,.5,1],[87,1,.49,1],[100,1,.47,1],[102,1,.5,1],[138,1,.5,1],[139,.62,.5,1],[159,.66,.5,1],[165,1,.5,1],[184,1,.5,1],[185,0,.5,0],[199,0,.5,0]];
+const FR=[[0,0,.5,0],[4,0,.5,0],[9,.2,.5,1],[21,.32,.5,1],[22,.2,.5,1],[26,.18,.5,1],[27,.34,.5,1],[42,.38,.5,1],[65,.6,.47,1],[66,.62,.5,1],[81,.66,.5,1],[87,1,.49,1],[100,1,.47,1],[102,.74,.5,1],[138,.74,.5,1],[139,.62,.5,1],[159,.66,.5,1],[165,1,.5,1],[184,1,.5,1],[185,0,.5,0],[199,0,.5,0]];
 const frm=t=>{const n=t*24;for(let i=1;i<FR.length;i++)if(n<=FR[i][0]){const a=FR[i-1],b=FR[i],u=(n-a[0])/(b[0]-a[0]);return[1,2,3].map(k=>mix(a[k],b[k],u))}return[0,.5,0]};
 /* the price hangs off the jacket: from the zip on a phone, from the cuff on a wide screen */
 const tagE=$('#tag'),sw={a:0,v:0};let tagAt='';
-function hang(x,y,w,h,out){const tall=vw/vh<1,X=x+w*(tall?.5:.262),Y=y+h*(tall?.846:.62),room=vh-(tall?128:16)-Y,s=cl(room/148,.62,1.12);tagAt=`translate(${X}px,${Y+26*s-out*out*vh*.4}px)`;sw.s=s;tagE.style.opacity=1-out;swing()}
+function hang(x,y,w,h,out){const tall=vw/vh<1,X=x+w*(tall?.5:.262),Y=y+h*(tall?.846:.62),room=vh-(tall?128:16)-Y,s=cl(room/148,tall?.74:.62,1.12),top=tall?Math.min(Y,vh-122-115*s):Y;tagAt=`translate(${X}px,${top+26*s-out*out*vh*.4}px)`;sw.s=s;tagE.style.opacity=1-out;swing()}
 const swing=()=>tagE.style.transform=`${tagAt} rotate(${sw.a.toFixed(2)}deg) scale(${sw.s})`;
 const stage=$('#stage'),cv=$('#film'),cx=cv.getContext('2d'),front=$('#front'),hero=$('#hero'),ha=$('#hero .a'),hb=$('#hero .b');
 const ptr={x:0,y:0,tx:0,ty:0,px:-1e4,py:-1e4};
@@ -50,8 +50,9 @@ let vw=1,vh=1,dpr=1,tallK=1;
 /* make a line of big type exactly as wide as we want */
 const fit=(el,w,max)=>{el.style.fontSize='100px';const r=document.createRange();r.selectNodeContents(el);const k=r.getBoundingClientRect().width;const s=Math.min(100*w/k,max||1e4);el.style.fontSize=s+'px';return s};
 const tiny=document.createElement('canvas');tiny.width=7;tiny.height=1;const tx=tiny.getContext('2d');
+const row1=document.createElement('canvas');row1.width=W;row1.height=1;const r1=row1.getContext('2d');
 const soft=document.createElement('canvas');soft.width=soft.height=64;const sx=soft.getContext('2d');
-function sky(b,row,y,h,up){tx.imageSmoothingQuality='high';tx.drawImage(b,0,row,W,3,0,0,7,1);sx.globalCompositeOperation='copy';sx.drawImage(tiny,0,0,7,1,-5,0,74,64);sx.globalCompositeOperation='destination-in';
+function sky(b,row,y,h,up){r1.drawImage(b,0,row,W,1,0,0,W,1);tx.imageSmoothingQuality='high';tx.drawImage(row1,0,0,7,1);sx.globalCompositeOperation='copy';sx.drawImage(tiny,0,0,7,1,-5,0,74,64);sx.globalCompositeOperation='destination-in';
  const g=sx.createLinearGradient(0,up?64:0,0,up?0:64);g.addColorStop(0,'transparent');g.addColorStop(.16,'#000');sx.fillStyle=g;sx.fillRect(0,0,64,64);return[soft,0,0,64,64,y,h]}
 function size(){vw=cv.clientWidth;vh=cv.clientHeight;dpr=Math.min(devicePixelRatio||1,2);cv.width=vw*dpr;cv.height=vh*dpr;
  const tall=vw/vh<1;hb.style.transform=ha.style.transform='none';const B=fit(hb,vw*.95,vh*.44),A=fit(ha,tall?vw*.8:vw*.4,vh*.1);fit($('footer .big'),$('footer').clientWidth-2*parseFloat(getComputedStyle($('footer')).paddingLeft));
@@ -99,7 +100,7 @@ function unzip(z){if(z===lz)return;lz=z;const on=z>0;under.style.visibility=zc.s
  if(z>.015)say.classList.remove('on');
  const pull=-90+z*(vh*2.25+90),half=y=>{const d=(pull-y)/vh;return d<=0?0:vw*.56*Math.pow(Math.min(1,d/1.15),1.3)},L=[],R=[];
  for(let i=0;i<=30;i++){const y=Math.min(vh,pull)*i/30,w=half(y);L.push(`${vw/2-w}px ${y}px`);R.unshift(`${vw/2+w}px ${y}px`)}
- under.style.clipPath=pull>0?`polygon(${L.join()},${R.join()})`:'polygon(0 0,0 0,0 0)';utx.style.scale=mix(.72,1,ease(z));utx.style.translate=`0 ${(1-z)*vh*.16}px`;
+ under.style.clipPath=pull>0?`polygon(${L.join()},${R.join()})`:'polygon(0 0,0 0,0 0)';utx.style.scale=mix(.72,1,ease(z));utx.style.translate=`0 ${((1-z)*.16+(phone.matches?cl(z*2-1,0,1)*.15:0))*vh}px`;
  if(zc.width!==cv.width||zc.height!==cv.height){zc.width=cv.width;zc.height=cv.height}zx.setTransform(dpr,0,0,dpr,0,0);zx.clearRect(0,0,vw,vh);
  const S=Math.max(13,vw*.012),tw=S*1.5,th=S*.62,a=cl(z*14,0,1);zx.globalAlpha=a;
  for(let y=-S,i=0;y<vh+S;y+=S,i++){const w=half(y),w2=half(y+2),sl=Math.atan2(w-w2,2);
@@ -129,7 +130,7 @@ function clip(c,n,x,y,w,h,z,py){const[a,b]=CL[c],L=b-a,u=calm?0:(n/1000*10)%(2*L
  const s=Math.max(w/W,h/H)*z;rlx.save();rlx.beginPath();rlx.roundRect(x,y,w,h,Math.min(30*dpr,(rl.width-w)/6));rlx.clip();rlx.drawImage(m,x+(w-W*s)/2,y+(h-H*s)/2+py,W*s,H*s);rlx.restore()}
 function showcase(n){if(!sh.on)return;const r=sh.getBoundingClientRect(),p=calm?.6:cl((BAR-r.top)/(r.height-innerHeight+BAR),0,1),lead=calm?1:cl((innerHeight-r.top)/innerHeight,0,1);
  const w=rl.clientWidth*dpr|0,h=rl.clientHeight*dpr|0;if(rl.width!==w||rl.height!==h){rl.width=w;rl.height=h}rlx.clearRect(0,0,w,h);
- const g=cl(p/.24,0,1),e=g*g*(3-2*g),tall=w<h,cw=mix(w*(tall?.62:.3),w,e),ch=mix(h*(tall?.34:.46),h,e),x=(w-cw)/2,y=(h-ch)/2+(1-lead)*h*.16;
+ const g=cl(p/.24,0,1),e=g*g*(3-2*g),tall=w<h,cw=mix(w*(tall?.9:.3),w,e),ch=mix(h*(tall?.64:.46),h,e),x=(w-cw)/2,y=(h-ch)/2+(1-lead)*h*(tall?-.06:.16);
  rlx.save();const tilt=(1-e)*-.05;rlx.translate(w/2,h/2);rlx.rotate(tilt);rlx.translate(-w/2,-h/2);clip(0,n,x,y,cw,ch,mix(tall?1.5:2.1,tall?1.02:1.32,e),(1-lead)*h*.1);rlx.restore();
  const steps=[.5,.76];let c=0;steps.forEach((at_,i)=>{const q=cl((p-at_+.07)/.1,0,1);if(q>0){const k=q*q*(3-2*q),hh=h*k;clip(i+1,n,0,h-hh,w,hh,1.04+(1-k)*.25,0)}if(q>.5)c=i+1});
  hs[0].style.translate=`${-e*70}vw 0`;hs[1].style.translate=`${e*70}vw 0`;$('#ch').style.visibility=e<1?'visible':'hidden';
@@ -169,7 +170,7 @@ function effects(n){ptr.x+=(ptr.tx-ptr.x)*.08;ptr.y+=(ptr.ty-ptr.y)*.08;if(Math.
 /* ---------- main clock ---------- */
 let sp=prog(),lp=-1;
 const bar=$('header'),parts=[['#stage','transparent',0],['#poster','var(--p)',0],['#strip','#0b0c0c',1],['#show','transparent',1],['#people','#0b0c0c',1],['#get','var(--g)',0],['#facts','var(--g)',0],['#drop','#0b0c0c',1],['footer','#0b0c0c',1],['#mi','#fff',0]].map(a=>[$(a[0]),a[1],a[2]]);let bw=-1;
-const top=()=>{let i=0;parts.forEach((p,j)=>{if(p[0].getBoundingClientRect().top<=36+BAR)i=j});if(i!==bw){bw=i;bar.style.backgroundColor=parts[i][1];bar.classList.toggle('inv',!!parts[i][2])}};
+const top=()=>{let i=0;parts.forEach((p,j)=>{if(p[0].getBoundingClientRect().top<=36+BAR)i=j});const z=i?0:zipP(),g=!i&&phone.matches&&prog()>.03?z>.22?'var(--p)':'rgba(187,198,204,.94)':parts[i][1],k=i+g;if(k!==bw){bw=k;bar.style.backgroundColor=g;bar.classList.toggle('inv',!!parts[i][2])}};
 function tick(n){const tp=prog(),v=scrollY-last;last=scrollY;v_=v;
  if(calm){let best='rage';for(const k in REST)if(Math.abs(REST[k]-tp)<Math.abs(REST[best]-tp))best=k;sp=tp<.05?0:REST[best]}else{sp+=(tp-sp)*.2;if(Math.abs(tp-sp)<.0002)sp=tp}
  if(scrollY<stage.offsetTop+stage.offsetHeight&&(sp!==lp||dirty||ptr.live)){dirty=false;const t=at(sp);paint(t,sp);chrome(sp,t);lp=sp}
@@ -264,6 +265,8 @@ $('#bA').onclick=()=>{if(!size_){needSize();$('#barMsg').textContent='Pick a siz
 const phone=matchMedia('(max-width:899px) and (min-height:481px)');let seen=false,barOn=null;
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;buybar()},{rootMargin:'-120px 0px 0px'}).observe($('#buyrow'));
 function buybar(){const on=phone.matches&&!seen&&scrollY>innerHeight*.55&&$('#mi').getBoundingClientRect().top>innerHeight*.75;if(on!==barOn){barOn=on;document.body.classList.toggle('bb',on);$('#buybar').inert=!on}}
+const inView=new Set();new IntersectionObserver(e=>{e.forEach(x=>x.isIntersecting?inView.add(x.target):inView.delete(x.target));document.body.classList.toggle('hues',inView.size>0)}).observe($('#stageMoods'));
+new IntersectionObserver(e=>document.body.classList.toggle('post',e[0].isIntersecting),{rootMargin:'-45% 0px -45%'}).observe(pin2);
 addEventListener('scroll',buybar,{passive:true});phone.addEventListener('change',buybar);
 
 /* back in stock, and anything else that asks for a phone number */
