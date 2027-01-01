@@ -5,8 +5,8 @@ this path so clients can click through it without a domain or a hosting project
 of its own:
 
   /demos/stack-planner/  -> planner/            (this repo)
-  /demos/haven/          -> Haven: the complete Haven website (site, guided tour, screen library, three live panels, film), as published by the Haven session; packaged by node haven/scripts/package-website.mjs <download of the artifact> then node tools/brand-demos.mjs. The panel source is in haven/.
-  /demos/frame-shop/     -> The Frame Shop, the 8 Oct version with the video hero, from its published build (artifact 6GNnNSJjNXPWXdLApS9NM6); packaged by node tools/package-frame-shop.mjs, see its header. frame-shop/ in this repo is the OLDER source (before the video hero).
+  /demos/haven/          -> Haven: the complete Haven website (site, guided tour, screen library, three live panels, film), as published by the Haven session; packaged by node haven/scripts/package-website.mjs <download of the artifact> then node tools/brand-demos.mjs. The panel source is in haven/. Since 1 Jan 2027 its home page (index.html, home.css, site.js) and side pages are edited here by hand; the packager keeps those files (see KEEP in it).
+  (The Frame Shop was taken off the site on 1 Jan 2027 at Otis's word: demo, source, packager and pictures are in git history before that date; its address goes to the home page.)
   /demos/orchestra/      -> ORCHESTRA cloud console
   /demos/meridian-crm/   -> CRM-dashboard-operations-hub (built with VITE_DEMO_MODE=true)
   /demos/outburst/       -> one hand-written page (index.html, style.css, app.js, film.mp4, f/ film frames, i/ pictures, fonts/), edited in place since 31 Dec 2026; no build step, and it carries its own Meridian bar (--bar in style.css), so brand-demos.mjs leaves it alone. It replaced MODERN_STREET (/demos/modern-street/, which now redirects here). storefront/ in this repo is that OLDER store, kept as source only.

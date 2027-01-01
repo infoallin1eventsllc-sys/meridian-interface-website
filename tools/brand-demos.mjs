@@ -20,13 +20,12 @@ const BAR_H = 46;
 
 const LABEL = {
   'stack-planner': 'Stack Planner',
-  'frame-shop': 'The Frame Shop — motorcycle frame & alignment',
   orchestra: 'ORCHESTRA — cloud console',
   'meridian-crm': 'Meridian CRM — operations hub',
   healthcare: 'CarePulse — doctor-patient healthcare dashboard',
   'secrets-of-cint': 'Secrets of Cint — candle house website',
   'drone-command': 'Meridian Interface Drone Command — drone operations console',
-  haven: 'Haven — AI home integration system',
+  haven: 'Haven, a smart home website',
   'agent-dashboard': 'Meridian Agent Dashboard — agent CRM with AI agents',
 };
 

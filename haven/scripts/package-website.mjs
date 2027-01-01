@@ -25,6 +25,13 @@ const src = path.resolve(process.argv[2] || "");
 if (!fs.existsSync(path.join(src, "index.html"))) throw new Error("usage: package-website.mjs <folder with the published site's index.html>");
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const out = path.resolve(root, "../public/demos/haven");
+// Finished by hand on 1 Jan 2027 (new home page, one room chooser, the demonstration form, the Meridian
+// ending), so these are kept as they are: a fresh package replaces everything else around them.
+// To take one from the download again, remove it from this list.
+const KEEP = ["index.html", "home.css", "site.js", "build.html", "privacy.html", "accessibility.html", "tour.html",
+  "residence.html", "library.html", "meridian.html", "img/meridian-color.webp"];
+const kept = KEEP.filter((f) => fs.existsSync(path.join(out, f))).map((f) => [f, fs.readFileSync(path.join(out, f))]);
+process.on("exit", (code) => { if (!code) for (const [f, buf] of kept) { fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true }); fs.writeFileSync(path.join(out, f), buf); } });
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, "js"), { recursive: true });
 fs.mkdirSync(path.join(out, "fonts"), { recursive: true });

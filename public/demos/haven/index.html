@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meridian Interface</title>
-<meta name="description" content="Meridian Interface designs homes in light and builds Haven into them: an AI home agent with a wall panel for every room, that runs the house, watches over it, and never unlocks a door without you.">
-<meta property="og:title" content="Meridian Interface">
-<meta property="og:description" content="Homes designed in light, with Haven, the AI home agent, built in.">
+<title>Haven: the AI that looks after your home</title>
+<meta name="description" content="Haven is a smart home and security website with a wall panel you can use right on the page. Tap a light, talk to the house, and see how it never unlocks a door without you. A demonstration by Meridian Interface.">
+<meta property="og:title" content="Haven: the AI that looks after your home">
+<meta property="og:description" content="A smart home and security website with a wall panel you can use on the page. A demonstration by Meridian Interface.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="poster.jpg">
-<meta property="og:image:alt" content="A home drawn in light by the Meridian Interface film.">
+<meta property="og:image" content="https://meridianinterface.com/images/portfolio/haven-ai-home.jpg">
+<meta property="og:image:alt" content="The Haven website: a home drawn in light above the words We protect the ones you love.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Meridian Interface">
 <meta name="theme-color" content="#f4f5f7">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1c2e'/%3E%3Cpath d='M7 23V9l9 8 9-8v14' fill='none' stroke='%23f4f5f7' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1c2e'/%3E%3Cpath d='M9 24V8M23 24V8M9 16h14' fill='none' stroke='%23f4f5f7' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="home.css">
 <style id="haven-under-meridian-bar">
   .nav { top: calc(var(--meridian-bar, 0px) + env(safe-area-inset-top, 0px)); }
   .faq-wrap .head { top: calc(var(--meridian-bar, 0px) + var(--nav-h) + 24px); }
@@ -55,27 +56,6 @@
   }
   @keyframes haven-screen-on { from { opacity: 0; filter: brightness(1.7) saturate(0.6); } 45% { opacity: 1; } to { opacity: 1; filter: none; } }
   @media (prefers-reduced-motion: reduce) { #live .frame > iframe { animation: none; } }
-  /* The room chooser's screen, in the same bezel (its ::after is the scan line, so the sensor is ::before). */
-  
-  #screens .pick .shot {
-    --bz: clamp(12px, 1.6vw, 24px); --r: 12px;
-    padding: var(--bz); border: 0; border-radius: calc(var(--r) + var(--bz));
-    background: radial-gradient(120% 80% at 30% 0%, rgba(255, 255, 255, 0.08), transparent 55%),
-      linear-gradient(160deg, #23272e 0%, #0b0d11 45%, #15181d 100%);
-    box-shadow: 0 0 0 1.5px #b4bbc5, 0 0 0 3px #6d747e, 0 0 0 3.5px rgba(15, 28, 46, 0.25),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(0, 0, 0, 0.6),
-      0 36px 70px -28px rgba(15, 28, 46, 0.55), 0 14px 28px -14px rgba(15, 28, 46, 0.35);
-  }
-  #screens .pick .shot::before {
-    content: ""; position: absolute; z-index: 2; pointer-events: none;
-    top: calc(var(--bz) / 2 - 3px); left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #4a5160, #0b0d11 70%); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
-    opacity: 1; animation: none; transform: none;
-  }
-  @media (max-width: 720px) { #screens .pick .shot { --bz: 10px; --r: 14px; } }
-  #screens .pick .shot { position: relative; overflow: visible; aspect-ratio: auto; }
-  #screens .pick .shot img { height: auto; aspect-ratio: 16 / 10; border-radius: var(--r); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05); }
-  #screens .pick .shot::after { left: var(--bz); right: var(--bz); top: var(--bz); border-radius: var(--r) var(--r) 0 0; }
 </style>
 <script src="js/haven-frame.js" defer></script>
 <style id="haven-plans">
@@ -102,7 +82,7 @@
 <script src="js/haven-plans.js" defer></script>
 
 <link rel="canonical" href="https://meridianinterface.com/demos/haven/" data-meridian-seo />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Haven: AI home integration system","url":"https://meridianinterface.com/demos/haven/","description":"A working demonstration designed and built by Meridian Interface, a design and development studio. This page is a demonstration hosted on meridianinterface.com.","creator":{"@type":"ProfessionalService","@id":"https://meridianinterface.com/#studio","name":"Meridian Interface","url":"https://meridianinterface.com/"},"isPartOf":{"@type":"WebSite","name":"Meridian Interface","url":"https://meridianinterface.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Haven, a smart home website","url":"https://meridianinterface.com/demos/haven/","description":"A working demonstration designed and built by Meridian Interface, a design and development studio. This page is a demonstration hosted on meridianinterface.com.","creator":{"@type":"ProfessionalService","@id":"https://meridianinterface.com/#studio","name":"Meridian Interface","url":"https://meridianinterface.com/"},"isPartOf":{"@type":"WebSite","name":"Meridian Interface","url":"https://meridianinterface.com/"}}</script>
 <style id="meridian-demo-bar-style">
   :root { --meridian-bar: 46px; }
   body { padding-top: var(--meridian-bar) !important; }
@@ -164,50 +144,63 @@
   <img src="brand/meridian-mark.png" alt="Meridian Interface" />
   <span class="mb-built">Built by Meridian Interface</span>
   <span class="mb-sep">·</span>
-  <span class="mb-what">Haven — AI home integration system</span>
+  <span class="mb-what">Haven, a smart home website</span>
   <span class="mb-tag">Demonstration</span>
   <a class="mb-home" href="/"><span class="mb-long">meridianinterface.com &rarr;</span><span class="mb-short">Meridian &rarr;</span></a>
 </div>
 <div id="root">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
-  <a class="brand" href="#top">Meridian<span>&nbsp;/&nbsp;</span>Interface</a>
+  <a class="brand" href="#top">Haven</a>
   <button class="btn quiet small menu" id="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
   <nav aria-label="Main">
     <ul id="nav-links">
-      <li><a href="#haven">Haven</a></li>
-      <li><a href="#screens">Screens</a></li>
-      <li><a href="#live">Live demo</a></li>
+      <li><a href="#live">Try it</a></li>
+      <li><a href="#haven">What it does</a></li>
       <li><a href="#security">Security</a></li>
       <li><a href="#plans">Plans</a></li>
-      <li><a href="#builders">Builders</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#faq">Questions</a></li>
     </ul>
   </nav>
   <a class="btn solid small" href="#contact">Book a walkthrough</a>
 </header>
 
 <main id="main">
-  <section class="hero" id="top" aria-label="The Meridian Interface film">
-    <video id="film" poster="poster.jpg" muted playsinline loop preload="metadata" aria-label="The Meridian Interface film: a home designs itself as a hologram, becomes real, and its guide walks the owners through to the wall panel">
-      <source src="meridian-film-hero.mp4" type="video/mp4">
-      <source src="meridian-film-hero.webm" type="video/webm">
-    </video>
+  <section class="hero" id="top" aria-label="Haven">
+    <div class="film">
+      <video id="film" poster="poster.jpg" muted playsinline loop preload="metadata" aria-label="A film: a home draws itself in light, becomes real, and its guide walks the owners through to the wall panel">
+        <source src="meridian-film-hero.mp4" type="video/mp4">
+        <source src="meridian-film-hero.webm" type="video/webm">
+      </video>
+      <button class="film-pause" id="film-pause" type="button" aria-pressed="false" aria-label="Pause the film"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    </div>
     <p class="cc-line" id="cc-line" hidden></p>
     <div class="hero-copy">
-      <div class="hero-title">
-        <p class="eyebrow">A Meridian Interface build, with Haven inside</p>
-        <h1>We protect<br> <em>the ones you love.</em></h1>
-      </div>
+      <h1>We protect <em>the ones you love.</em></h1>
       <div class="hero-act">
-        <p class="lede">Homes designed in light, with Haven built in from the first line of the plan. It runs the house, watches over it, and never unlocks a door without you.</p>
+        <p class="lede">Haven runs the lights, heat, water, garage and locks, and never unlocks a door without you.</p>
         <div class="row">
-          <button class="btn solid" id="film-sound" type="button">Watch the full film with sound</button>
-          <a class="btn" href="#screens">Choose your screens</a>
-          <button class="btn quiet small" id="film-pause" type="button" aria-pressed="false">Pause</button>
-          <button class="btn quiet small" id="film-cc" type="button" aria-pressed="false" hidden>Captions</button>
+          <a class="btn solid" href="#live">Try the wall panel</a>
+          <button class="btn" id="film-sound" type="button">Watch the film</button>
+          <button class="btn quiet" id="film-cc" type="button" aria-pressed="false" hidden>Captions</button>
         </div>
-        <p class="film-note" id="film-note">This is a short cut of the film. The full film is 1:19, with the guide&rsquo;s voice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="live" aria-labelledby="live-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="live-h">Go ahead, <em>touch the house.</em></h2>
+        <p>This is the real wall panel running a pretend home. Pick a room, tap a light, or type &ldquo;I&rsquo;m cold&rdquo;.</p>
+      </div>
+      <div class="rooms" role="tablist" aria-label="Rooms" id="rooms"></div>
+      <div id="pick" role="tabpanel">
+        <div class="frame" id="frame">
+          <div class="start" id="frame-start"><button class="btn solid" id="frame-load" type="button">Start the panel</button></div>
+        </div>
+        <div class="finishes" role="group" aria-label="Finish" id="finishes" hidden></div>
+        <p class="pick-say" id="pick-say" aria-live="polite"></p>
       </div>
     </div>
   </section>
@@ -215,111 +208,37 @@
   <section id="haven" aria-labelledby="haven-h">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Haven &middot; the AI home agent</p>
-        <h2 id="haven-h">Everything the guide promised is <em>something Haven does.</em></h2>
-        <p>Haven runs on a small server in the home and a wall panel in each room you choose. It talks with the family, watches the house and learns what each person likes.</p>
+        <h2 id="haven-h">One helper for <em>the whole house.</em></h2>
+        <p>Haven lives on a small server at home. Use it from a wall panel, a phone, a watch or the car.</p>
       </div>
-      <figure class="shot-wide">
-        <img src="img/every-screen.webp" alt="Haven on an iPad showing the thermostat and lights, a laptop showing the front porch camera and every door and sensor, an Apple Watch showing the front door locked, and a phone showing a doorbell alert." width="1344" height="752" loading="lazy">
-        <figcaption>One house on every screen: the wall panels, a laptop, an iPad, an iPhone and an Apple Watch, in any browser.</figcaption>
-      </figure>
+      <figure class="shot-wide"><img src="img/every-screen.webp" alt="Haven on an iPad showing the thermostat and lights, a laptop showing the front porch camera, an Apple Watch showing the front door locked, and a phone showing a doorbell alert." width="1344" height="752" loading="lazy"></figure>
       <ul class="features">
-        <li><h3>Talks and listens</h3><p>Push to talk on any panel. It answers in <a href="#voices">the voice you choose</a>.</p></li>
-        <li><h3>Watches the electricity</h3><p>Today&rsquo;s use on the panel, from an energy monitor or clearly marked as an estimate. On your way out, the Security Console shows what&rsquo;s still on.</p></li>
-        <li><h3>Learns your comfort</h3><p>Say &ldquo;I&rsquo;m cold&rdquo; and it warms the room now, and remembers it for that time of day.</p></li>
-        <li><h3>Briefs you</h3><p>A morning and evening summary: the house, the forecast once a weather source is connected, and anything that needs you.</p></li>
-        <li><h3>Goes where you go</h3><p>Talk to Haven, run scenes and hear its briefings from an iPhone, an Apple Watch or the car, through Siri.</p></li>
-        <li><h3>Shows off the model home</h3><p>On a model-home panel, Haven runs its scenes on its own between visitors, and stops the moment someone touches the screen.</p></li>
+        <li><h3>Talk to it</h3><p>Ask out loud or type. It answers in the voice you pick.</p></li>
+        <li><h3>It learns you</h3><p>Say &ldquo;I&rsquo;m cold&rdquo; and it warms the room, and remembers.</p></li>
+        <li><h3>Ready to leave?</h3><p>It shows what is still on and what is still open.</p></li>
+        <li><h3>Good morning</h3><p>The house, the weather and anything that needs you.</p></li>
       </ul>
-
       <div class="voices" id="voices">
-        <div class="sub">
-          <h3>Choose Haven&rsquo;s voice</h3>
-          <p>Every Haven home speaks in the voice its family picks. Play each one and choose yours: we&rsquo;ll set it up in your home, and you can change it any time from the panel.</p>
+        <h3 class="big">Pick Haven&rsquo;s voice</h3>
+        <fieldset class="voice-pick"><legend class="sr">Haven&rsquo;s voice</legend>
+        <div class="voice">
+          <input type="radio" name="voice" id="v-lily" value="Lily D"><label for="v-lily"><b>Lily D</b><span>Clear and warm</span></label>
+          <button class="play" type="button" data-src="voices/lily.mp3" aria-label="Play Lily D" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
         </div>
-        <fieldset class="voice-pick">
-          <legend class="sr">Haven&rsquo;s voice</legend>
-          <div class="voice">
-            <input type="radio" name="voice" id="v-lily" value="Lily D">
-            <label for="v-lily"><b>Lily D</b><span>Clear, calm and warm &middot; American woman</span></label>
-            <button class="play" type="button" data-src="voices/lily.mp3" aria-label="Play Lily D" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-            <small>Haven speaking</small>
-          </div>
-          <div class="voice">
-            <input type="radio" name="voice" id="v-sia" value="Sia">
-            <label for="v-sia"><b>Sia</b><span>Warm and gentle &middot; American woman</span></label>
-            <button class="play" type="button" data-src="voices/sia.mp3" aria-label="Play Sia" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-            <small>Her own sample</small>
-          </div>
-          <div class="voice">
-            <input type="radio" name="voice" id="v-richard" value="Richard">
-            <label for="v-richard"><b>Richard</b><span>Deep and velvety &middot; American man</span></label>
-            <button class="play" type="button" data-src="voices/richard.mp3" aria-label="Play Richard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-            <small>His own sample</small>
-          </div>
-          <div class="voice">
-            <input type="radio" name="voice" id="v-charlotte" value="Charlotte">
-            <label for="v-charlotte"><b>Charlotte</b><span>Smooth and relaxed &middot; British woman</span></label>
-            <button class="play" type="button" data-src="voices/charlotte.mp3" aria-label="Play Charlotte" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-            <small>Her own sample</small>
-          </div>
+        <div class="voice">
+          <input type="radio" name="voice" id="v-sia" value="Sia"><label for="v-sia"><b>Sia</b><span>Warm and gentle</span></label>
+          <button class="play" type="button" data-src="voices/sia.mp3" aria-label="Play Sia" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="voice">
+          <input type="radio" name="voice" id="v-richard" value="Richard"><label for="v-richard"><b>Richard</b><span>Deep and smooth</span></label>
+          <button class="play" type="button" data-src="voices/richard.mp3" aria-label="Play Richard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="voice">
+          <input type="radio" name="voice" id="v-charlotte" value="Charlotte"><label for="v-charlotte"><b>Charlotte</b><span>Relaxed, British</span></label>
+          <button class="play" type="button" data-src="voices/charlotte.mp3" aria-label="Play Charlotte" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
         </fieldset>
-        <p class="voice-note" id="voice-note" role="status">Pick a voice and it goes with your walkthrough request.</p>
-        <p class="voice-fine">These natural voices come with Haven&rsquo;s premium voice. Without it, panels use the tablet&rsquo;s own voice.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="screens" aria-labelledby="screens-h">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Choose a screen for every room</p>
-        <h2 id="screens-h">Ten screens, each made for <em>a different room.</em></h2>
-        <p>Every Haven panel runs the same house and the same agent. What changes is what it shows first, and how it looks. Pick a room to see the screen we recommend for it.</p>
-      </div>
-      <div class="chooser">
-        <div class="rooms" role="tablist" aria-label="Rooms" aria-orientation="vertical" id="rooms"></div>
-        <div class="pick" role="tabpanel" id="pick" aria-live="polite">
-          <figure class="shot"><img id="pick-img" alt="" width="1440" height="900"></figure>
-          <div class="row spread">
-            <div class="finishes" role="group" aria-label="Finish" id="finishes"></div>
-            <div class="row">
-              <button class="btn small" id="pick-live" type="button">Try this screen live</button>
-            </div>
-          </div>
-          <div class="pick-info">
-            <div class="stack">
-              <h3 id="pick-name"></h3>
-              <p class="best" id="pick-best"></p>
-              <p id="pick-about"></p>
-            </div>
-            <ul id="pick-has"></ul>
-          </div>
-        </div>
-      </div>
-      <noscript><p class="muted">The room chooser needs JavaScript. The <a href="library.html">screen library</a> shows every screen without it.</p></noscript>
-    </div>
-  </section>
-
-  <section id="live" aria-labelledby="live-h">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Live demo</p>
-        <h2 id="live-h">Use the wall panel <em>right here.</em></h2>
-        <p>This is the real panel software, running on a simulated house. Type &ldquo;I&rsquo;m cold&rdquo; or &ldquo;goodnight&rdquo;, tap a light, ask it to open the garage and watch it ask you first.</p>
-      </div>
-      <div class="live-bar">
-        <div class="chip-set"><span class="chip-label" id="live-finishes-l">Finish</span><div class="chips" role="group" aria-labelledby="live-finishes-l" id="live-finishes"></div></div>
-        <div class="chip-set"><span class="chip-label" id="live-screens-l">Screen</span><div class="chips" role="group" aria-labelledby="live-screens-l" id="live-screens"></div></div>
-      </div>
-      <div class="frame" id="frame">
-        <div class="start" id="frame-start">
-          <p>It runs right here in your browser, on a simulated house.</p>
-          <div class="row center">
-            <button class="btn solid" id="frame-load" type="button">Start the live panel</button>
-            <a class="btn quiet" href="tour.html">Take the guided tour instead</a>
-          </div>
-        </div>
+        <p class="voice-note" id="voice-note" role="status">Press play to hear each one.</p>
       </div>
     </div>
   </section>
@@ -327,24 +246,24 @@
   <section id="security" class="protection" aria-labelledby="security-h">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Security</p>
-        <h2 id="security-h">Everything that protects the home, <em>on one panel.</em></h2>
-        <p class="lede">Cameras inside and out, the video doorbell, keypad locks, door, window and motion sensors, and leak protection. Installed with the home, and all on the same wall panel, phone and watch.</p>
+        <h2 id="security-h">Every door, every window, <em>one screen.</em></h2>
+        <p>Cameras, doorbell, locks, leak and motion sensors, all working together.</p>
       </div>
-
-      <figure class="shot-wide">
-        <img src="img/package.webp" alt="The security package: a wall panel showing Meridian Interface above the house, outdoor and indoor cameras, a video doorbell, a keypad lock, a smoke and carbon monoxide alarm, door, motion and leak sensors, the home server, and a phone and watch showing an alert from the front door camera." width="1344" height="752">
-        <figcaption>One package, one design: every device answers to the same panel and the same app. Smoke and CO alerts are coming soon.</figcaption>
-      </figure>
-
+      <div class="promise">
+        <blockquote>&ldquo;I&rsquo;ll never unlock a door or open the garage unless you say so.&rdquo;</blockquote>
+        <ul aria-label="What always waits for a person"><li>Unlocking a door</li><li>Opening the garage</li><li>Turning the water back on</li></ul>
+        <p>Haven can lock up by itself. These three always wait for your yes.</p>
+      </div>
+      <div class="house-map" id="map">
+        <h3 class="big">Tap a number to see what it does</h3>
+        <figure class="map-fig"><img src="img/house.webp" alt="A cutaway of the home, seen from above, with a numbered button where each device goes" width="1600" height="905" loading="lazy"><button class="mark" type="button" data-m="0" style="--x:49%;--y:79%" aria-label="Front door">1</button><button class="mark" type="button" data-m="1" style="--x:24%;--y:84%" aria-label="Garage door">2</button><button class="mark" type="button" data-m="2" style="--x:45.5%;--y:56%" aria-label="Wall panel">3</button><button class="mark" type="button" data-m="3" style="--x:23%;--y:24%" aria-label="Leak sensor">4</button><button class="mark" type="button" data-m="4" style="--x:64%;--y:9%" aria-label="Outdoor camera">5</button><button class="mark" type="button" data-m="5" style="--x:73%;--y:29%" aria-label="Motion sensor">6</button><button class="mark" type="button" data-m="6" style="--x:43%;--y:27%" aria-label="Thermostat">7</button><button class="mark" type="button" data-m="7" style="--x:88.5%;--y:54%" aria-label="Window sensors">8</button><button class="mark" type="button" data-m="8" style="--x:80%;--y:64%" aria-label="Lights">9</button><button class="mark" type="button" data-m="9" style="--x:36.5%;--y:43%" aria-label="Home server">10</button><button class="mark" type="button" data-m="10" style="--x:13%;--y:56%" aria-label="Energy">11</button></figure>
+        <p class="map-say" id="map-say" role="status"></p>
+        <ol class="legend" id="legend"><li><button type="button" data-m="0"><i aria-hidden="true">1</i><b>Front door</b><span>A keypad lock and the video doorbell. A ring shows the picture on the panel, your phone and your watch.</span></button></li><li><button type="button" data-m="1"><i aria-hidden="true">2</i><b>Garage door</b><span>Left open with nobody home? It closes by itself.</span></button></li><li><button type="button" data-m="2"><i aria-hidden="true">3</i><b>Wall panel</b><span>The whole house at a glance. One line says Ready, or exactly what is open.</span></button></li><li><button type="button" data-m="3"><i aria-hidden="true">4</i><b>Leak sensor</b><span>A leak shuts off the main water and the water heater before anyone reads a message.</span></button></li><li><button type="button" data-m="4"><i aria-hidden="true">5</i><b>Outdoor camera</b><span>Watches the garden and the back doors, live on any screen.</span></button></li><li><button type="button" data-m="5"><i aria-hidden="true">6</i><b>Motion sensor</b><span>Knows which rooms are in use and turns the lights on after dark.</span></button></li><li><button type="button" data-m="6"><i aria-hidden="true">7</i><b>Thermostat</b><span>Learns what each person likes and turns down when you leave.</span></button></li><li><button type="button" data-m="7"><i aria-hidden="true">8</i><b>Window sensors</b><span>Every window and door, open or closed, in one line.</span></button></li><li><button type="button" data-m="8"><i aria-hidden="true">9</i><b>Lights</b><span>Morning, night and leaving, by touch or by voice.</span></button></li><li><button type="button" data-m="9"><i aria-hidden="true">10</i><b>Home server</b><span>Haven runs here, inside the house. It keeps working if the internet drops.</span></button></li><li><button type="button" data-m="10"><i aria-hidden="true">11</i><b>Energy</b><span>Today's electricity, and what is still on when you head out.</span></button></li></ol>
+      </div>
       <div class="orbit" id="orbit">
-        <div class="o-head">
-          <h3>Every piece, up close</h3>
-          <p>Pick a piece of the package to see it in the studio with the devices it works with.</p>
-        </div>
+        <h3 class="big">See each piece up close</h3>
         <div class="o-body">
           <div class="studio" id="studio" role="img" aria-label="">
-            <span class="o-mark" aria-hidden="true">MERIDIAN</span><span class="o-count" id="o-count" aria-hidden="true"></span>
             <figure class="dev m a"><img alt="" id="o-a"></figure>
             <figure class="dev m b"><img alt="" id="o-b"></figure>
             <figure class="dev m c"><img alt="" id="o-c"></figure>
@@ -354,7 +273,6 @@
           <div class="o-info" id="o-info">
             <div class="o-picker" role="tablist" aria-label="Pieces of the security package" id="o-picker"></div>
             <div class="o-panel" id="o-panel" role="tabpanel" aria-live="polite">
-              <p class="kicker o-swap" id="o-kick"></p>
               <p class="o-name o-swap" id="o-name"></p>
               <p class="o-lede o-swap" id="o-lede"></p>
               <ul class="o-does o-swap" id="o-does"></ul>
@@ -362,238 +280,93 @@
           </div>
         </div>
       </div>
-
-      <div class="rule">
-        <h3>A rule in the code, not the brochure</h3>
-        <div class="security">
-          <div class="stack wide">
-            <blockquote>&ldquo;I&rsquo;ll never unlock a door or open the garage unless you say so.&rdquo;</blockquote>
-            <pre>// The AI's tools have no way to set this
-<b>unlock</b>       &rarr; waits for a person's yes
-<b>garage open</b>  &rarr; waits for a person's yes
-<b>water on</b>     &rarr; waits for a person's yes
-<b>water heater</b> &rarr; never above 125&deg;F</pre>
-          </div>
-          <ul class="checks">
-            <li><h3>Ready, at a glance</h3><p>Every security card leads with one line: Ready, or exactly what&rsquo;s open, or where the leak is.</p></li>
-            <li><h3>Home, Night or Away</h3><p>The panel shows the mode the house is in, from who&rsquo;s home and the hour.</p></li>
-            <li><h3>Every zone, grouped</h3><p>Entry points, water and motion, each with a plain state word. Color is never the only signal.</p></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="house-map">
-        <div class="sub">
-          <h3>One system covers the whole house</h3>
-          <p>Each part of the home has its own protection, and Haven sees all of it at once.</p>
-        </div>
-        <figure class="map-fig" role="img" aria-label="A cutaway of the home with a numbered marker where each device goes; the list below names each one.">
-          <img src="img/house.webp" alt="" width="1600" height="905"><span class="mark" style="--x:49%;--y:79%" aria-hidden="true">1</span><span class="mark" style="--x:24%;--y:84%" aria-hidden="true">2</span><span class="mark" style="--x:45.5%;--y:56%" aria-hidden="true">3</span><span class="mark fire" style="--x:47%;--y:41%" aria-hidden="true">4</span><span class="mark" style="--x:23%;--y:24%" aria-hidden="true">5</span><span class="mark" style="--x:64%;--y:9%" aria-hidden="true">6</span><span class="mark" style="--x:73%;--y:29%" aria-hidden="true">7</span><span class="mark" style="--x:43%;--y:27%" aria-hidden="true">8</span><span class="mark" style="--x:88.5%;--y:54%" aria-hidden="true">9</span><span class="mark" style="--x:80%;--y:64%" aria-hidden="true">10</span><span class="mark" style="--x:36.5%;--y:43%" aria-hidden="true">11</span><span class="mark" style="--x:13%;--y:56%" aria-hidden="true">12</span>
-        </figure>
-        <ol class="legend"><li><b>Front door</b><span>A keypad lock and the video doorbell. A ring puts the picture on the panel, your phone and your watch.</span></li><li><b>Garage door</b><span>Open or close it from anywhere. If it&rsquo;s left open and nobody is home, it closes itself.</span></li><li><b>Wall panel</b><span>The whole house at a glance: one line says Ready, or exactly what&rsquo;s open.</span></li><li><b>Smoke and CO alarm</b><span>Coming soon: smoke and carbon monoxide alerts on every panel, phone and watch.</span></li><li><b>Leak sensor and water shutoff</b><span>A leak closes the main water and turns off the water heater before anyone reads a message.</span></li><li><b>Outdoor camera</b><span>Watches the garden and the back doors, live on the panel and any screen.</span></li><li><b>Motion sensor</b><span>Knows which rooms are in use, and turns the lights on after dark.</span></li><li><b>Thermostat</b><span>Learns what each person likes, and sets the house back when you leave.</span></li><li><b>Window sensors</b><span>Every window and door, in one status line. Home, Night or Away follows who&rsquo;s home and the hour.</span></li><li><b>Lights</b><span>Scenes for morning, night and leaving, by touch or by voice.</span></li><li><b>Home server</b><span>Runs Haven inside the home, and keeps working if the internet drops.</span></li><li><b>Energy</b><span>Today&rsquo;s electricity use, and what&rsquo;s still on when you head out.</span></li></ol>
-      </div>
-
       <div class="feature-row">
-        <figure><img src="img/cameras.webp" alt="Outdoor security cameras with the home hub on a glowing blue horizon." width="1344" height="752"></figure>
-        <div class="txt">
-          <h3>See every corner. <em>Keep every picture at home.</em></h3>
-          <p>Cameras cover the yard, the drive and every door, and the pictures they take stay in the house.</p>
-          <ul>
-            <li><span><b>Live on any screen.</b> The wall panels, your phone, a tablet or a computer.</span></li>
-            <li><span><b>The doorbell shows who&rsquo;s there.</b> The panel by the door opens the camera, and your phone and Apple Watch get the picture, even in quiet hours.</span></li>
-            <li><span><b>Private by design.</b> Pictures are kept in the home and never go to the AI.</span></li>
-          </ul>
-        </div>
+        <figure><img src="img/cameras.webp" alt="Outdoor security cameras with the home hub on a glowing blue horizon." width="1344" height="752" loading="lazy"></figure>
+        <div class="txt"><h3>Your pictures <em>stay home.</em></h3><p>Cameras cover the yard, the drive and every door. What they see is kept in the house and never goes to the AI.</p></div>
       </div>
-
-      <div class="feature-row flip">
-        <figure><img src="img/fire.webp" alt="A hallway at night with the smoke alarm glowing red and the wall panel reading Smoke detected, Hallway, and Lights on to light your way out." width="1344" height="752"></figure>
-        <div class="txt">
-          <p class="kicker">Coming soon</p>
-          <h3>Smoke or carbon monoxide: <em>the house will move first.</em></h3>
-          <p>We&rsquo;re adding smoke and carbon monoxide alarms to the package. The alarm sounds as it always does, and Haven will make sure everyone knows and can see the way out.</p>
-          <ul>
-            <li><span><b>Every panel, phone and watch,</b> at any hour, even during quiet hours.</span></li>
-            <li><span><b>Every light on,</b> so the way out is lit.</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="pkg-cta"><p>See the security package in a real home.</p><a class="btn solid" href="#contact">Book a walkthrough</a></div>
     </div>
   </section>
 
   <section id="plans" class="plans" aria-labelledby="plans-h">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Monitoring plans</p>
-        <h2 id="plans-h">Protection that fits <em>your home.</em></h2>
-        <p>Every plan includes 24/7 professional monitoring and the Haven app. Choose how much of the home Haven runs for you.</p>
+        <h2 id="plans-h">Three plans, <em>easy to compare.</em></h2>
+        <p>Sample plans and prices, to show how yours could look.</p>
       </div>
       <div class="plan-grid">
         <article class="plan" aria-labelledby="plan-secure">
-          <h3 id="plan-secure">Secure</h3>
-          <p class="plan-for">Professional monitoring for the essentials.</p>
-          <p class="plan-price"><span class="plan-from">Starting at</span><b>$24.99</b><span>/mo</span></p>
-          <ul>
-            <li>24/7 monitoring for break-ins, fire, carbon monoxide, water leaks and freezing temperatures</li>
-            <li>The Haven app on your phone and watch, with alerts the moment something happens</li>
-            <li>Cellular backup, so an alarm still reaches us if the internet goes down</li>
-            <li>A wall panel with Haven&rsquo;s security screen</li>
-          </ul>
-          <a class="btn" href="#contact" data-plan="Secure">Get a free quote</a>
+          <h3 id="plan-secure">Secure</h3><p class="plan-for">Protection for the essentials.</p>
+          <p class="plan-price"><b>$24.99</b><span>a month</span></p>
+          <ul><li>Round-the-clock monitoring for break-ins, leaks and freezing</li><li>Alerts on your phone and watch</li><li>Keeps working if the internet drops</li></ul>
+          <a class="btn" href="#contact" data-plan="Secure">Choose Secure</a>
         </article>
-        <article class="plan plan-best" aria-labelledby="plan-smart">
-          <p class="plan-badge">Recommended</p>
-          <h3 id="plan-smart">Smart</h3>
-          <p class="plan-for">Monitoring, plus a home that runs itself.</p>
-          <p class="plan-price"><span class="plan-from">Starting at</span><b>$29.99</b><span>/mo</span></p>
-          <ul>
-            <li>Everything in Secure</li>
-            <li class="plus">Lights, thermostat, locks and garage on the panel and in the app</li>
-            <li class="plus">Scenes like Goodnight and Away at a word or a tap</li>
-            <li class="plus">Haven&rsquo;s voice: say &ldquo;I&rsquo;m cold&rdquo; or &ldquo;lock up&rdquo;</li>
-          </ul>
-          <a class="btn solid" href="#contact" data-plan="Smart">Get a free quote</a>
+        <article class="plan plan-best" aria-labelledby="plan-smart"><p class="plan-badge">Recommended</p>
+          <h3 id="plan-smart">Smart</h3><p class="plan-for">A home that runs itself.</p>
+          <p class="plan-price"><b>$29.99</b><span>a month</span></p>
+          <ul><li>Everything in Secure</li><li>Lights, heat, locks and garage in one app</li><li>Goodnight and Away with one tap or a word</li></ul>
+          <a class="btn solid" href="#contact" data-plan="Smart">Choose Smart</a>
         </article>
         <article class="plan" aria-labelledby="plan-complete">
-          <h3 id="plan-complete">Complete</h3>
-          <p class="plan-for">Monitoring, automation and every camera.</p>
-          <p class="plan-price"><span class="plan-from">Starting at</span><b>$39.99</b><span>/mo</span></p>
-          <ul>
-            <li>Everything in Secure and Smart</li>
-            <li class="plus">24/7 live camera view on the panel, phone and watch</li>
-            <li class="plus">Video verification: an alarm comes with what the camera saw</li>
-            <li class="plus">Intelligent alerts that tell you what matters, not every motion</li>
-          </ul>
-          <a class="btn" href="#contact" data-plan="Complete">Get a free quote</a>
+          <h3 id="plan-complete">Complete</h3><p class="plan-for">Every camera, too.</p>
+          <p class="plan-price"><b>$39.99</b><span>a month</span></p>
+          <ul><li>Everything in Smart</li><li>Live cameras on any screen</li><li>Alerts that come with the picture</li></ul>
+          <a class="btn" href="#contact" data-plan="Complete">Choose Complete</a>
         </article>
       </div>
-      <div class="plan-foot">
-        <a class="btn solid" href="#contact" data-plan="">Get a free quote</a>
-        <p>Monthly monitoring prices. Equipment and installation are priced in your free quote.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="builders" aria-labelledby="builders-h">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">For builders and developers</p>
-        <h2 id="builders-h">Every plan you sell can ship with <em>its own hologram and its own AI.</em></h2>
-        <p>Describe a plan once: its style, its floors and the outline of each room. Every home built from it gets a hologram in that style and a Haven that already knows the house.</p>
-      </div>
-      <ol class="steps">
-        <li><h3>Plan</h3><p>We take your plan: style, floors, the outline of every room and the devices in each.</p></li>
-        <li><h3>3D model</h3><p>Haven builds the home in 3D: walls, windows, roof and furniture by room. It becomes the panel&rsquo;s map, in realistic 3D.</p></li>
-        <li><h3>Panels</h3><p>You choose a screen for each room. The model home gets the showpiece.</p></li>
-        <li><h3>Handover</h3><p>The owners move in to a house that already knows itself, and a guide that walks them through it.</p></li>
-      </ol>
-      <div class="head"><h3>Eight architectural styles today</h3></div>
-      <ul class="styles">
-        <li>Modern</li><li>Contemporary</li><li>Farmhouse</li><li>Craftsman</li><li>Colonial</li><li>Ranch</li><li>Mediterranean</li><li>Cabin</li>
-      </ul>
-      <div class="row"><a class="btn solid" href="#contact">Talk to us about a development</a></div>
     </div>
   </section>
 
   <section id="faq" aria-labelledby="faq-h">
     <div class="wrap faq-wrap">
-      <div class="head">
-        <p class="eyebrow">Questions</p>
-        <h2 id="faq-h">What people ask <em>before they buy.</em></h2>
-        <p>Anything else, ask us in the walkthrough request below.</p>
-      </div>
+      <div class="head"><h2 id="faq-h">Good <em>questions.</em></h2></div>
       <div class="faq">
-        <details><summary>Does it need the internet?</summary><p>For conversation, yes. Without it, Haven keeps running its safety rules and automations on the server in the house, still stops a leak, and still understands simple commands like &ldquo;goodnight&rdquo;.</p></details>
-        <details><summary>What devices does it work with?</summary><p>Haven connects through a Home Assistant hub, so it works with the lights, locks, thermostats, garage doors, water valves and sensors that Home Assistant supports.</p></details>
-        <details><summary>What does it learn about us, and can we delete it?</summary><p>Comfort preferences by time of day, likes and dislikes, and routines you&rsquo;ve accepted. Habits it notices only become suggestions; nothing it learns runs until someone says yes. All of it is listed on the panel under About you, and you can forget one item or everything.</p></details>
-        <details><summary>What leaves the house?</summary><p>Conversations go to the AI service that powers Haven&rsquo;s understanding. If you choose the premium voice, the sentences Haven speaks go to the voice service. Weather requests send only the home&rsquo;s location. Nothing else leaves.</p></details>
-        <details><summary>Can we change a room&rsquo;s screen later?</summary><p>Yes. Every panel picks its own screen, and the family can change it at any time from the panel itself.</p></details>
-        <details><summary>Is the panel on this page the real software?</summary><p>Yes. It is the same panel software a home runs, working on a simulated house inside your browser. Nothing you press reaches a real device, and its weather, camera pictures and electricity use are samples, marked as such.</p></details>
-        <details><summary>Does it work with an iPhone and an Apple Watch?</summary><p>Yes. Talk to Haven, run scenes and hear its briefings through Siri on an iPhone, an Apple Watch or in the car. A ring at the door sends its picture to your phone and watch.</p></details>
-        <details><summary>Is it accessible?</summary><p>The panels are tested against WCAG 2.2 AA on every build, and the state of a door or a sensor is always said in words, never by color alone. See the <a href="accessibility.html">accessibility statement</a>.</p></details>
+        <details><summary>Is the panel on this page real?</summary><p>Yes. It is the same software a home would run, working on a pretend house in your browser. Nothing you press reaches a real device. The weather, cameras and electricity are samples.</p></details>
+        <details><summary>Does it need the internet?</summary><p>For conversation, yes. Without it, Haven still runs its safety rules, still stops a leak and still understands simple words like &ldquo;goodnight&rdquo;.</p></details>
+        <details><summary>What does it work with?</summary><p>Lights, locks, thermostats, garage doors, water valves and sensors that work with Home Assistant, a popular home hub.</p></details>
+        <details><summary>Can we delete what it learns?</summary><p>Yes. Everything it knows is listed on the panel under About you. Forget one thing, or all of it.</p></details>
+        <details><summary>What leaves the house?</summary><p>What you say goes to the AI service so it can understand you, and what Haven says goes to the voice service. Camera pictures do not leave.</p></details>
+        <details><summary>Is it accessible?</summary><p>The state of a door or a sensor is always said in words, never by color alone, and every control works with a keyboard. See the <a href="accessibility.html">accessibility page</a>.</p></details>
       </div>
     </div>
   </section>
 
   <section id="contact" aria-labelledby="contact-h">
     <div class="wrap contact">
-      <div class="contact-side">
-        <div class="head">
-          <p class="eyebrow">Free quote and walkthrough</p>
-          <h2 id="contact-h">See Haven <em>in a real home.</em></h2>
-          <p>Tell us about your home and the plan you like. We&rsquo;ll send a free quote and set up a walkthrough of the panel.</p>
-        </div>
-        <dl>
-          <div><dt>Homeowners</dt><dd>A walkthrough for the home you&rsquo;re building or buying.</dd></div>
-          <div><dt>Builders and developers</dt><dd>Haven for a plan, a model home or a whole community.</dd></div>
-          <div><dt>Architects and designers</dt><dd>The hologram and screens for a project you&rsquo;re presenting.</dd></div>
-        </dl>
+      <div class="head">
+        <h2 id="contact-h">Book <em>a walkthrough.</em></h2>
+        <p>Four quick boxes. This is a demonstration, so nothing is sent.</p>
       </div>
       <form id="contact-form" novalidate>
-        <label>Name<input id="f-name" name="name" autocomplete="name" required maxlength="80"></label>
-        <label>Email<input id="f-email" name="email" type="email" autocomplete="email" maxlength="120"></label>
-        <label>Phone <small>or email, either is fine</small><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
-        <label>You are<select id="f-role" name="role"><option>A homeowner</option><option>A builder or developer</option><option>An architect or designer</option><option>Something else</option></select></label>
-        <label>Plan<select id="f-plan" name="plan"><option value="">Not sure yet</option><option value="Secure">Secure, from $24.99/mo</option><option value="Smart">Smart, from $29.99/mo</option><option value="Complete">Complete, from $39.99/mo</option></select></label>
+        <label>Your name<input id="f-name" name="name" autocomplete="name" required maxlength="80"></label>
+        <label>Email or phone<input id="f-reach" name="reach" autocomplete="email" required maxlength="120"></label>
+        <label>Plan<select id="f-plan" name="plan"><option value="">Not sure yet</option><option>Secure</option><option>Smart</option><option>Complete</option></select></label>
         <label>Haven&rsquo;s voice<select id="f-voice" name="voice"><option value="">Not chosen yet</option><option>Lily D</option><option>Sia</option><option>Richard</option><option>Charlotte</option></select></label>
-        <label>Company <small>(optional)</small><input id="f-company" name="company" autocomplete="organization" maxlength="120"></label>
-        <label>Where is the project?<input id="f-where" name="where" autocomplete="address-level2" maxlength="120"></label>
-        <label class="full">Tell us about it<textarea id="f-note" name="note" maxlength="1500" placeholder="The home or development, how many homes, timing, the rooms you'd like panels in."></textarea></label>
-        <div class="trap" aria-hidden="true"><label>Leave this empty<input id="f-trap" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="form-foot">
-          <button class="btn solid" type="submit" id="f-send">Request a walkthrough</button>
-          <p>We use your details only to reply about your project. <a href="privacy.html">Privacy</a></p>
-        </div>
+        <button class="btn solid" type="submit" id="f-send">Request a walkthrough</button>
         <div class="result" id="f-result" role="status" hidden></div>
       </form>
     </div>
   </section>
 
-  <section id="built" class="built" aria-labelledby="built-h">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Built by Meridian Interface</p>
-        <h2 id="built-h">Want a website <em>like this one?</em></h2>
-        <p>Meridian Interface designed and built everything here: the film, this site, the live wall panel and the software behind it. We build the same kind of work for other businesses.</p>
-      </div>
-      <ul class="services">
-        <li><h3>Web design</h3><p>Sites like this one: a film for a landing page, a live product demo, and a booking form that lands in your CRM.</p></li>
-        <li><h3>Mobile app interfaces</h3><p>Screens that work on a phone, a tablet and a wall, like Haven&rsquo;s ten panel screens.</p></li>
-        <li><h3>Analytics &amp; CRM dashboards</h3><p>The numbers that matter at a glance, like the panel&rsquo;s electricity and security cards.</p></li>
-        <li><h3>Brand identity systems</h3><p>A mark, colors and type that hold together everywhere, from the film to the footer.</p></li>
-      </ul>
-      <div class="row">
-        <a class="btn solid" href="https://meridianinterface.com">Services and pricing</a>
-        <a class="btn" href="build.html">How this site was built</a>
-        <a class="btn quiet" href="mailto:otis@meridianinterface.com">otis@meridianinterface.com</a>
-      </div>
+  <section id="built" class="mi" aria-labelledby="built-h">
+    <img src="img/meridian-color.webp" alt="Meridian Interface" width="260" height="260" loading="lazy">
+    <h2 id="built-h">Want a site like this for your business?</h2>
+    <p>Haven is a sample brand. Meridian Interface designed and built the film, the talking panel and every page. We can build one around what you sell.</p>
+    <div class="mi-act">
+      <a class="mi-call" href="tel:+12818829198">Call now and get a quote<b>281-882-9198</b></a>
+      <a href="/?book=web_design">Book a time</a>
+      <a href="build.html">See how it was built</a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="about">
-      <a class="brand" href="#top">Meridian<span>&nbsp;/&nbsp;</span>Interface</a>
-      <p>Haven: the wall panels, the app and 24/7 monitoring for your home.</p>
-      <a class="btn small" href="#contact">Book a walkthrough</a>
-    </div>
-    <div><h4>Haven</h4><ul><li><a href="#haven">What Haven does</a></li><li><a href="#screens">Screens</a></li><li><a href="#live">Live demo</a></li><li><a href="tour.html">Guided tour</a></li><li><a href="#security">Security</a></li><li><a href="#faq">Questions</a></li></ul></div>
-    <div><h4>Plans</h4><ul><li><a href="#plans">Monitoring plans</a></li><li><a href="#contact" data-plan="">Get a free quote</a></li><li><a href="#builders">For builders</a></li></ul></div>
-    <div><h4>This site</h4><ul><li><a href="build.html">How it was built</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div>
-    <div class="maker">
-      <img src="img/meridian-logo.webp" alt="Meridian Interface" width="511" height="300">
-      <div class="maker-text">
-        <p class="maker-k">Built by Meridian Interface</p>
-        <p>Web design, mobile app interfaces, analytics &amp; CRM dashboards, and brand identity systems.</p>
-        <p><a href="mailto:otis@meridianinterface.com">otis@meridianinterface.com</a><br><a href="https://meridianinterface.com">meridianinterface.com</a></p>
-      </div>
-    </div>
-    <small>&copy; 2026 Meridian Interface. The homes shown are sample plans. The live panel runs on a simulated house, with sample weather.</small>
+    <a class="brand" href="#top">Haven</a>
+    <ul><li><a href="tour.html">Guided tour</a></li><li><a href="meridian.html">Watch a home build</a></li><li><a href="residence.html">Linden House</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="accessibility.html">Accessibility</a></li></ul>
+    <small>Haven is a demonstration by Meridian Interface. The homes, plans and prices are samples.</small>
   </div>
 </footer>
+
 
 <!-- The guide's words, filled in by the build from the film's captions (dist/film/meridian-film-captions.vtt). -->
 <script type="text/vtt" id="film-captions">

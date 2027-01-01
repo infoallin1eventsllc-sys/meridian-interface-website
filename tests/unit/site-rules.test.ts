@@ -20,7 +20,7 @@ function headersFor(pathname: string): Record<string, string> {
 }
 
 describe('security headers', () => {
-  it.each(['/', '/unsubscribe', '/demos/frame-shop/'])('%s gets the baseline headers', (p) => {
+  it.each(['/', '/unsubscribe', '/demos/fog-city/'])('%s gets the baseline headers', (p) => {
     const h = headersFor(p);
     expect(h['x-content-type-options']).toBe('nosniff');
     expect(h['strict-transport-security']).toMatch(/max-age=\d{8,}/);

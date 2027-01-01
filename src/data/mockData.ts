@@ -21,11 +21,10 @@ export const HOTLINK_IMAGES = {
   // both were taken off the site (13 Oct). The card reads "Data Analyst, CRM &
   // Financial Dashboards", so it shows the Meridian CRM's invoices screen.
   webDesign: '/images/portfolio/outburst-people.jpg',
-  // Was the private-banking concept, removed 17 Sep. The studio has no
-  // app-design PRODUCT to show, so this is the nearest true thing: the frame
-  // shop's own site photographed on a phone, which is real work and really is
-  // a mobile interface. Swap it the day an actual app ships.
-  appDesign: '/images/portfolio/frame-shop-mobile.jpg',
+  // The studio has no app-design PRODUCT to show, so this is the nearest true thing: two of its own
+  // sites on a phone, Fog City Roasters and Big Boy Subs, which are real work and really are mobile
+  // interfaces. Swap it the day an actual app ships.
+  appDesign: '/images/portfolio/phone-screens.jpg',
   dashboardDesign: '/images/portfolio/meridian-crm-invoices.jpg',
   // Not agentic-tech-stack.jpg: that is the Stack Planner section's own
   // picture on the home page, and the card sat directly above it. A workflow
@@ -207,7 +206,7 @@ export const SERVICES: ServiceDetail[] = [
  * leads with the day it fixes and lets the term arrive afterwards, defined.
  */
 export const PORTFOLIO: PortfolioItem[] = [
-  // Otis, 31 Dec 2026: the websites lead, in this order: Outburst, Big Boy Subs, The Frame Shop. Otis, 1 Jan 2027: Fog City Roasters (p5) is a website now and comes third; The Frame Shop is fourth.
+  // Otis, 31 Dec 2026: the websites lead, in this order: Outburst, Big Boy Subs, The Frame Shop. Otis, 1 Jan 2027: Fog City Roasters (p5) is a website now and comes third; The Frame Shop (p2) is off the site and Haven (p12) has its place, fourth, as a website only.
   {
     id: 'p6',
     title: 'Outburst',
@@ -272,22 +271,28 @@ export const PORTFOLIO: PortfolioItem[] = [
     highlights: ['Scrolling makes the coffee', 'Merch you design yourself', 'One order for drinks, beans and merch']
   },
   {
-    id: 'p2',
-    title: 'The Frame Shop',
+    // Haven replaced FinSight on 11 Oct (Otis's call) and came here on 1 Jan 2027, when he asked
+    // for it to be shown with the websites only. A new id, not p7: p7 still carries a Photo Control
+    // upload of FinSight in settings.image_overrides, which would cover Haven's own pictures.
+    id: 'p12',
+    title: 'Haven',
     explainerId: 'exp_web_business',
     category: 'web_design',
-    categoryLabel: 'Trade Business Website',
-    client: 'Motorcycle Service',
-    year: '2026',
-    demo: '/demos/frame-shop/',
-    image: '/images/portfolio/frame-shop.jpg',
+    categoryLabel: 'Smart Home Website',
+    client: 'Smart Home Security',
+    year: '2027',
+    demo: '/demos/haven/',
+    image: '/images/portfolio/haven-ai-home.jpg',
     gallery: [
-      { src: '/images/portfolio/frame-shop.jpg', caption: 'The shop front page: what it does, and one way in' },
-      { src: '/images/portfolio/frame-shop-booking.jpg', caption: 'Booking an inspection: the bike, the symptom, a time slot' },
-      { src: '/images/portfolio/frame-shop-work.jpg', caption: 'Case studies, each with the measurement before and after' },
+      { src: '/images/portfolio/haven-ai-home.jpg', caption: 'The website opens on its film: a home drawn in light' },
+      { src: '/images/portfolio/haven-ai-home-screens.jpg', caption: 'Visitors use the real wall panel right on the page' },
+      { src: '/images/portfolio/haven-ai-home-package.jpg', caption: 'Tap a number on the house to see what protects it' },
+      { src: '/images/portfolio/haven-ai-home-glass.jpg', caption: 'The living room screen: the time, the house and a line to talk to it' },
+      { src: '/images/portfolio/haven-ai-home-wallpaper.jpg', caption: 'The feature wall screen, over a picture of the home' },
+      { src: '/images/portfolio/haven-ai-home-security.jpg', caption: 'The back door screen: doors, locks and cameras (sample pictures)' },
     ],
-    summary: 'A working site for a motorcycle frame and alignment shop. It explains each service in plain terms, shows real laser measurements before and after and gives every booking a ticket number. The shop tracks each job and takes payment at the counter from the back office.',
-    highlights: ['Booking issues a real ticket number', 'Case studies show the measurement', 'Counter till and job tracking']
+    summary: 'A website for a smart home and security company. It opens on a film, then lets visitors use the product: pick a room, tap a light, or type "I\'m cold". They can tap the house to see what protects each door, hear four voices, and compare three plans. It is a demonstration, so nothing gets sent.',
+    highlights: ['Try the product on the page', 'Tap the house to see what protects it', 'Three plans, easy to compare']
   },
   {
     id: 'p10',
@@ -333,30 +338,6 @@ export const PORTFOLIO: PortfolioItem[] = [
     ],
     summary: 'One console for drone light shows, site surveys and overnight security. It flies real ArduPilot and PX4 aircraft, names the failing part before a flight goes wrong and keeps a record of every flight that cannot be changed. It runs on a laptop, tablet or phone.',
     highlights: ['Runs live 3D shows for 100 to 500 aircraft', 'Survey measurements from the map', 'Aircraft health that names the failing part'],
-  },
-  {
-    // Haven replaced FinSight here on 11 Oct (Otis's call). A new id, not p7:
-    // p7 still carries a Photo Control upload of FinSight in
-    // settings.image_overrides, which would cover Haven's own pictures.
-    id: 'p12',
-    title: 'Haven',
-    explainerId: 'exp_web_app',
-    category: 'systems',
-    categoryLabel: 'AI Home System',
-    client: 'Meridian Interface',
-    year: '2026',
-    demo: '/demos/haven/',
-    image: '/images/portfolio/haven-ai-home.jpg',
-    gallery: [
-      { src: '/images/portfolio/haven-ai-home.jpg', caption: 'The Haven website opens on its film: the home drawn in light before it is built' },
-      { src: '/images/portfolio/haven-ai-home-screens.jpg', caption: 'Ten panel screens, each made for a different room, with the live panel beside them' },
-      { src: '/images/portfolio/haven-ai-home-package.jpg', caption: 'The security package: cameras, doorbell, locks and sensors on one panel, phone and watch' },
-      { src: '/images/portfolio/haven-ai-home-glass.jpg', caption: 'The Glass screen: the time, what Haven has noticed, the house, and a line to talk to it' },
-      { src: '/images/portfolio/haven-ai-home-wallpaper.jpg', caption: 'Wallpaper in the Vivid finish: every control, room by room, over a picture of the home' },
-      { src: '/images/portfolio/haven-ai-home-security.jpg', caption: 'Security console: doors, locks and the main water shutoff, with the cameras (sample pictures)' },
-    ],
-    summary: 'The full Haven website and its live control panel. Haven is an AI agent that runs a home\'s lights, climate, water, garage and locks. It learns how the family likes things and asks before doing anything risky. The site includes ten wall panel screens, a guided tour, security plans and a booking form. In this demo a simple command reader answers. The full AI agent runs on the home\'s own server.',
-    highlights: ['Asks before anything risky, like opening the garage', 'Ten screens for different rooms', 'Type "goodnight" or "I\'m cold" to try it']
   },
   {
     id: 'p8',

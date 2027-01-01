@@ -3,8 +3,8 @@ import { demoAddress, demoLinkProps, isExternalDemo } from '../../src/lib/demoLi
 
 describe('demo links', () => {
   it('opens demos hosted on this site in the same tab', () => {
-    expect(isExternalDemo('/demos/frame-shop/')).toBe(false);
-    expect(demoLinkProps('/demos/frame-shop/')).toEqual({ href: '/demos/frame-shop/' });
+    expect(isExternalDemo('/demos/fog-city/')).toBe(false);
+    expect(demoLinkProps('/demos/fog-city/')).toEqual({ href: '/demos/fog-city/' });
   });
 
   it('opens apps hosted elsewhere in a new tab without giving them access to this page', () => {

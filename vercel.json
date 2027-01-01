@@ -175,7 +175,17 @@
     },
     {
       "source": "/demos/frame-shop",
-      "destination": "/demos/frame-shop/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/demos/frame-shop/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/demos/frame-shop/:path*",
+      "destination": "/",
       "permanent": true
     },
     {

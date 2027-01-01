@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How this site was built · Meridian Interface</title>
+<title>How this site was built · Haven</title>
 <meta name="description" content="How Meridian Interface designed and built the Haven website, the live wall panel and the home agent behind it.">
 <meta name="theme-color" content="#f4f5f7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1c2e'/%3E%3Cpath d='M7 23V9l9 8 9-8v14' fill='none' stroke='%23f4f5f7' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
-  <a class="brand" href="index.html">Meridian<span>&nbsp;/&nbsp;</span>Interface</a>
+  <a class="brand" href="index.html">Haven</a>
   <a class="btn quiet small nav-back" href="index.html">Back to the site</a>
 </header>
 <main id="main" class="doc">
@@ -22,12 +23,12 @@
   <p class="lede">Haven is an AI agent for a new home, with a wall panel in every room. Meridian Interface designed and built all of it: the product, the panel software, the film and this website. This page says what is real, what is a sample, and how it is made.</p>
   <ul class="facts" aria-label="In numbers">
     <li><b>10</b><span>panel screens, one for each kind of room</span></li>
-    <li><b>535</b><span>automated browser checks on every build</span></li>
+    <li><b>535</b><span>automated browser checks on the panels</span></li>
     <li><b>0</b><span>WCAG 2.2 AA violations found by those checks</span></li>
   </ul>
 
-  <h2>The brief</h2>
-  <p>Show a family, a home builder and an architect what living with Haven is like before a home exists: the house drawn in light, a panel they can use right now, and a clear account of what keeps them safe. Then let them book a walkthrough that lands straight in the sales pipeline.</p>
+  <h2>The idea</h2>
+  <p>Show a family, a home builder and an architect what living with Haven is like before a home exists: the house drawn in light, a panel they can use right now, and a clear account of what keeps them safe. Then make it easy to book a walkthrough.</p>
 
   <h2>What is real, and what is a sample</h2>
   <table>
@@ -39,7 +40,7 @@
       <tr><td>The homes</td><td>Sample plans. The walk-through and Linden House are drawn from them.</td></tr>
       <tr><td>Product pictures</td><td>Renderings made for this site, not photographs of a specific brand&rsquo;s hardware.</td></tr>
       <tr><td>The film</td><td>The house is drawn by the site&rsquo;s own engine; the live-action shots are generated clips; the guide is a synthetic voice.</td></tr>
-      <tr><td>The booking form</td><td>Real: it sends your request to Meridian Interface&rsquo;s CRM.</td></tr>
+      <tr><td>The booking form</td><td>A sample. It checks what you type and sends nothing.</td></tr>
     </tbody>
   </table>
 
@@ -56,36 +57,21 @@
     <li>Node.js with a single runtime dependency: Anthropic&rsquo;s Claude API, for conversation, with an offline parser as a fallback</li>
     <li>Plain HTML, CSS and JavaScript for the panels and this site, with no framework; Three.js for the 3D house</li>
     <li>Home Assistant for devices and cameras; ElevenLabs for the premium voice; Open-Meteo for weather</li>
-    <li>Supabase for the CRM the booking form writes to</li>
     <li>Playwright and axe-core for the browser checks; esbuild to package the demos; FFmpeg to assemble the film</li>
   </ul>
 
   <h2>How it is tested</h2>
-  <p>Every change runs 139 unit and integration tests and 535 browser checks, split between the home server and the demo. The checks press the controls on every screen, follow the safety confirmations, and audit each screen for WCAG 2.2 AA with axe-core. Before release, a crawler pressed every button on every screen, and every link and control on this site.</p>
+  <p>The panels were built against 139 unit and integration tests and 535 browser checks, split between the home server and the demo. The checks press the controls on every screen, follow the safety confirmations, and audit each screen for WCAG 2.2 AA with axe-core. Before release, a crawler pressed every button on every screen, and every link and control on this site.</p>
 
   <h2>Who made it</h2>
-  <p>Meridian Interface: web design, mobile app interfaces, analytics &amp; CRM dashboards, and brand identity systems. <a href="mailto:otis@meridianinterface.com">otis@meridianinterface.com</a> &middot; <a href="https://meridianinterface.com">meridianinterface.com</a></p>
+  <p>Meridian Interface. Want a site like this for your business? <a href="tel:+12818829198">Call now and get a quote: 281-882-9198</a>.</p>
   <a class="btn back" href="index.html">Back to the site</a>
 </main>
 <footer>
   <div class="wrap">
-    <div class="about">
-      <a class="brand" href="index.html#top">Meridian<span>&nbsp;/&nbsp;</span>Interface</a>
-      <p>The hologram, the wall panels and Haven, all made from one plan.</p>
-      <a class="btn small" href="index.html#contact">Book a walkthrough</a>
-    </div>
-    <div><h4>Haven</h4><ul><li><a href="index.html#haven">What Haven does</a></li><li><a href="index.html#screens">Screens</a></li><li><a href="index.html#live">Live demo</a></li><li><a href="tour.html">Guided tour</a></li><li><a href="index.html#security">Security</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
-    <div><h4>Homes</h4><ul><li><a href="meridian.html">Watch a home build</a></li><li><a href="residence.html">Linden House</a></li><li><a href="index.html#builders">For builders</a></li></ul></div>
-    <div><h4>This site</h4><ul><li><a href="build.html">How it was built</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div>
-    <div class="maker">
-      <img src="img/meridian-logo.webp" alt="Meridian Interface" width="511" height="300">
-      <div class="maker-text">
-        <p class="maker-k">Built by Meridian Interface</p>
-        <p>Web design, mobile app interfaces, analytics &amp; CRM dashboards, and brand identity systems.</p>
-        <p><a href="mailto:otis@meridianinterface.com">otis@meridianinterface.com</a><br><a href="https://meridianinterface.com">meridianinterface.com</a></p>
-      </div>
-    </div>
-    <small>&copy; 2026 Meridian Interface. The homes shown are sample plans. The live panel runs on a simulated house, with sample weather.</small>
+    <a class="brand" href="index.html">Haven</a>
+    <ul><li><a href="tour.html">Guided tour</a></li><li><a href="meridian.html">Watch a home build</a></li><li><a href="residence.html">Linden House</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="accessibility.html">Accessibility</a></li></ul>
+    <small>Haven is a demonstration by Meridian Interface. The homes, plans and prices are samples.</small>
   </div>
 </footer>
 </body>

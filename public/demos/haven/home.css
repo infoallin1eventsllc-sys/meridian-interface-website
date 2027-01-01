@@ -1,0 +1,152 @@
+/* Haven's home page, updated 1 Jan 2027. Loads after site.css and sits on top of it:
+   the film with the headline and buttons on the first screen, one room chooser that is the live
+   panel, a house map you tap, larger and darker small text, and one Meridian ending. */
+:root { --muted: #45546a; --soft: #2c3b51; }
+.hero, .frame .start { --muted: #b4c0cf; }
+main > section { padding-block: clamp(44px, 6.5vw, 92px); }
+.wrap { gap: clamp(20px, 2.4vw, 30px); }
+.wrap > *, .head, .pick, #pick { min-width: 0; }
+.brand { font: 700 23px/1 var(--display); letter-spacing: -0.01em; text-transform: none; }
+h2 { font-weight: 400; }
+h1 { font-weight: 400; }
+.head { gap: 10px; }
+.big { font: 400 clamp(23px, 2.4vw, 30px)/1.15 var(--display) !important; font-stretch: 112%; letter-spacing: -0.01em; }
+.btn { min-height: 48px; }
+.btn.small { min-height: 44px; font-size: 15px; }
+
+/* First screen: film, headline, two buttons */
+.film { position: relative; }
+.hero video { height: clamp(280px, calc(100svh - var(--meridian-bar, 0px) - var(--nav-h) - 218px), 56.25vw); object-fit: cover; object-position: 50% 45%; }
+.film-pause { position: absolute; right: max(var(--gutter), 12px); bottom: 14px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.5); background: rgba(8, 15, 27, 0.62); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.film-pause svg { width: 22px; height: 22px; fill: currentColor; }
+.film-pause .i-play, .film-pause[aria-pressed="true"] .i-pause { display: none; }
+.film-pause[aria-pressed="true"] .i-play { display: block; margin-left: 2px; }
+.watching .film-pause { display: none; }
+.hero.watching video { object-fit: contain; }
+.hero-copy { padding-block: clamp(20px, 2.4vw, 34px) clamp(26px, 3vw, 40px); align-items: center; }
+.hero-copy p.lede { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.5; }
+
+/* The live panel and its rooms */
+.rooms { display: flex; flex-wrap: wrap; gap: 8px; }
+.rooms button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--paper); font: 600 16px/1 var(--body); white-space: nowrap; }
+.rooms button::before { content: none; }
+.rooms button:hover { background: var(--panel-2); }
+.rooms button[aria-selected="true"] { background: var(--cyan); border-color: var(--cyan); color: var(--on-cyan); }
+#pick { display: grid; gap: 14px; justify-items: start; }
+#pick .frame { width: 100%; }
+.pick-say { margin: 0; font-size: 17px; color: var(--soft); }
+.frame .start { background: linear-gradient(rgb(var(--shade) / 0.22), rgb(var(--shade) / 0.42)), var(--poster, none) center / cover; }
+.frame .start .btn { min-height: 56px; padding-inline: 30px; font-size: 18px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); }
+.finishes button { min-height: 44px; font-size: 15px; color: var(--soft); }
+.finishes button[aria-pressed="true"] { color: var(--on-cyan); }
+
+/* What it does */
+.features { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.features li { padding: 20px 0; border-bottom: 0; }
+.features p { font-size: 16px; }
+.voices { margin-top: 0; }
+.voice { padding: 14px 16px; }
+.voice label span { font-size: 15px; }
+.voice-note { font-size: 16px; }
+
+/* Security */
+.promise { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px clamp(24px, 4vw, 56px); align-items: center; padding: clamp(24px, 3.4vw, 44px); border-radius: 20px; background: #0c1626; color: #f2f5f9; }
+.promise blockquote { margin: 0; grid-row: span 2; font: 400 clamp(25px, 3vw, 40px)/1.16 var(--display); font-stretch: 112%; text-wrap: balance; }
+.promise ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-weight: 600; }
+.promise li { display: flex; align-items: center; gap: 12px; }
+.promise li::before { content: ""; flex: none; width: 20px; height: 20px; background: #9cbce6; clip-path: path("M5 9V6a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9H3v-9a1 1 0 0 1 1-1zM7 9h6V6a3 3 0 0 0-6 0z"); }
+.promise p { margin: 0; color: #cbd4e0; font-size: 16px; }
+.protection .wrap { gap: clamp(30px, 4.4vw, 56px); }
+.house-map { gap: 14px; }
+.map-fig { overflow: visible; }
+.map-fig img { border-radius: 17px; }
+.mark { appearance: none; padding: 0; cursor: pointer; width: 38px; height: 38px; font: 700 15px/1 var(--body); }
+.mark::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; }
+.mark[aria-pressed="true"] { background: #fff; color: #0f1c2e; border-color: #1d4a86; box-shadow: 0 0 0 5px rgba(29, 74, 134, 0.35); z-index: 2; }
+.map-say { margin: 0; min-height: 3.1em; font-size: 17px; line-height: 1.5; color: var(--soft); }
+.map-say b { color: var(--paper); margin-right: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; }
+.legend li { display: block; padding: 0; border: 0; }
+.legend li::before { content: none; }
+.legend button { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--paper); font: 600 15px/1 var(--body); cursor: pointer; }
+.legend button i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--panel-2); font-style: normal; font-size: 14px; }
+.legend button b { font-weight: 600; }
+.legend button span { display: none; }
+.legend button[aria-pressed="true"] { background: var(--cyan); border-color: var(--cyan); }
+.legend button[aria-pressed="true"] b { color: #fff; }
+.legend button[aria-pressed="true"] i { background: #fff; color: #0f1c2e; }
+.o-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.studio { min-height: 440px; }
+.o-info { align-content: start; }
+.o-picker { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.o-chip { font-size: 13.5px; }
+.o-does li { font-size: 16.5px; }
+.feature-row h3 { font-weight: 400; }
+
+/* Plans, questions, the form */
+.plan h3 { font-size: 26px; }
+.plan-badge { font-family: var(--body) !important; }
+.plan li { font-size: 16.5px; }
+.faq summary { align-items: center; min-height: 60px; padding: 14px 0; }
+.faq details p { font-size: 17px; }
+.contact { align-items: start; }
+label { font: 600 15px/1.2 var(--body); letter-spacing: 0; text-transform: none; color: var(--paper); }
+#contact-form .btn { grid-column: 1 / -1; justify-self: start; }
+input, select { font-size: 17px; min-height: 52px; border-color: rgba(16, 36, 66, 0.4); }
+.result { font-size: 16.5px; }
+
+/* One Meridian ending, the same as the other demos */
+.mi { background: #fff; text-align: center; display: grid; justify-items: center; gap: 14px; }
+.mi img { width: clamp(150px, 20vw, 210px); height: auto; }
+.mi h2 { font-size: clamp(27px, 3.2vw, 42px); max-width: 18ch; }
+.mi p { margin: 0; max-width: 54ch; color: var(--soft); }
+.mi-act { display: grid; gap: 10px; width: min(100%, 380px); margin-top: 10px; }
+.mi-act a { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 20px; border-radius: 14px; border: 1.5px solid var(--cyan); color: var(--cyan); font-weight: 600; text-decoration: none; }
+.mi-act .mi-call { flex-direction: column; gap: 3px; min-height: 72px; background: var(--cyan); color: #fff; font-size: 17px; line-height: 1.2; }
+.mi-act .mi-call b { font-size: 24px; font-variant-numeric: tabular-nums; }
+footer { padding-block: 26px calc(26px + env(safe-area-inset-bottom, 0px)); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
+footer ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
+footer ul a { min-height: 44px; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+footer small { flex-basis: 100%; font-size: 14px; padding-top: 12px; }
+
+@media (max-width: 980px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .rooms, .legend { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 8px; scrollbar-width: none; }
+  .rooms::-webkit-scrollbar, .legend::-webkit-scrollbar { display: none; }
+  .legend li { flex: none; }
+  .promise { grid-template-columns: minmax(0, 1fr); }
+  .promise blockquote { grid-row: auto; }
+  .o-body { grid-template-columns: minmax(0, 1fr); }
+  .studio { min-height: 0; aspect-ratio: 1 / 0.8; }
+  .o-chip { flex-basis: 100px; }
+}
+@media (max-width: 720px) {
+  .frame { aspect-ratio: auto; height: min(560px, 78svh); }
+  .frame .start { background-position: top left; }
+  .wrap > .head p, .lede, .voice-note { font-size: 17px; }
+  .mark { width: 30px; height: 30px; font-size: 13.5px; border-width: 1.5px; }
+  .mark::after { inset: -4px; }
+}
+@media (max-width: 600px) {
+  .hero video { height: clamp(190px, calc(100svh - var(--meridian-bar, 0px) - var(--nav-h) - 318px), 460px); }
+  .hero.watching video { height: 56.25vw; }
+  .hero-copy { gap: 10px; }
+  h1 { font-size: clamp(33px, 9.6vw, 42px); }
+  .hero .row { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero .row .btn { padding-inline: 8px; }
+  .hero .row #film-cc { grid-column: 1 / -1; }
+  .features { grid-template-columns: minmax(0, 1fr); }
+  .features li { padding: 14px 0; border-bottom: 1px solid var(--line-2); }
+  .voice-pick { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #contact-form .btn, .pkg-cta .btn { justify-self: stretch; width: 100%; }
+}
+@media (max-width: 359px) { .hero .row .btn { font-size: 14px; } }
+
+/* After the first look: Menu sits at the right edge, all ten rooms on one row, no metal plates in the studio. */
+@media (max-width: 1040px) { .nav { gap: 0; } }
+@media (min-width: 1180px) { .rooms { justify-content: space-between; } .rooms button { padding-inline: 14px; font-size: 15.5px; } }
+.plate { display: none; }
+.studio .o-hero { top: 54%; }
+.brand, .nav ul a { min-height: 44px; }
+@media (min-width: 1041px) { .nav ul a { display: inline-flex; align-items: center; } }
