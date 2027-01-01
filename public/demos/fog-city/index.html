@@ -1,87 +1,106 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fog City Roasters | San Francisco Craft Coffee Est. 2013</title>
-    <link rel="icon" type="image/png" href="/demos/fog-city/brand/meridian-mark.png" />
-    <meta name="description" content="Promotional website for Fog City Roasters, San Francisco's historic specialty coffee roasters established in 2013, featuring artisan roasts, café menu, origin stories, and tasting room bookings." />
-    <meta property="og:title" content="Fog City Roasters | San Francisco Craft Coffee Est. 2013" />
-    <meta property="og:description" content="Promotional website for Fog City Roasters, San Francisco's historic specialty coffee roasters established in 2013, featuring artisan roasts, café menu, origin stories, and tasting room bookings." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-      <link rel="stylesheet" href="/demos/fog-city/fonts/fonts.css" />
-    <script type="module" crossorigin src="/demos/fog-city/assets/index-D4YfC1mN.js"></script>
-    <link rel="stylesheet" crossorigin href="/demos/fog-city/assets/index-D36IoNH3.css">
-  
-<link rel="canonical" href="https://meridianinterface.com/demos/fog-city/" data-meridian-seo />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Fog City Roasters: coffee brand site","url":"https://meridianinterface.com/demos/fog-city/","description":"A working demonstration designed and built by Meridian Interface, a design and development studio. This page is a demonstration hosted on meridianinterface.com.","creator":{"@type":"ProfessionalService","@id":"https://meridianinterface.com/#studio","name":"Meridian Interface","url":"https://meridianinterface.com/"},"isPartOf":{"@type":"WebSite","name":"Meridian Interface","url":"https://meridianinterface.com/"}}</script>
-<style id="meridian-demo-bar-style">
-  :root { --meridian-bar: 46px; }
-  body { padding-top: var(--meridian-bar) !important; }
-  /* These apps size themselves to the viewport; leave room for the bar so the
-     demo is not pushed off the bottom of the screen. */
-  .h-screen { height: calc(100vh - var(--meridian-bar)) !important; }
-  .min-h-screen { min-height: calc(100vh - var(--meridian-bar)) !important; }
-  /* An app's own sticky header pins to the top of the viewport, which is now
-     behind this bar. Push it down so both are readable. */
-  .sticky.top-0 { top: var(--meridian-bar) !important; }
-  /* Same problem for a fixed header (the storefront uses one): it ignores the
-     body padding above and pins under the bar, hiding its own logo and nav.
-     Targets the literal top-0 class, so full-screen inset-0 modal overlays,
-     which must keep covering the whole viewport, are left alone. */
-  .fixed.top-0 { top: var(--meridian-bar) !important; }
-  #meridian-demo-bar {
-    position: fixed; top: 0; left: 0; right: 0; height: var(--meridian-bar); z-index: 2147483000;
-    display: flex; align-items: center; gap: 14px; padding: 0 16px;
-    background: #0f172a; color: #fff; box-sizing: border-box;
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    border-bottom: 1px solid rgba(255,255,255,.12);
-  }
-  #meridian-demo-bar img { height: 26px; width: auto; display: block; flex: none; }
-  #meridian-demo-bar .mb-built { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
-  #meridian-demo-bar .mb-what { font-size: 12px; color: #cbd5e1; white-space: nowrap;
-    overflow: hidden; text-overflow: ellipsis; }
-  #meridian-demo-bar .mb-sep { color: #475569; }
-  #meridian-demo-bar .mb-tag { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
-    color: #cbd5e1; border: 1px solid rgba(255,255,255,.25); border-radius: 999px;
-    padding: 3px 9px; white-space: nowrap; flex: none; }
-  #meridian-demo-bar a.mb-home { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px;
-    font-size: 12px; font-weight: 700; color: #fff; text-decoration: none;
-    background: #2563eb; padding: 7px 12px; border-radius: 8px; }
-  #meridian-demo-bar a.mb-home:hover { background: #1d4ed8; }
-  #meridian-demo-bar a.mb-home:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  #meridian-demo-bar .mb-short { display: none; }
-  @media (max-width: 720px) {
-    #meridian-demo-bar .mb-what, #meridian-demo-bar .mb-sep { display: none; }
-  }
-  /* Below this the bar ran wider than the screen and pushed the way back off
-     the right edge entirely — 274px out of reach on a 320px phone, on every
-     demo. A visitor arriving from the portfolio on a phone could see the bar
-     but never use it, which is the one thing it exists to do. So the pieces
-     that can go, go: the Demonstration pill (the bar already says this is a
-     demo), and the full domain in favour of a short label. */
-  @media (max-width: 560px) {
-    #meridian-demo-bar { gap: 9px; padding: 0 10px; }
-    #meridian-demo-bar .mb-tag { display: none; }
-    #meridian-demo-bar .mb-built { font-size: 12px; min-width: 0; overflow: hidden;
-      text-overflow: ellipsis; }
-    #meridian-demo-bar .mb-long { display: none; }
-    #meridian-demo-bar .mb-short { display: inline; }
-    #meridian-demo-bar a.mb-home { padding: 7px 10px; }
-  }
-</style>
+<head>
+<meta charset="utf-8">
+<title>Fog City Roasters: coffee brand and website by Meridian Interface</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="i/icon.svg">
+<link rel="apple-touch-icon" href="i/icon-180.png">
+<meta name="description" content="A logo that looks cut from paper, three coffee bags and a page where scrolling makes the cup. A demonstration by Meridian Interface.">
+<link rel="canonical" href="https://meridianinterface.com/demos/fog-city/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://meridianinterface.com/demos/fog-city/"><meta property="og:title" content="Fog City Roasters: fog calls for coffee"><meta property="og:description" content="A logo that looks cut from paper, three coffee bags and a page where scrolling makes the cup. A demonstration by Meridian Interface."><meta property="og:image" content="https://meridianinterface.com/demos/fog-city/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Fog City Roasters: coffee brand and website", "url": "https://meridianinterface.com/demos/fog-city/", "description": "A working demonstration designed and built by Meridian Interface, a design and development studio. This page is a demonstration hosted on meridianinterface.com.", "creator": {"@type": "ProfessionalService", "@id": "https://meridianinterface.com/#studio", "name": "Meridian Interface", "url": "https://meridianinterface.com/"}, "isPartOf": {"@type": "WebSite", "name": "Meridian Interface", "url": "https://meridianinterface.com/"}}</script>
+<link rel="stylesheet" href="style.css">
 </head>
-  <body class="bg-[#FAF7F2] text-[#4A3728] antialiased selection:bg-[#D4A373] selection:text-[#2C1B10]">
-<div id="meridian-demo-bar">
-  <img src="brand/meridian-mark.png" alt="Meridian Interface" />
-  <span class="mb-built">Built by Meridian Interface</span>
-  <span class="mb-sep">·</span>
-  <span class="mb-what">Fog City Roasters — coffee brand site</span>
-  <span class="mb-tag">Demonstration</span>
-  <a class="mb-home" href="/"><span class="mb-long">meridianinterface.com &rarr;</span><span class="mb-short">Meridian &rarr;</span></a>
-</div>
-    <div id="root"></div>
-  </body>
-</html>
+<body>
+<aside id="meridian-demo-bar" aria-label="About this demonstration"><img src="brand/meridian-mark.png" alt="Meridian Interface"><span class="mb-built"><span class="mb-long">Built by Meridian Interface</span><span class="mb-short">Demo by Meridian</span></span><span class="mb-tag">Demonstration</span><a class="mb-home" href="/"><span class="mb-long">meridianinterface.com &rarr;</span><span class="mb-short">Meridian &rarr;</span></a></aside>
+<noscript><p style="padding:70px 20px 20px">This demonstration page needs JavaScript. To talk to Meridian Interface, call 281-882-9198.</p></noscript>
+<div id="intro" aria-hidden="true"><div><img src="i/logo-full.webp" alt="" width="760" height="830" fetchpriority="high"></div></div>
 
+<header id="top" data-tone="ink">
+  <a class="logo" href="#top" aria-label="Fog City Roasters, back to the top"><img class="lk" src="i/logo-full.webp" alt="" width="760" height="830"><img class="bd" src="i/logo-badge.webp" alt="" width="520" height="502"><span>Fog City</span></a>
+  <nav>
+    <button class="link" data-go="drinks">Drinks</button>
+    <button class="link" data-go="beans">Beans</button>
+    <button class="link" data-go="visit">Visit</button>
+    <button class="menu" id="menuOpen" aria-haspopup="dialog">Menu</button>
+    <button class="pill" id="bagOpen">Order <b id="bagN">0</b></button>
+  </nav>
+</header>
+
+<main>
+  <section id="stage" aria-label="How a cup gets made">
+    <div class="pin">
+      <canvas id="film" role="img" aria-label="The Golden Gate Bridge above the fog, falling coffee beans, espresso, milk meeting coffee, and latte art, as you scroll"></canvas>
+      <div id="word" aria-hidden="true"><span>F</span><span id="o">o</span><span>g</span></div>
+      <canvas id="front" aria-hidden="true"></canvas>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="lead"><h1><span class="vh">Fog </span>calls for coffee.</h1><button class="pill sun" data-go="drinks">Order a cup</button></div>
+      <p class="cap" data-a=".252" data-b=".372">Roasted before the sun is up.</p>
+      <p class="cap" data-a=".43" data-b=".512">Pulled slow.</p>
+      <p class="cap" data-a=".57" data-b=".692">Then the milk rolls&nbsp;in.</p>
+      <p class="cap" data-a=".752" data-b=".85">Finished by hand.</p>
+      <p class="cap mid" data-a=".905" data-b=".962">Now make it&nbsp;yours.</p>
+      <p id="hint" aria-hidden="true">Scroll to make a cup</p>
+    </div>
+  </section>
+
+  <section id="drinks" aria-labelledby="dh">
+    <div class="dw">
+      <div class="pick">
+        <h2 id="dh">Fill the cup</h2>
+        <div id="menu" role="group" aria-label="Pick a drink"></div>
+      </div>
+      <div class="cupw"><svg id="cup" viewBox="8 14 190 178" role="img" aria-labelledby="cupt"><title id="cupt">A latte</title></svg></div>
+      <div class="make">
+        <p id="what" aria-live="polite"></p>
+        <div class="segs">
+          <div class="seg" id="temp" role="group" aria-label="Hot or iced"></div>
+          <div class="seg" id="size" role="group" aria-label="Size"></div>
+          <div class="seg" id="milk" role="group" aria-label="Milk"></div>
+        </div>
+        <button class="pill big" id="addD"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="beans" aria-labelledby="bh">
+    <div class="bh"><h2 id="bh">Take the fog home</h2><div class="seg" id="grind" role="group" aria-label="How to grind it"></div></div>
+    <div id="bags"></div>
+  </section>
+
+  <section id="keep" aria-labelledby="kh">
+    <img src="i/set.webp" alt="A black mug and two black coffee bags with the Fog City logo, next to spilled beans" width="2000" height="1333" loading="lazy">
+    <div><h2 id="kh">Keep the cup</h2><p>Stoneware, 10 oz. Dishwasher safe.</p><button class="pill sun" id="addM">Add the mug, $24</button></div>
+  </section>
+
+  <section id="visit" aria-labelledby="vh">
+    <div class="vp"><img src="i/bridge.webp" alt="" width="1600" height="900" loading="lazy"></div>
+    <div class="vt"><h2 id="vh">Come in out of the fog</h2><p class="hrs"></p><p>12 Fog Lane, San Francisco</p><button class="pill" id="pickup">Order for pickup</button></div>
+  </section>
+</main>
+
+<footer><div class="name" aria-hidden="true">Fog City</div><p>This is a demo shop. The brand, address and prices are made up, and nothing here is for sale.</p></footer>
+
+<section id="mi" aria-labelledby="mh">
+  <div class="marks"><canvas id="turn" width="960" height="960" role="img" aria-label="The Fog City Roasters logo in layered cut paper: an orange bridge, a low sun and fog rising out of a coffee cup"></canvas></div>
+  <div class="set">
+    <figure><img src="i/fog-city-logo-color.svg" alt="The Fog City Roasters logo in full color" width="285" height="306" loading="lazy"><figcaption>Full color</figcaption></figure>
+    <figure><img src="i/fog-city-logo-one-color-dark.svg" alt="The logo in one dark color" width="285" height="306" loading="lazy"><figcaption>One color, for stamps and receipts</figcaption></figure>
+    <figure><img src="i/fog-city-logo-one-color-light.svg" alt="The logo in one light color on orange" width="285" height="306" loading="lazy"><figcaption>One color, for cups and shirts</figcaption></figure>
+    <figure><img src="i/icon.svg" alt="The small version: a cup with a bridge" width="220" height="220" loading="lazy"><figcaption>App and browser icon</figcaption></figure>
+  </div>
+  <div class="mt"><img src="i/meridian.webp" alt="Meridian Interface" width="200">
+  <h2 id="mh">We drew the logo, the bags and this page.</h2>
+  <p>Tell us what you sell, and we will build yours.</p>
+  <a class="pill sun big" href="tel:+12818829198">Call now and get a quote<b>281-882-9198</b></a>
+  <a class="site" href="https://meridianinterface.com" target="_blank" rel="noopener">meridianinterface.com</a></div>
+</section>
+
+<dialog id="bag" aria-labelledby="oh"><div class="dh"><h2 id="oh">Your order</h2><button class="x" data-close>Close</button></div><div id="items"></div><div id="done" hidden></div></dialog>
+<dialog id="nav" aria-label="Menu"><div class="dh"><img src="i/logo-badge.webp" alt="" width="520" height="502"><button class="x" data-close>Close</button></div>
+<button data-go="drinks">Drinks</button><button data-go="beans">Beans</button><button data-go="keep">The mug</button><button data-go="visit">Visit</button><p class="hrs"></p></dialog>
+<div id="wipe" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>

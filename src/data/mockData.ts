@@ -31,9 +31,9 @@ export const HOTLINK_IMAGES = {
   // picture on the home page, and the card sat directly above it. A workflow
   // running is also the truer picture of "tools wired together".
   techStack: '/images/portfolio/agentic-tech-stack-workflow.jpg',
-  // Fog City Roasters is the studio's brand-identity work: the wordmark and
-  // the packaging line. It replaced a rendered stationery scene on 2 Oct.
-  logoDesign: '/images/portfolio/fog-city-roasters.jpg',
+  // Fog City Roasters is the studio's brand-identity work: the cut-paper logo
+  // and the coffee bags (redone 1 Jan 2027).
+  logoDesign: '/images/portfolio/fog-city-card.jpg',
   // The studio's own work for the two products local businesses buy most:
   // the Meridian commercial's poster frame, and Otis's own live card.
   videoAds: '/card/video/card-d.jpg',
@@ -461,16 +461,18 @@ export const PORTFOLIO: PortfolioItem[] = [
     client: 'Retail',
     year: '2026',
     demo: '/demos/fog-city/',
-    image: '/images/portfolio/fog-city-roasters.jpg',
+    image: '/images/portfolio/fog-city-card.jpg',
     gallery: [
-      { src: '/images/portfolio/fog-city-roasters.jpg', caption: 'The promotional piece: wordmark, packaging line and the city it belongs to' },
-      { src: '/images/portfolio/fog-city-roasters-cafe.jpg', caption: 'In the café, with the single-origin range' },
-      { src: '/images/portfolio/fog-city-roasters-beans.jpg', caption: 'Fresh roast' },
-      { src: '/images/portfolio/fog-city-roasters-latte.jpg', caption: 'The pour' },
-      { src: '/images/portfolio/fog-city-roasters-iced.jpg', caption: 'Signature iced' },
+      { src: '/images/portfolio/fog-city-card.jpg', caption: 'The logo: a bridge, a low sun and fog rising out of a coffee cup, layered like cut paper' },
+      { src: '/images/portfolio/fog-city-logo-set.jpg', caption: 'One logo for every job: full color, one color, light, dark and a small icon' },
+      { src: '/images/portfolio/fog-city-bags.jpg', caption: 'Three roasts, three colors, one family of bags' },
+      { src: '/images/portfolio/fog-city-mug.jpg', caption: 'The brand on a mug and on black bags' },
+      { src: '/images/portfolio/fog-city-film.jpg', caption: 'The website opens above the fog' },
+      { src: '/images/portfolio/fog-city-pour.jpg', caption: 'Scrolling makes the cup: beans, espresso, milk' },
+      { src: '/images/portfolio/fog-city-cup.jpg', caption: 'Pick a drink and watch the cup fill' },
     ],
-    summary: 'Brand identity for a San Francisco coffee roaster. A gold wordmark on fog gray, a packaging line of three roasts including Morning Fog and Sutro Sunset, and photos that place the bags in the city they are named for.',
-    highlights: ['Custom wordmark', 'Packaging line', 'Promotional photography']
+    summary: 'A full brand for a coffee roaster, from the logo to the website. The logo puts a bridge inside a coffee cup, and it works on a sign, a receipt or a phone icon. It carries onto three coffee bags, a mug and a page where scrolling makes the coffee and customers order a cup. It is a demonstration, so nothing is for sale.',
+    highlights: ['Logo that works at any size', 'Three coffee bags and a mug', 'Website you can order from']
   },
 ];
 

@@ -10,7 +10,7 @@ of its own:
   /demos/orchestra/      -> ORCHESTRA cloud console
   /demos/meridian-crm/   -> CRM-dashboard-operations-hub (built with VITE_DEMO_MODE=true)
   /demos/outburst/       -> one hand-written page (index.html, style.css, app.js, film.mp4, f/ film frames, i/ pictures, fonts/), edited in place since 31 Dec 2026; no build step, and it carries its own Meridian bar (--bar in style.css), so brand-demos.mjs leaves it alone. It replaced MODERN_STREET (/demos/modern-street/, which now redirects here). storefront/ in this repo is that OLDER store, kept as source only.
-  /demos/fog-city/       -> fog-city/            (this repo)
+  /demos/fog-city/       -> one hand-written page (index.html, style.css, app.js, f/ film and logo pictures, i/ pictures, fonts/), new on 1 Jan 2027. Its source is in all-in-1-events-2, system/fog-city/page (python3 mkapp.py live writes this folder). It carries its own Meridian bar (--bar in style.css), so brand-demos.mjs leaves it alone. fog-city/ in this repo is the OLDER site, kept as source only.
   /demos/big-boy-subs/   -> one hand-written page (index.html, app.js, two films, img/), edited in place since 30 Dec 2026; no build step, and it carries its own Meridian bar, so brand-demos.mjs leaves it alone. big-boy-subs/ in this repo is the OLDER ordering app it replaced, kept as source only.
   /demos/healthcare/     -> healthcare/          (this repo, CarePulse; see below)
   /demos/secrets-of-cint/ -> Secrets of Cint, the client promotional site (static; source in all-in-1-events-2 branch claude/client-promo-website-5ct9i8); packaged by node tools/package-secrets-of-cint.mjs, see its header
