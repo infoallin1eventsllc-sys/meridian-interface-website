@@ -53,7 +53,7 @@
     var img = el("img", "scent-img");
     img.src = PLATES && PLATES[it.id] ? PLATES[it.id] : "assets/images/scents/" + it.id + ".webp";
     img.width = 1050; img.height = 1400;
-    img.alt = p.name + " — " + p.notes;
+    img.alt = p.name + ": " + p.notes;
     img.loading = i < 2 ? "eager" : "lazy";
     img.decoding = "async";
     plate.appendChild(img);
@@ -66,6 +66,8 @@
     info.appendChild(el("p", "scent-kind", p.label));
     info.appendChild(el("h3", "scent-name", p.name.replace(/ Room Spray$/, "")));
     info.appendChild(el("p", "scent-notes", p.notes));
+    // the line the voice says stays with its candle (the name it opens with is the heading above)
+    info.appendChild(el("p", "scent-line", it.line.replace(/^[^.]*\.\s*/, "")));
     var buy = el("div", "scent-buy");
     buy.appendChild(el("span", "scent-price", "$" + p.price.toFixed(2)));
     var add = el("button", "scent-add", "Add to Cart");
@@ -197,7 +199,7 @@
   }
   if ("IntersectionObserver" in window) {
     // drift in once a third of the scent is on screen
-    var reveal = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); } }); }, { threshold: 0.3 });
+    var reveal = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); } }); }, { threshold: window.innerWidth > 900 ? 0.3 : 0.06 });   // phones: no black gap waiting for the next one
     scents.forEach(function (s) { reveal.observe(s); });
   } else {
     scents.forEach(function (s) { s.classList.add("in"); });

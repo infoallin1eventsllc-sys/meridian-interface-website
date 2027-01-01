@@ -32,13 +32,13 @@
 
   /* ---------- Product catalogue (Secrets of Cint) ----------
      Names, prices & scent notes match the live store (shop.app / secretsofcint.com).
-     Images are the brand's real photos except For Him, Vintage Bloom and Stress
-     Relief, which are still placeholders (see CLIENT-APPROVAL-STATUS.md). No ratings
-     or review counts are kept here: there are no real reviews to count yet. */
+     Images are the brand's real photos except For Him, Vintage Bloom and Stress Relief:
+     no photo of those has arrived, so they are mock-ups on the brand's own jar and label
+     (tools/secrets-of-cint). No ratings or review counts: there are no real reviews yet. */
   var PRODUCTS = [
     { id: "harlem-smock", name: "Harlem Smock", cat: "candles", label: "Signature Candle",
       notes: "Santal · Sandalwood · Vetiver", price: 38,
-      img: "real-harlem-smock.jpg", badge: "best" },
+      img: "harlem-smock-hands.jpg", badge: "best" },
     { id: "moon-flower", name: "Moon Flower", cat: "candles", label: "Signature Candle",
       notes: "Bergamot · Leather · Labdanum", price: 35,
       img: "moon-flower.jpg", badge: "best" },
@@ -77,18 +77,6 @@
       img: "real-citrus-grove.jpg", badge: "new" }
   ];
 
-  // Sample reviews. Names and cities are visible fill-in slots, never invented people:
-  // the Owner Portal replaces these with real customer reviews.
-  var REVIEWS = [
-    { author: "[Customer name]", loc: "[City, state]", title: "The Santal scent is out of this world!",
-      body: "I picked up Harlem Smock on a whim and the hot throw fills my entire apartment within 15 minutes. Quality is unbelievable." },
-    { author: "[Customer name]", loc: "[City, state]", title: "This peach spray smells SO good!",
-      body: "Two spritzes of Exotic Peach on my sofa linen and it literally lasts all day. The mango and coconut blend is perfection." },
-    { author: "[Customer name]", loc: "[City, state]", title: "Moon Flower is pure luxury",
-      body: "Bergamot, soft leather, and labdanum — the black vessel with the wood lid looks incredible on my mantel, too." },
-    { author: "[Customer name]", loc: "[City, state]", title: "A brand with real soul",
-      body: "You can feel the love and culture poured into every candle. The vessels are reusable and gorgeous. Ordering a few more right now." }
-  ];
 
   window.SOC_PRODUCTS = PRODUCTS;   // the scents-by-scroll section (assets/js/scroll-shop.js) reads names, prices and notes from here
   var BADGE_TEXT = { best: "Best Seller", ltd: "Seasonal", new: "New Arrival" };
@@ -183,12 +171,18 @@
     backdrop.classList.toggle("open", open);
     if (open) drawer.removeAttribute("inert"); else drawer.setAttribute("inert", "");
     // the page behind the drawer is out of reach while it is open, as behind any modal
-    document.querySelectorAll("#header, main, footer").forEach(function (n) { if (open) n.setAttribute("inert", ""); else n.removeAttribute("inert"); });
+    document.querySelectorAll("#header, main, footer, .mi").forEach(function (n) { if (open) n.setAttribute("inert", ""); else n.removeAttribute("inert"); });
     cartBtn.setAttribute("aria-expanded", open ? "true" : "false");
     document.body.style.overflow = open ? "hidden" : "";
-    if (open) { renderCart(); drawerClose.focus(); }
+    if (open) { demoNote.hidden = true; renderCart(); drawerClose.focus(); }
     else if (restoreFocus) cartBtn.focus();
   }
+  // A demonstration never takes an order, and never sends a visitor to the client's real store.
+  var demoNote = document.getElementById("cartDemo");
+  document.getElementById("cartCheckout").addEventListener("click", function () {
+    demoNote.textContent = "This is a demonstration, so nothing was ordered or charged. On the live site, this opens the shop's checkout.";
+    demoNote.hidden = false;
+  });
   drawerClose.addEventListener("click", function () { setCart(false, true); });
   backdrop.addEventListener("click", function () { setCart(false, true); });
   drawer.querySelectorAll('a[href^="#"]').forEach(function (a) { a.addEventListener("click", function () { setCart(false); }); });
@@ -223,7 +217,7 @@
     var img = el("img");
     img.setAttribute("data-product", p.id);
     img.src = imgSrc(p);
-    img.alt = p.name + " — " + p.notes;
+    img.alt = p.name + ": " + p.notes;
     img.loading = "lazy";
     img.width = 1000; img.height = 1000;
     media.appendChild(img);
@@ -275,31 +269,6 @@
     });
     // re-observe newly added cards for reveal
     observeReveals();
-  }
-
-  /* ---------- Render reviews ---------- */
-  var reviewsGrid = document.getElementById("reviewsGrid");
-  function renderReviews() {
-    REVIEWS.forEach(function (r) {
-      var sample = r.author.charAt(0) === "[";   // a fill-in slot, not a real customer
-      var card = el("article", "review reveal");
-      var h3 = el("h3"); h3.textContent = r.title; card.appendChild(h3);
-      var body = el("p", "body"); body.textContent = "“" + r.body + "”"; card.appendChild(body);
-
-      var verified = el("span", "verified");
-      verified.textContent = sample ? "Sample review" : "Customer review";
-      card.appendChild(verified);
-
-      var who = el("div", "who");
-      var av = el("div", "avatar" + (sample ? " slot" : "")); av.textContent = sample ? "" : r.author.charAt(0); who.appendChild(av);
-      var m = el("div", "meta");
-      var nm = el("div", "nm" + (sample ? " slot" : "")); nm.textContent = r.author; m.appendChild(nm);
-      var lo = el("div", "lo" + (sample ? " slot" : "")); lo.textContent = r.loc; m.appendChild(lo);
-      who.appendChild(m);
-      card.appendChild(who);
-
-      reviewsGrid.appendChild(card);
-    });
   }
 
   /* ---------- Filters ---------- */
@@ -360,7 +329,7 @@
     mNav.classList.toggle("open", open);
     if (open) mNav.removeAttribute("inert"); else mNav.setAttribute("inert", "");
     // the page behind the sheet is out of reach while it is open, as behind any modal
-    document.querySelectorAll("#header, main, footer").forEach(function (n) { if (open) n.setAttribute("inert", ""); else n.removeAttribute("inert"); });
+    document.querySelectorAll("#header, main, footer, .mi").forEach(function (n) { if (open) n.setAttribute("inert", ""); else n.removeAttribute("inert"); });
     burger.setAttribute("aria-expanded", open ? "true" : "false");
     document.body.style.overflow = open ? "hidden" : "";
     if (open) mClose.focus();
@@ -402,7 +371,6 @@
   document.getElementById("year").textContent = String(new Date().getFullYear());
   renderProducts("all");
   syncCartCount(false); renderCart();   // a cart from an earlier visit shows its count straight away
-  renderReviews();
   observeReveals();
   onScroll();
   SOC.applyAll();   // apply any owner photo overrides to hero/spotlight/static imgs

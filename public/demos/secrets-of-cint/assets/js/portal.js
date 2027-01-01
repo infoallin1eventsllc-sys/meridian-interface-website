@@ -16,7 +16,7 @@
      when publishing (drop the exported ZIP into assets/images/). */
   var SLOTS = [
     { id: "spotlight",          name: "Signature spotlight",       file: "spotlight.jpg" },
-    { id: "harlem-smock",       name: "Harlem Smock",              file: "real-harlem-smock.jpg" },
+    { id: "harlem-smock",       name: "Harlem Smock",              file: "harlem-smock-hands.jpg" },
     { id: "moon-flower",        name: "Moon Flower",               file: "moon-flower.jpg" },
     { id: "inferno-dreams",     name: "Inferno Dreams",            file: "real-inferno-dreams.jpg" },
     { id: "exotic-peach",       name: "Exotic Peach",              file: "real-exotic-peach.jpg" },
@@ -89,7 +89,7 @@
     panelView.setAttribute("aria-labelledby", "socPanelTitle");
     var head = el("div", "soc-head");
     head.innerHTML =
-      '<div><h2 id="socPanelTitle">Owner Photo Control</h2><div class="sub">Update any photo — changes show on the site instantly.</div></div>' +
+      '<div><h2 id="socPanelTitle">Owner Photo Control</h2><div class="sub">Change any photo and see it on the page. On the live site this is behind a PIN.</div></div>' +
       '<div class="soc-tools">' +
         '<button type="button" class="btn" id="socExport">Export ZIP to publish</button>' +
         '<button type="button" class="btn sec" id="socResetAll">Reset all</button>' +
@@ -240,7 +240,7 @@
   function visibleDialog() { return pinView.style.display !== "none" ? pinView : panelView; }
 
   var trigger = document.getElementById("ownerLogin");
-  if (trigger) trigger.addEventListener("click", function () { buildOverlay(); showPin(); });
+  if (trigger) trigger.addEventListener("click", function () { buildOverlay(); overlay.classList.add("open"); document.body.style.overflow = "hidden"; showPanel(); });
   document.addEventListener("keydown", function (e) {
     if (!overlay || !overlay.classList.contains("open")) return;
     if (e.key === "Escape") { close(); return; }

@@ -110,6 +110,9 @@ fs.writeFileSync(scrollJs, ss);
 const mainJs = path.join(out, "assets/js/main.js");
 fs.writeFileSync(mainJs, once(fs.readFileSync(mainJs, "utf8"), 'showToast("You\'re on the list");', 'showToast("Demo only: no email was sent");', "main.js"));
 
+// The January 2027 update: phone layout, the client's own pictures only, no sample reviews, demo checkout, Meridian ending.
+await import("./secrets-of-cint-update.mjs");
+
 let total = 0;
 for (const f of fs.readdirSync(out, { recursive: true })) { const p = path.join(out, f); if (fs.statSync(p).isFile()) total += fs.statSync(p).size; }
 console.log(`public/demos/secrets-of-cint/  ${(total / 1024 / 1024).toFixed(1)} MB`);
