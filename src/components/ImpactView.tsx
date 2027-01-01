@@ -102,7 +102,9 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ filter, onFilterChange, 
           { id: 'systems', label: 'Business Systems', icon: 'account_tree' },
           { id: 'dashboards', label: 'Dashboards', icon: 'dashboard' },
           { id: 'logo_brand', label: 'Logo & Branding', icon: 'draw' }
-        ].map(cat => (
+          // A button that would open an empty page is left out until there is work for it (Otis, 1 Jan 2027:
+          // Fog City moved to Web Design). It comes back by itself with the first logo project.
+        ].filter(cat => cat.id !== 'logo_brand' || PORTFOLIO.some(p => p.category === cat.id)).map(cat => (
           <button
             key={cat.id}
             onClick={() => onFilterChange(cat.id as WorkFilter)}

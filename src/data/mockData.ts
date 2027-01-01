@@ -31,9 +31,8 @@ export const HOTLINK_IMAGES = {
   // picture on the home page, and the card sat directly above it. A workflow
   // running is also the truer picture of "tools wired together".
   techStack: '/images/portfolio/agentic-tech-stack-workflow.jpg',
-  // Fog City Roasters is the studio's brand-identity work: the cut-paper logo
-  // and the coffee bags (redone 1 Jan 2027).
-  logoDesign: '/images/portfolio/fog-city-card.jpg',
+  // The logo the studio drew for its Fog City demo, in every version (1 Jan 2027).
+  logoDesign: '/images/portfolio/fog-city-logo-set.jpg',
   // The studio's own work for the two products local businesses buy most:
   // the Meridian commercial's poster frame, and Otis's own live card.
   videoAds: '/card/video/card-d.jpg',
@@ -208,7 +207,7 @@ export const SERVICES: ServiceDetail[] = [
  * leads with the day it fixes and lets the term arrive afterwards, defined.
  */
 export const PORTFOLIO: PortfolioItem[] = [
-  // Otis, 31 Dec 2026: the websites lead, in this order: Outburst, Big Boy Subs, The Frame Shop.
+  // Otis, 31 Dec 2026: the websites lead, in this order: Outburst, Big Boy Subs, The Frame Shop. Otis, 1 Jan 2027: Fog City Roasters (p5) is a website now and comes third; The Frame Shop is fourth.
   {
     id: 'p6',
     title: 'Outburst',
@@ -250,6 +249,27 @@ export const PORTFOLIO: PortfolioItem[] = [
     ],
     summary: 'A one-page website for a seaside sandwich shop. Visitors build a sub and watch it stack up, add sides, choose pickup or delivery and see the total. It also has a catering planner and three shops with live hours. A button shows business owners what each part does for them. It is a demonstration, so nothing gets charged.',
     highlights: ['Sub that builds as you choose', 'Full order with sides and total', 'Catering planner'],
+  },
+  {
+    id: 'p5',
+    title: 'Fog City Roasters',
+    explainerId: 'exp_web_business',
+    category: 'web_design',
+    categoryLabel: 'Coffee Shop Website',
+    client: 'Coffee Roaster',
+    year: '2027',
+    demo: '/demos/fog-city/',
+    image: '/images/portfolio/fog-city-site.jpg',
+    gallery: [
+      { src: '/images/portfolio/fog-city-film.jpg', caption: 'The first screen: the bridge above the fog, and one way to order' },
+      { src: '/images/portfolio/fog-city-pour.jpg', caption: 'Scrolling makes the cup: beans, espresso, milk' },
+      { src: '/images/portfolio/fog-city-cup.jpg', caption: 'Pick a drink and watch the cup fill' },
+      { src: '/images/portfolio/fog-city-bags.jpg', caption: 'Three roasts to take home, each with its own bag' },
+      { src: '/images/portfolio/fog-city-merch.jpg', caption: 'The merch page: pick a product, a color and a logo, and see it change' },
+      { src: '/images/portfolio/fog-city-mug.jpg', caption: 'The brand on a mug and on black bags' },
+    ],
+    summary: 'A website for a coffee roaster. Scrolling makes the coffee: beans, espresso, then milk. Visitors pick a drink and watch the cup fill, take home one of three roasts, and choose the color and logo on hats, hoodies and mugs. Everything goes into one pickup order. It is a demonstration, so nothing gets charged.',
+    highlights: ['Scrolling makes the coffee', 'Merch you design yourself', 'One order for drinks, beans and merch']
   },
   {
     id: 'p2',
@@ -451,29 +471,6 @@ export const PORTFOLIO: PortfolioItem[] = [
     ],
     summary: 'The engine behind a recruiting firm\'s hiring. Companies post jobs and candidates apply with a resume. Every step from Applied to Hired is saved and sent securely to the firm\'s software. Each company\'s data stays separate, and a candidate can be deleted on request. It grows into a full hiring system with only the parts a firm needs.',
     highlights: ['A real working back end', 'Sends updates to the firm\'s tools', 'Candidates deleted on request']
-  },
-  {
-    id: 'p5',
-    title: 'Fog City Roasters',
-    explainerId: 'exp_brand_full',
-    category: 'logo_brand',
-    categoryLabel: 'Logo & Branding',
-    client: 'Retail',
-    year: '2026',
-    demo: '/demos/fog-city/',
-    image: '/images/portfolio/fog-city-card.jpg',
-    gallery: [
-      { src: '/images/portfolio/fog-city-card.jpg', caption: 'The logo: a bridge, a low sun and fog rising out of a coffee cup, layered like cut paper' },
-      { src: '/images/portfolio/fog-city-logo-set.jpg', caption: 'One logo for every job: full color, one color, light, dark and a small icon' },
-      { src: '/images/portfolio/fog-city-bags.jpg', caption: 'Three roasts, three colors, one family of bags' },
-      { src: '/images/portfolio/fog-city-mug.jpg', caption: 'The brand on a mug and on black bags' },
-      { src: '/images/portfolio/fog-city-merch.jpg', caption: 'The merch page: hats, hoodies, T-shirts, mugs, cups and koozies, in any color with any version of the logo' },
-      { src: '/images/portfolio/fog-city-film.jpg', caption: 'The website opens above the fog' },
-      { src: '/images/portfolio/fog-city-pour.jpg', caption: 'Scrolling makes the cup: beans, espresso, milk' },
-      { src: '/images/portfolio/fog-city-cup.jpg', caption: 'Pick a drink and watch the cup fill' },
-    ],
-    summary: 'A full brand for a coffee roaster, from the logo to the website. The logo puts a bridge inside a coffee cup, and it works on a sign, a receipt or a phone icon. It carries onto coffee bags, a full line of merchandise and a website where scrolling makes the coffee. Customers can order a cup, or pick a hat or hoodie and choose the color and logo. It is a demonstration, so nothing is for sale.',
-    highlights: ['Logo that works at any size', 'Coffee bags and merchandise', 'Website you can order from']
   },
 ];
 
