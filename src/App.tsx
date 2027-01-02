@@ -23,7 +23,7 @@ const OwnerInvoiceView = lazy(() =>
 
 /** What a browser history entry remembers: the section, which legal page and service it was
     showing, and how far down the visitor had scrolled when they left it. */
-type HistoryEntry = { tab: TabType; legal: 'privacy' | 'terms'; service: ServiceCategory; work?: WorkFilter; y?: number };
+type HistoryEntry = { tab: TabType; legal: 'privacy' | 'terms'; service: ServiceCategory; work?: WorkFilter; purpose?: 'appointment' | 'quote'; y?: number };
 
 export default function App() {
   // An unsubscribe link must work for someone who has never seen this site and
@@ -69,7 +69,7 @@ export default function App() {
     if (want === null) return;
     const services: ServiceCategory[] = ['web_design', 'video_ads', 'live_cards', 'app_design', 'dashboards', 'logo_brand', 'systems', 'tech_stack', 'full_package'];
     if (services.includes(want as ServiceCategory)) setPreselectedService(want as ServiceCategory);
-    if (quote !== null) setBookingPurpose('quote');
+    setBookingPurpose(quote !== null ? 'quote' : 'appointment');
     setCurrentTab('booking');
     // Read once: left in the address, every refresh and every copied link reopened the form.
     url.searchParams.delete('book');
@@ -122,6 +122,8 @@ export default function App() {
     forgetProject();
     setWorkLanding(false);
     if (tab === 'portfolio') setWorkFilter('all');
+    // "Book a call" opens the call form, also after "Get a quote" was used.
+    if (tab === 'booking') { setBookingPurpose('appointment'); setBookingNotes(''); setPreselectedService('web_design'); }
     setCurrentTab(tab);
     trackPage(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -131,7 +133,10 @@ export default function App() {
   const [servicesFocus, setServicesFocus] = useState<ServiceCategory>(
     () => (window.history.state as HistoryEntry | null)?.service ?? 'web_design',
   );
+  // Counts up so that choosing a service opens it again even when the page last opened on that same one.
+  const [servicesVisit, setServicesVisit] = useState(0);
   const handleViewService = (serviceId: ServiceCategory) => {
+    setServicesVisit((n) => n + 1);
     setServicesFocus(serviceId);
     handleTabChange('services');
   };
@@ -148,7 +153,9 @@ export default function App() {
   // Notes a booking starts with: the brief from the Services page scope builder.
   const [bookingNotes, setBookingNotes] = useState('');
   // What the booking form is for: a call, or a request for a written quote.
-  const [bookingPurpose, setBookingPurpose] = useState<'appointment' | 'quote'>('appointment');
+  const [bookingPurpose, setBookingPurpose] = useState<'appointment' | 'quote'>(
+    () => (window.history.state as HistoryEntry | null)?.purpose ?? 'appointment',
+  );
   const handleQuickBookService = (serviceId: ServiceCategory, brief = '') => {
     setPreselectedService(serviceId);
     setBookingNotes(brief);
@@ -208,14 +215,15 @@ export default function App() {
   // returns to the previous section instead of leaving the site.
   useEffect(() => {
     if (isUnsubscribe) return;
-    const entry = { tab: currentTab, legal: legalDoc, service: servicesFocus, work: workFilter };
+    const entry = { tab: currentTab, legal: legalDoc, service: servicesFocus, work: workFilter, purpose: bookingPurpose };
     const here = window.history.state as HistoryEntry | null;
     if (!here?.tab) window.history.replaceState({ ...here, ...entry }, '');
-    else if (here.tab !== entry.tab || here.legal !== entry.legal || here.service !== entry.service)
+    else if (here.tab !== entry.tab || here.legal !== entry.legal || here.service !== entry.service
+      || (entry.tab === 'booking' && (here.purpose ?? 'appointment') !== entry.purpose))
       window.history.pushState(entry, '');
     // Changing the kind of work shown is the same page: remember it, add no Back step.
     else if (here.work !== entry.work) window.history.replaceState({ ...here, work: entry.work }, '');
-  }, [currentTab, legalDoc, servicesFocus, workFilter, isUnsubscribe]);
+  }, [currentTab, legalDoc, servicesFocus, workFilter, bookingPurpose, isUnsubscribe]);
 
   useEffect(() => {
     if (isUnsubscribe) return;
@@ -227,11 +235,13 @@ export default function App() {
       setLegalDoc(entry.legal);
       setServicesFocus(entry.service);
       setWorkFilter(entry.work ?? 'all');
+      setBookingPurpose(entry.purpose ?? 'appointment');
       setWorkLanding(false);
       setOpenProject(new URLSearchParams(window.location.search).get('project'));
       setCurrentTab(entry.tab);
       setIsMobileMenuOpen(false);
       setIsSearchOpen(false);
+      setIsBookModalOpen(false);
       trackPage(entry.tab);
       requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, entry.y ?? 0)));
     };
@@ -270,6 +280,8 @@ export default function App() {
           layout; `focus:not-sr-only` brings it back the moment it is reached. */}
       <a
         href="#main-content"
+        // Moves focus without touching the address: a # entry has no section in it, so a refresh landed on Home.
+        onClick={(e) => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#0f172a] focus:text-white focus:text-xs focus:font-bold focus:uppercase focus:tracking-widest focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
       >
         Skip to main content
@@ -302,7 +314,7 @@ export default function App() {
 
         {currentTab === 'services' && (
           <SolutionsView
-            key={servicesFocus}
+            key={`${servicesFocus}:${servicesVisit}`}
             onTabChange={handleTabChange}
             onSelectServiceForBooking={handleQuickBookService}
             initialServiceId={servicesFocus}

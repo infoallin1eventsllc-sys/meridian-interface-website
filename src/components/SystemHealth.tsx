@@ -294,8 +294,8 @@ export const SystemHealth: React.FC = () => {
 
       <p className="text-[11px] text-slate-500 leading-relaxed border-t border-slate-200 pt-4">
         <strong className="text-slate-700">On being notified:</strong> the checks run every 15
-        minutes and record what they find here, so this page is always current. Email alerts need a
-        SendGrid key, which is not configured — until it is, this panel is where problems appear.
+        minutes and record what they find here, so this page is always current. Email goes
+        out through Resend.
       </p>
     </section>
   );

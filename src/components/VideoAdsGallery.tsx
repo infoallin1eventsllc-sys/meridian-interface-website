@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useDialogFocus } from '../lib/useDialogFocus';
 import { VIDEO_ADS, VideoAd, adCover, adFilm, adLength } from '../data/videoAds';
 
 /**
@@ -12,25 +13,23 @@ import { VIDEO_ADS, VideoAd, adCover, adFilm, adLength } from '../data/videoAds'
  */
 export const VideoAdsGallery: React.FC<{ onBook?: (note: string) => void }> = ({ onBook }) => {
   const [playing, setPlaying] = useState<VideoAd | null>(null);
-  const opener = useRef<HTMLButtonElement | null>(null);
-  const closeButton = useRef<HTMLButtonElement | null>(null);
+  const dialog = useRef<HTMLDivElement | null>(null);
+  // Focus moves to the close button, Tab stays in the player, and focus returns to the cover after.
+  useDialogFocus(dialog, playing !== null);
 
   const bookClass = 'w-full py-3 bg-blue-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-blue-500 transition-colors flex items-center justify-center gap-1.5';
 
-  const close = () => {
-    setPlaying(null);
-    opener.current?.focus();
-  };
+  const close = () => setPlaying(null);
 
   useEffect(() => {
     if (!playing) return;
-    closeButton.current?.focus();
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') close(); };
     const scroll = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKey);
+    // Captured first: the browser's own video controls swallow Escape while they have focus.
+    window.addEventListener('keydown', onKey, true);
     return () => {
-      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keydown', onKey, true);
       document.body.style.overflow = scroll;
     };
   }, [playing]);
@@ -49,7 +48,7 @@ export const VideoAdsGallery: React.FC<{ onBook?: (note: string) => void }> = ({
           <li key={ad.id}>
             <button
               type="button"
-              onClick={(event) => { opener.current = event.currentTarget; setPlaying(ad); }}
+              onClick={() => setPlaying(ad)}
               aria-label={`Watch the ad for ${ad.for.toLowerCase()}, ${ad.seconds} seconds`}
               className="group block w-full text-left rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 active:scale-[0.98] transition-transform"
             >
@@ -81,6 +80,8 @@ export const VideoAdsGallery: React.FC<{ onBook?: (note: string) => void }> = ({
 
       {playing && (
         <div
+          ref={dialog}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-label={`Video ad for ${playing.for.toLowerCase()}`}
@@ -92,7 +93,6 @@ export const VideoAdsGallery: React.FC<{ onBook?: (note: string) => void }> = ({
             <div className="w-full flex items-center justify-between gap-4 text-white">
               <p className="font-display font-bold text-sm md:text-base">{playing.for}</p>
               <button
-                ref={closeButton}
                 type="button"
                 onClick={close}
                 className="inline-flex items-center gap-1.5 pl-3 pr-2 py-2 rounded-lg bg-white/10 hover:bg-white/20 font-body font-bold text-xs uppercase tracking-wider focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"

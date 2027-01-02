@@ -2,6 +2,7 @@ import { SaveToListButton } from './SaveToListButton';
 import React, { useState } from 'react';
 import { TabType, ServiceCategory } from '../types';
 import { SERVICES } from '../data/mockData';
+import { STEPS } from '../data/process';
 
 /**
  * The Stack Planner lives on its own domain (a second Vercel project rooted at
@@ -52,7 +53,7 @@ export const SolutionsView: React.FC<ServicesViewProps> = ({
           Meridian services
         </div>
         <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-slate-900 font-black leading-tight tracking-tight">
-          Websites, apps, dashboards and logos
+          Websites, video ads, live cards and more
         </h1>
         <p className="font-body text-base md:text-lg text-slate-600 leading-relaxed">
           Pick a service to see what you get. When you are ready, book a one on one appointment.
@@ -79,7 +80,7 @@ export const SolutionsView: React.FC<ServicesViewProps> = ({
                 }`} aria-hidden="true">
                   {s.icon}
                 </span>
-                <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
+                <span className={`text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
                   selectedServiceId === s.id ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
                 }`}>
                   {s.categoryName}
@@ -177,8 +178,8 @@ export const SolutionsView: React.FC<ServicesViewProps> = ({
               }}
             />
             <button
-              onClick={() => onSelectServiceForBooking(currentService.id)}
-              className="w-full sm:w-auto px-8 py-4 bg-[#0f172a] text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-slate-800 transition-all shadow-md flex items-center justify-center gap-2"
+              onClick={() => onSelectServiceForBooking(currentService.id, chosenSize ? `Size: ${chosenSize.label} (${chosenSize.hint})` : '')}
+              className="w-full sm:w-auto px-8 md:max-lg:px-5 py-4 bg-[#0f172a] text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-slate-800 transition-all shadow-md flex items-center justify-center gap-2"
             >
               <span className="material-symbols-outlined text-lg" aria-hidden="true">event</span>
               Book an appointment for {currentService.categoryName}
@@ -228,8 +229,16 @@ export const SolutionsView: React.FC<ServicesViewProps> = ({
             />
           )}
           <div className="text-white p-3 bg-slate-900 rounded-lg border border-slate-700 text-xs">
-            <p className="font-bold">Every project follows four steps</p>
-            <a href="#process" className="text-blue-300 hover:text-white text-[11px] mt-0.5 py-1.5 -my-1 inline-block underline underline-offset-2">See how we work</a>
+            <p className="font-bold">Every project follows five steps</p>
+            {/* Scrolls in script: a plain #process link adds a history entry that does not
+                know which section it was, so a refresh after it landed on Home. */}
+            <button
+              type="button"
+              onClick={() => document.getElementById('process')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="text-blue-300 hover:text-white text-xs mt-0.5 py-1.5 inline-block underline underline-offset-2"
+            >
+              See how we work
+            </button>
           </div>
         </div>
       </section>
@@ -243,34 +252,29 @@ export const SolutionsView: React.FC<ServicesViewProps> = ({
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <p className="text-xs font-bold uppercase tracking-widest text-slate-500">How it works</p>
           <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900">
-            Our four step process
+            From your quote to launch
           </h2>
         </div>
 
         {/*
-          The one place motion earns its keep on this page: these four steps are
+          The one place motion earns its keep on this page: these steps are
           an actual sequence, so revealing them in order says something true
           about the process. Elsewhere a stagger would just be decoration.
           `m` strips the movement entirely when the visitor has asked their
           system for reduced motion — see src/lib/motion.ts.
         */}
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"
           variants={m.stagger(0.1)}
           {...m.reveal}
         >
-          {[
-            { step: '01', title: 'Appointment', icon: 'calendar_today', desc: 'We meet one on one to talk through your goals, your brand and the features you need' },
-            { step: '02', title: 'Design', icon: 'draw', desc: 'You see the designs first and ask for changes before any code gets written' },
-            { step: '03', title: 'Build', icon: 'code', desc: 'We build your website, app or dashboard so it works on every screen' },
-            { step: '04', title: 'Launch and support', icon: 'rocket_launch', desc: 'We put it live, publish your app to the app stores and hand over every file, then stay on to support you' }
-          ].map((item, index) => (
-            <motion.div key={index} variants={m.rise} className="bg-white border border-slate-200 p-6 rounded-xl space-y-3 relative shadow-xs">
+          {STEPS.map((item, index) => (
+            <motion.div key={index} variants={m.rise} className="bg-white border border-slate-200 p-5 rounded-xl space-y-3 relative shadow-xs sm:max-lg:last:col-span-2">
               <div className="w-10 h-10 rounded-lg bg-blue-600/10 text-blue-600 flex items-center justify-center font-bold">
                 <span className="material-symbols-outlined" aria-hidden="true">{item.icon}</span>
               </div>
-              <h3 className="font-display font-bold text-base text-slate-900">{item.title}</h3>
-              <p className="font-body text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+              <h3 className="font-display font-bold text-base text-slate-900">{index + 1}. {item.title}</h3>
+              <p className="font-body text-sm text-slate-600 leading-relaxed">{item.text}</p>
             </motion.div>
           ))}
         </motion.div>
@@ -316,11 +320,22 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
    * booking as a brief instead of a total.
    */
   const scopeLabel = pageScope === 'small' ? 'Focused' : pageScope === 'medium' ? 'Standard' : 'Extensive';
+  // Animations, editing, payments and search setup belong to things with pages.
+  // An ad, a card or a logo has none of them.
+  const hasExtras = ['web_design', 'app_design', 'dashboards'].includes(calcService);
+  const sizeHints: Record<string, [string, string, string]> = {
+    logo_brand: ['2 logo ideas', '4 logo ideas and a brand kit', 'A full brand identity'],
+    video_ads: ['1 video ad', '2 to 4 video ads', 'New ads every month'],
+    live_cards: ['1 card', '2 to 5 cards', '6 or more cards'],
+  };
+  const [smallHint, mediumHint, largeHint] = sizeHints[calcService]
+    ?? ['1 to 4 pages or screens', '5 to 10 pages or screens', '11 or more pages'];
+  const sizeHint = pageScope === 'small' ? smallHint : pageScope === 'medium' ? mediumHint : largeHint;
   const chosenExtras = [
-    includeAnimations && 'Interactive animations',
+    ...(hasExtras ? [includeAnimations && 'Interactive animations',
     includeCMS && 'Content management, so you can edit it yourself',
     includeEcommerce && 'Online payments and checkout',
-    includeSEO && 'Technical SEO setup',
+    includeSEO && 'Technical SEO setup'] : []),
     isRush && 'Priority timeline',
   ].filter(Boolean) as string[];
 
@@ -342,7 +357,7 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
         </div>
 
         <div className="bg-white/5 border border-white/15 p-4 rounded-2xl text-right">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Your brief so far</div>
+          <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Your brief so far</div>
           <div className="font-display font-black text-3xl md:text-4xl text-white">
             {chosenExtras.length + 1}
           </div>
@@ -360,9 +375,11 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-400">
               Choose a service
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {[
-                { id: 'web_design', label: 'Web Design', icon: 'language' },
+                { id: 'web_design', label: 'Website', icon: 'language' },
+                { id: 'video_ads', label: 'Video Ads', icon: 'movie' },
+                { id: 'live_cards', label: 'Live Card', icon: 'contactless' },
                 { id: 'app_design', label: 'Mobile App', icon: 'smartphone' },
                 { id: 'dashboards', label: 'Dashboard', icon: 'dashboard' },
                 { id: 'logo_brand', label: 'Logo & Brand', icon: 'palette' }
@@ -370,6 +387,7 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
                 <button
                   key={s.id}
                   type="button"
+                  aria-pressed={calcService === s.id}
                   onClick={() => setCalcService(s.id as ServiceCategory)}
                   className={`p-3 rounded-xl border text-left transition-all flex flex-col items-center justify-center gap-1.5 ${
                     calcService === s.id
@@ -391,22 +409,23 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
             </label>
             <div className="grid grid-cols-3 gap-3">
               {[
-                { id: 'small', label: 'Starter', desc: calcService === 'logo_brand' ? '2 logo ideas' : '1 to 4 pages or screens' },
-                { id: 'medium', label: 'Standard', desc: calcService === 'logo_brand' ? '4 logo ideas and a brand kit' : '5 to 10 pages or screens' },
-                { id: 'enterprise', label: 'Large', desc: calcService === 'logo_brand' ? 'A full brand identity' : '11 or more pages' }
+                { id: 'small', label: 'Starter', desc: smallHint },
+                { id: 'medium', label: 'Standard', desc: mediumHint },
+                { id: 'enterprise', label: 'Large', desc: largeHint }
               ].map((sc) => (
                 <button
                   key={sc.id}
                   type="button"
+                  aria-pressed={pageScope === sc.id}
                   onClick={() => setPageScope(sc.id as any)}
-                  className={`p-3.5 rounded-xl border text-left transition-all ${
+                  className={`p-3.5 rounded-xl border text-left transition-all flex flex-col justify-start ${
                     pageScope === sc.id
                       ? 'bg-white text-slate-900 border-white shadow-md'
                       : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
                   }`}
                 >
                   <div className="font-display font-bold text-xs">{sc.label}</div>
-                  <div className={`text-[10px] ${pageScope === sc.id ? 'text-slate-600' : 'text-slate-400'}`}>
+                  <div className={`text-xs ${pageScope === sc.id ? 'text-slate-600' : 'text-slate-300'}`}>
                     {sc.desc}
                   </div>
                 </button>
@@ -415,7 +434,7 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
           </div>
 
           {/* Step 3: Add-on Capabilities */}
-          <div className="space-y-3 pt-2">
+          {hasExtras && <div className="space-y-3 pt-2">
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-400">
               Add extras
             </label>
@@ -430,7 +449,7 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
                   />
                   <div>
                     <span className="font-body font-bold text-xs text-white">Animations</span>
-                    <span className="block text-[10px] text-slate-400">Motion that makes it feel alive</span>
+                    <span className="block text-xs text-slate-300">Motion that makes it feel alive</span>
                   </div>
                 </div>
               </label>
@@ -445,7 +464,7 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
                   />
                   <div>
                     <span className="font-body font-bold text-xs text-white">Edit it yourself</span>
-                    <span className="block text-[10px] text-slate-400">Update your blog, team and services without code</span>
+                    <span className="block text-xs text-slate-300">Update your blog, team and services without code</span>
                   </div>
                 </div>
               </label>
@@ -460,7 +479,7 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
                   />
                   <div>
                     <span className="font-body font-bold text-xs text-white">Online store and checkout</span>
-                    <span className="block text-[10px] text-slate-400">Take card payments with Stripe</span>
+                    <span className="block text-xs text-slate-300">Take card payments with Stripe</span>
                   </div>
                 </div>
               </label>
@@ -475,12 +494,12 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
                   />
                   <div>
                     <span className="font-body font-bold text-xs text-white">Search engine setup</span>
-                    <span className="block text-[10px] text-slate-400">So Google and shared links show you properly</span>
+                    <span className="block text-xs text-slate-300">So Google and shared links show you properly</span>
                   </div>
                 </div>
               </label>
             </div>
-          </div>
+          </div>}
 
           {/* Timeline Speed */}
           <div className="p-4 bg-blue-500/10 border border-blue-500/30 rounded-2xl flex items-center justify-between gap-4">
@@ -499,7 +518,7 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
                 aria-label="Priority Rush Delivery, 2-week turnaround"
                 className="sr-only peer"
               />
-              <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              <div className="w-11 h-6 bg-slate-700 peer-focus-visible:ring-2 peer-focus-visible:ring-white rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
             </label>
           </div>
         </div>
@@ -515,7 +534,7 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
             <div className="space-y-2 text-xs text-slate-300">
               <div className="flex items-start gap-2">
                 <span className="material-symbols-outlined text-blue-400 text-sm mt-0.5" aria-hidden="true">check</span>
-                <span><span className="text-white font-semibold">{scopeLabel} size</span>, confirmed with you before we quote</span>
+                <span><span className="text-white font-semibold">{scopeLabel} size</span> ({sizeHint}), confirmed with you before we quote</span>
               </div>
               {chosenExtras.map((extra) => (
                 <div key={extra} className="flex items-start gap-2">
@@ -536,15 +555,15 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
             <button
               onClick={() => onSelectServiceForBooking(
                 calcService,
-                [`Brief from the Services page: ${SERVICES.find((s) => s.id === calcService)?.title ?? calcService}, ${scopeLabel.toLowerCase()} scope.`,
+                [`Brief from the Services page: ${SERVICES.find((s) => s.id === calcService)?.title ?? calcService}, ${scopeLabel.toLowerCase()} scope (${sizeHint}).`,
                   ...chosenExtras.map((x) => `- ${x}`)].join('\n'),
               )}
-              className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-body font-bold text-xs uppercase tracking-widest rounded-xl transition-all shadow-lg flex items-center justify-center gap-2"
+              className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-body font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 px-3"
             >
               <span className="material-symbols-outlined text-lg" aria-hidden="true">calendar_month</span>
               Send this brief and book a call
             </button>
-            <p className="text-[10px] text-slate-400 text-center">
+            <p className="text-xs text-slate-300 text-center">
               Booking is free, and we send the price in writing after the call
             </p>
           </div>

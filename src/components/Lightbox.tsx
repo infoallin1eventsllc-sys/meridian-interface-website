@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 /**
  * Full-screen view for a picture that is too detailed to read in a tile.
@@ -31,20 +32,16 @@ interface LightboxProps {
 
 export const Lightbox: React.FC<LightboxProps> = ({ items, index, onClose, onIndexChange }) => {
   const open = index !== null && index >= 0 && index < items.length;
-  const opener = useRef<Element | null>(null);
-  const closeBtn = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+  // Focus goes to the close button, Tab stays inside, and focus returns to the thumbnail after.
+  useDialogFocus(dialog, open);
 
-  // Remember what had focus, lock the page, and hand focus to the close button.
+  // The page behind does not scroll while a picture is open.
   useEffect(() => {
     if (!open) return;
-    opener.current = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    closeBtn.current?.focus();
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      (opener.current as HTMLElement | null)?.focus?.();
-    };
+    return () => { document.body.style.overflow = previousOverflow; };
   }, [open]);
 
   const go = useCallback(
@@ -72,6 +69,8 @@ export const Lightbox: React.FC<LightboxProps> = ({ items, index, onClose, onInd
 
   return (
     <div
+      ref={dialog}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={item.caption || item.alt}
@@ -79,12 +78,9 @@ export const Lightbox: React.FC<LightboxProps> = ({ items, index, onClose, onInd
       onClick={onClose}
     >
       <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3 text-white shrink-0">
-        <p className="font-body text-xs sm:text-sm text-slate-300 truncate">
-          {item.caption || item.alt}
-          {many && <span className="ml-2 text-slate-500 tabular-nums">{index + 1} / {items.length}</span>}
-        </p>
+        <p className="font-body text-xs sm:text-sm text-slate-200 min-w-0 flex-1 line-clamp-3">{item.caption || item.alt}</p>
+        {many && <span className="shrink-0 font-body text-xs sm:text-sm text-slate-300 tabular-nums">{index + 1} / {items.length}</span>}
         <button
-          ref={closeBtn}
           type="button"
           onClick={(e) => { e.stopPropagation(); onClose(); }}
           aria-label="Close"

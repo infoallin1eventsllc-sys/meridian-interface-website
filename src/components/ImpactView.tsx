@@ -159,7 +159,7 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ filter, onFilterChange, 
           <button
             type="button"
             onClick={() => open(item)}
-            aria-label={`View concept: ${item.title}`}
+            aria-label={`See details: ${item.title}`}
             className="text-left w-full flex-1 flex flex-col justify-start"
           >
             {/* A <button> centres its content vertically; flex-col + justify-start
@@ -173,7 +173,7 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ filter, onFilterChange, 
                   icon="palette"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-95"
                 />
-                <div className="absolute top-3 left-3 bg-slate-900 px-3 py-1 rounded-full text-[10px] font-bold text-white uppercase tracking-wider">
+                <div className="absolute top-3 left-3 bg-slate-900 px-3 py-1 rounded-full text-[11px] font-bold text-white uppercase tracking-wider">
                   {item.categoryLabel}
                 </div>
               </div>
@@ -181,7 +181,7 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ filter, onFilterChange, 
               <div className="p-6 space-y-3">
                 <div className="flex justify-between items-center text-xs text-slate-500 font-semibold">
                   <span>{item.client}</span>
-                  <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] uppercase tracking-wider">{item.year}</span>
+                  <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider">{item.year}</span>
                 </div>
 
                 <h3 className="font-display font-bold text-xl text-slate-900 group-hover:text-blue-600 transition-colors">
@@ -205,7 +205,7 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ filter, onFilterChange, 
           </button>
 
           {/* Stacked, not side by side: at three columns "Open the working
-              demo" and "View concept" side by side both wrap to two lines. */}
+              demo" and "See details" side by side both wrap to two lines. */}
           <div className="p-6 pt-0 space-y-2">
             {item.demo && (
               <a
@@ -222,7 +222,7 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ filter, onFilterChange, 
               onClick={() => open(item)}
               className="w-full py-2.5 bg-slate-50 text-slate-900 font-body font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-slate-100 transition-colors flex items-center justify-center gap-1.5"
             >
-              View concept
+              See details
               <span className="material-symbols-outlined text-sm" aria-hidden="true">visibility</span>
             </button>
           </div>

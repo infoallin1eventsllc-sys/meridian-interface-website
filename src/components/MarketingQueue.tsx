@@ -298,7 +298,7 @@ const MessageCard: React.FC<{
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <Button
             icon="send" tone="primary" disabled={busy || !emailConnected} onClick={onSend}
-            title={emailConnected ? undefined : 'Connect an email provider (SendGrid) first'}
+            title={emailConnected ? undefined : 'Connect an email provider (Resend) first'}
           >
             Send
           </Button>

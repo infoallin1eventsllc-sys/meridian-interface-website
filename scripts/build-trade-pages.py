@@ -15,13 +15,14 @@ Rules: facts only; no invented reviews, clients or results; no Meridian prices
 (the site says "Price on your quote"); market ranges only with their source;
 no long dashes; headlines say what, for whom and where (playbook 12a).
 """
+from datetime import date
 import html
 import json
 import os
 import re
 
 SITE = "https://meridianinterface.com"
-TODAY = "2026-12-21"
+TODAY = "2027-01-02"
 PHONE = "281-882-9198"
 EMAIL = "otis@meridianinterface.com"
 
@@ -32,8 +33,8 @@ TRADES = [
          ("A free inspection button on every screen", "The one action you want, in the same place on every page, big enough for a thumb."),
          ("A storm and hail damage page", "Plain steps for an insurance claim, what to photograph, and when to call you."),
          ("Before and after photos of your own roofs", "Large and sharp, from real jobs in your area, not stock pictures."),
-         ("Licence, insurance and warranty near the top", "The three things a homeowner checks before they call."),
-         ("The areas you serve", "Every town and neighbourhood you cover, named, so local searches find you."),
+         ("License, insurance and warranty near the top", "The three things a homeowner checks before they call."),
+         ("The areas you serve", "Every town and neighborhood you cover, named, so local searches find you."),
      ],
      "ads": [
          ("The roof age check", "Homes in your area built in the 2000s and 2010s: the signs a roof that age is due, filmed from the ground."),
@@ -46,7 +47,7 @@ TRADES = [
          ("Tap to call, with your hours beside it", "Emergency visitors decide in seconds; the number and whether you are open must be the first thing they see."),
          ("What each service includes", "Water heaters, leaks, drains, repipes, slab leaks: one short section each, in plain words."),
          ("Your service area and response time", "Which towns you cover and how fast you usually arrive."),
-         ("Your Texas plumbing licence number", "Shown where people look for it, not hidden in the footer."),
+         ("Your plumbing license number", "Shown where people look for it, not hidden in the footer."),
          ("Real reviews near the top", "From your own Google profile, linked so anyone can check them."),
      ],
      "ads": [
@@ -59,9 +60,9 @@ TRADES = [
      "needs": [
          ("Book an estimate on every screen", "One clear button; call and text right beside it."),
          ("Panel upgrades, EV chargers and generators", "The jobs worth the most, each with its own section and photos."),
-         ("Your TDLR licence number", "Texas electricians are licensed by TDLR; show the number near the top."),
+         ("Your electrical license number", "Homeowners look for it before they call, so it goes near the top."),
          ("Photos of finished panels and installs", "Neat work sells: large, sharp pictures of your own jobs."),
-         ("Storm and outage help", "What to do in a storm power cut, and when to call you."),
+         ("Storm and outage help", "What to do in a storm power outage, and when to call you."),
      ],
      "ads": [
          ("Is your panel safe?", "Three warning signs a homeowner can check without opening anything."),
@@ -75,7 +76,7 @@ TRADES = [
          ("A maintenance plan sign-up", "Steady monthly work: what the plan includes and how to join."),
          ("Financing explained simply", "For new systems: who you finance through and how to apply."),
          ("Brands you service and install", "People search for their unit's brand name."),
-         ("Your TDLR ACR licence number", "Texas air conditioning contractors are licensed by TDLR; show it."),
+         ("Your AC license number", "Shown where people look for it, so they know you are licensed for the work."),
      ],
      "ads": [
          ("The summer check", "Three things to check before calling for AC repair, and when to call."),
@@ -103,7 +104,7 @@ TRADES = [
          ("How treatments work around kids and pets", "Plain answers to the first question most families ask."),
          ("Plans and one-time visits", "Monthly, quarterly or one visit: what each includes."),
          ("Book an inspection on every screen", "One button, with call and text beside it."),
-         ("Your Texas licence", "Structural pest control licences are issued by the Texas Department of Agriculture; show the number."),
+         ("Your state license", "Pest control work needs a state license; show the number where people can see it."),
      ],
      "ads": [
          ("Myth or fact", "One common pest myth, answered in fifteen seconds."),
@@ -129,14 +130,14 @@ TRADES = [
      "needs": [
          ("Book now on every screen", "Linked to the booking app you already use."),
          ("A service menu that reads well on a phone", "Your services and prices, large and easy to scan, not a photo of a printed menu."),
-         ("Your stylists or barbers and their work", "Each with photos of their own cuts, colour or nails."),
+         ("Your stylists or barbers and their work", "Each with photos of their own cuts, color or nails."),
          ("Your Instagram work, on the site", "The gallery you already keep, shown in full."),
          ("Hours, parking and directions", "Where people look just before they leave the house."),
      ],
      "ads": [
          ("The reveal", "A transformation, chair spin and all, to a beat that fits your shop."),
          ("Fresh in fifteen", "A cut or set from start to finish."),
-         ("Meet the stylist", "One of your team, their speciality, and how to book them."),
+         ("Meet the stylist", "One of your team, their specialty, and how to book them."),
      ]},
     {"slug": "auto-repair-and-detailing", "who": "auto repair shops and detailers", "Who": "Auto repair shops and detailers", "biz": "Auto", "service": "web_design",
      "lede": "A website that turns 'mechanic near me' into booked appointments, and video ads with a finish people stop scrolling for.",
@@ -173,7 +174,7 @@ TRADES = [
          ("Repair and equipment requests", "Pumps, heaters, filters and leaks, each with its own request button."),
          ("Before and after photos of your own pools", "Green to clear, from real jobs, large and sharp."),
          ("Request a quote in one step", "Address, pool size and contact: nothing more on the first form."),
-         ("The areas you serve", "Named neighbourhoods and towns, so local searches find you."),
+         ("The areas you serve", "Named neighborhoods and towns, so local searches find you."),
      ],
      "ads": [
          ("Green to clear", "The same pool before and after, in fifteen seconds."),
@@ -190,9 +191,9 @@ TRADES = [
          ("Insurance and warranty near the top", "What homeowners check before they let a crew in."),
      ],
      "ads": [
-         ("Colour change", "One room, before and after, wall by wall."),
+         ("Color change", "One room, before and after, wall by wall."),
          ("Clean lines", "A close-up of crisp edges and tidy prep."),
-         ("Cabinet refresh", "Old cabinets to a new colour, without replacing them."),
+         ("Cabinet refresh", "Old cabinets to a new color, without replacing them."),
      ]},
 ]
 
@@ -202,7 +203,7 @@ QUESTIONS = [
      "short": "Most small business websites from independent studios cost about $750 to $3,500 to build, plus hosting and care. Some studios also offer a monthly website subscription of about $99 to $300 a month instead of a large payment up front.",
      "body": [
          ("Where those numbers come from", "They are the ranges we found on the public pricing pages of independent web studios in December 2026. Large agencies charge more; do-it-yourself builders charge less but leave the work to you."),
-         ("What changes the price", "The number of pages, writing the words, professional photos, online booking or ordering, and whether you need a store. Ask for an itemised quote so you can see each line."),
+         ("What changes the price", "The number of pages, writing the words, professional photos, online booking or ordering, and whether you need a store. Ask for an itemized quote so you can see each line."),
          ("Monthly costs to plan for", "Hosting and care plans we found ran about $20 to $199 a month, depending on how many edits are included."),
          ("How Meridian prices", "Call 281-882-9198 or send the quote form and tell us what you need. You get a written quote that lists every item. Nothing is owed until you have seen it and agreed to it."),
      ]},
@@ -216,10 +217,10 @@ QUESTIONS = [
      ]},
     {"slug": "what-should-a-local-service-business-website-have",
      "q": "What should a local service business website have?",
-     "short": "Your phone number and one clear action (call, book or get a quote) on every screen, what you do and where you do it, large photos of your own work, real reviews, and your licence or insurance details.",
+     "short": "Your phone number and one clear action (call, book or get a quote) on every screen, what you do and where you do it, large photos of your own work, real reviews, and your license or insurance details.",
      "body": [
          ("On the first screen of a phone", "What you do, the towns you serve, and a button that calls or books you. Most visitors never scroll past it."),
-         ("Proof", "Your own photos, a link to your Google reviews, and any licence numbers your trade requires."),
+         ("Proof", "Your own photos, a link to your Google reviews, and any license numbers your trade requires."),
          ("Easy contact", "Tap to call, tap to text, and a short form. Ask only for what you need to reply."),
          ("Speed", "Pages that load fast on a phone. Large photos should still be sized for phones."),
      ]},
@@ -237,7 +238,7 @@ QUESTIONS = [
      "body": [
          ("How people use it", "You share the link in a text or an email, or customers scan the QR code on your truck, counter or flyer."),
          ("Why it works better than paper", "It never runs out, you can update it any time, and the video shows your work before they call."),
-         ("See one", "Our own card is at meridianinterface.com/card, with a video playing on it."),
+         ("See one", "[Open our own card](/card/), with a video playing on it."),
      ]},
     {"slug": "how-much-does-a-video-ad-cost", "date": "2026-12-21",
      "q": "How much does a video ad cost for a small business?",
@@ -268,13 +269,13 @@ header .w{display:flex;align-items:center;justify-content:space-between;gap:12px
 .brand img{width:30px;height:30px}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-weight:700;font-size:15px;padding:13px 20px;border-radius:10px;text-decoration:none;white-space:nowrap}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid #cbd5e1}
-.btn.sm{padding:9px 14px;font-size:14px}
+.btn.sm{min-height:44px;padding:9px 14px;font-size:14px}
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center;padding-block:48px 40px}
 .hero h1{font-size:clamp(32px,5vw,50px);line-height:1.06}
 .lede{font-size:19px;color:var(--mut);margin:16px 0 24px;max-width:46ch}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .call{color:var(--mut);font-size:15px}
-.call a{color:var(--ink);font-weight:700;text-decoration:none}
+.call a{display:inline-block;padding-block:8px;color:var(--ink);font-weight:700;text-decoration:none}
 .phone{justify-self:center;width:min(100%,270px);aspect-ratio:9/18;border:9px solid var(--ink);border-radius:36px;background:#fff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 48px rgba(15,23,42,.18)}
 .ph-top{background:var(--ink);color:#fff;padding:12px 14px;font:700 13px Hanken,Inter,sans-serif}
 .ph-hero{background:linear-gradient(160deg,#1e293b,#334155);color:#fff;padding:18px 14px}
@@ -283,8 +284,8 @@ header .w{display:flex;align-items:center;justify-content:space-between;gap:12px
 .ph-cta{margin:12px 14px;background:var(--blue);color:#fff;border-radius:8px;text-align:center;font-weight:700;font-size:13px;padding:10px}
 .ph-list{padding:0 14px;display:grid;gap:8px;font-size:11px;line-height:1.35}
 .ph-list div{border:1px solid var(--line);border-radius:8px;padding:8px}
-.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 14px 0}.ph-grid i{aspect-ratio:4/3;border-radius:6px;background:linear-gradient(135deg,#cbd5e1,#e2e8f0)}.ph-grid i:nth-child(2){background:linear-gradient(135deg,#94a3b8,#cbd5e1)}.ph-grid i:nth-child(3){background:linear-gradient(135deg,#e2e8f0,#94a3b8)}
-.ph-note{margin-top:auto;font-size:10px;color:var(--mut);text-align:center;padding:8px}
+.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 14px 0}.ph-grid i{aspect-ratio:4/3;border-radius:6px;background:linear-gradient(135deg,#cbd5e1,#e2e8f0)}.ph-grid i:nth-child(2){background:linear-gradient(135deg,#94a3b8,#cbd5e1)}
+.ph-note{margin-top:auto;font-size:11px;color:var(--mut);text-align:center;padding:8px}
 section{padding-block:40px;border-top:1px solid var(--line)}
 section>.w>h2{font-size:clamp(26px,3.4vw,34px);line-height:1.12;margin-bottom:8px}
 .sub{color:var(--mut);margin:0 0 24px;max-width:62ch}
@@ -313,9 +314,9 @@ section>.w>h2{font-size:clamp(26px,3.4vw,34px);line-height:1.12;margin-bottom:8p
 .cta p{margin:8px 0 0;color:#cbd5e1}
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);font-size:15px}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-footer a{color:var(--ink)}
+footer a{display:inline-block;padding-block:6px;color:var(--ink)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:32px}.ads,.steps{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.needs{grid-template-columns:minmax(0,1fr)}.phone{width:min(78%,240px)}body{font-size:16px}.lede{font-size:17px}.answer{font-size:18px}header .btn.sm{padding:8px 11px;font-size:13px}}
+@media(max-width:560px){.needs{grid-template-columns:minmax(0,1fr)}.phone{width:min(78%,240px)}body{font-size:16px}.lede{font-size:17px}.answer{font-size:18px}header .btn.sm{padding:8px 12px;font-size:14px}}
 """
 
 e = html.escape
@@ -363,9 +364,18 @@ def cta_block(service):
     return f"""<section><div class="w"><div class="cta"><div><h2>Call now and get a quote at Meridian Interface</h2><p>Tell us what your business needs. You get a written quote that lists every item, and nothing is owed until you agree to it.</p></div><div class="row"><a class="btn" href="tel:+12818829198">Call now: {PHONE}</a><a class="btn ghost" href="/?quote={service}">Get a quote</a></div></div></div></section>"""
 
 
+def title_case(s):
+    return " ".join(w if w in ("and", "or") else w[0].upper() + w[1:] for w in s.split())
+
+
+def linked(s):
+    """Escaped text, with [words](/path/) turned into a link."""
+    return re.sub(r"\[([^\]]+)\]\((/[^)]*)\)", r'<a href="\2">\1</a>', e(s))
+
+
 def trade_page(t, others):
     path = f"/for/{t['slug']}/"
-    title = f"Websites and Video Ads for {t['Who']} | Meridian Interface"
+    title = f"Websites and Video Ads for {title_case(t['Who'])} | Meridian Interface"
     desc = f"Websites, video ads and live digital business cards for {t['who']} in your city or small town. Call now and get a written quote for your business."
     needs = "".join(f'<div class="need"><span class="n">{i + 1:02d}</span><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, (h, p) in enumerate(t["needs"]))
     ads = "".join(f'<div class="ad"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["ads"])
@@ -378,12 +388,12 @@ def trade_page(t, others):
     <p class="lede">{e(t['lede'])}</p>
     <div class="row"><a class="btn" href="/?quote={t['service']}">Get a quote for your business</a><span class="call">or call now: <a href="tel:+12818829198">{PHONE}</a></span></div>
   </div>
-  <div class="phone" role="img" aria-label="Example layout of a {e(t['who'])} website on a phone">
+  <div class="phone" role="img" aria-label="Example phone website layout for {e(t['who'])}">
     <div class="ph-top">Your {e(t['biz'])} Co.</div>
     <div class="ph-hero"><b>{e(t['needs'][0][0])}</b><span>Serving your town</span></div>
     <div class="ph-cta">Call now</div>
     <div class="ph-list">{mock}</div>
-    <div class="ph-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="ph-grid" aria-hidden="true"><i></i><i></i></div>
     <div class="ph-note">Example layout</div>
   </div>
 </div>
@@ -406,11 +416,11 @@ def question_page(q):
     title = f"{q['q']} | Meridian Interface"
     # The first whole sentence of the answer: a cut-off sentence reads as broken in search results.
     desc = q["short"].split(". ")[0].rstrip(".") + "."
-    parts = "".join(f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in q["body"])
+    parts = "".join(f"<h2>{e(h)}</h2><p>{linked(p)}</p>" for h, p in q["body"])
     others = "".join(f'<a href="/answers/{o["slug"]}/">{e(o["q"])}</a>' for o in QUESTIONS if o is not q)
     trades = "".join(f'<a href="/for/{t["slug"]}/">{e(t["Who"])}</a>' for t in TRADES[:6])
     body = f"""<div class="w" style="padding-block:44px 8px"><h1 style="font-size:clamp(30px,4.6vw,46px);line-height:1.08;max-width:24ch">{e(q['q'])}</h1><p class="answer">{e(q['short'])}</p></div>
-<section style="border-top:0;padding-top:8px"><div class="w qa">{parts}<p style="margin-top:24px;color:var(--mut);font-size:15px">Updated {int(q.get('date', TODAY)[8:])} December 2026 by Meridian Interface.</p></div></section>
+<section style="border-top:0;padding-top:8px"><div class="w qa">{parts}<p style="margin-top:24px;color:var(--mut);font-size:15px">Updated {date.fromisoformat(q.get('date', TODAY)):%B %-d, %Y} by Meridian Interface.</p></div></section>
 {cta_block('web_design')}
 <section><div class="w"><h2>More questions</h2><div class="links">{others}</div><h2 style="margin-top:28px">Trades we build for</h2><div class="links">{trades}</div></div></section>"""
     ld = {"@context": "https://schema.org", "@graph": [

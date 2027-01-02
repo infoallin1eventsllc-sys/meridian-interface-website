@@ -30,6 +30,29 @@
 
 <link rel="canonical" href="https://meridianinterface.com/demos/meridian-crm/" data-meridian-seo />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Meridian CRM: operations hub","url":"https://meridianinterface.com/demos/meridian-crm/","description":"A working demonstration designed and built by Meridian Interface, a design and development studio. This page is a demonstration hosted on meridianinterface.com.","creator":{"@type":"ProfessionalService","@id":"https://meridianinterface.com/#studio","name":"Meridian Interface","url":"https://meridianinterface.com/"},"isPartOf":{"@type":"WebSite","name":"Meridian Interface","url":"https://meridianinterface.com/"}}</script>
+<style id="meridian-small-screen">
+  /* Phones and upright iPads. The side menu used to stack on top of the page and
+     fill the whole first screen, so the dashboard was out of sight and tapping a
+     menu item looked like nothing happened. Here it is a short header with the
+     menu as one row that slides sideways. */
+  @media (max-width: 374px) { #root aside img { display: none; } #root aside h1 { font-size: 15px; } }
+  @media (max-width: 1023px) {
+    #root aside { padding: 12px !important; }
+    #root aside > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+    #root aside > div:first-child > * { margin: 0 !important; }
+    #root aside > div:first-child > div:nth-child(1) { border: 0; padding: 0; }
+    #root aside > div:first-child > div:nth-child(2) { display: none; }
+    #root aside > div:first-child > button { width: auto; min-height: 44px; padding-inline: 14px; }
+    #root aside > div:first-child > div:last-child { grid-column: 1 / -1; display: flex; gap: 6px; max-height: none; overflow-x: auto; overflow-y: hidden; padding: 0 0 4px; }
+    #root aside > div:first-child > div:last-child > div, #root aside > div:first-child > div:last-child .space-y-1 { display: contents; }
+    #root aside > div:first-child > div:last-child p { display: none; }
+    #root aside > div:first-child > div:last-child button { flex: none; width: auto; min-height: 44px; margin: 0; white-space: nowrap; }
+    #root aside > div:last-child { margin-top: 8px; padding-top: 8px; }
+    #root aside > div:last-child > *:not(:first-child), #root aside > div:last-child > div:first-child > p { display: none; }
+    #root aside > div:last-child > div:first-child { padding: 6px 12px; }
+    #root aside > div:last-child > div:first-child button { min-height: 32px; padding-inline: 14px; }
+  }
+</style>
 <style id="meridian-demo-bar-style">
   :root { --meridian-bar: 46px; }
   body { padding-top: var(--meridian-bar) !important; }

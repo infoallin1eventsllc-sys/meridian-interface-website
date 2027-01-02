@@ -164,7 +164,7 @@ export const TechStack: React.FC = () => {
             : 'Nothing has ever published. Approved posts land in a stub that goes nowhere.',
         },
         {
-          name: 'Email and SMS', owner: 'Yours — needs SendGrid or Twilio',
+          name: 'Email and SMS', owner: 'Yours — email goes through Resend, texts need Twilio',
           state: sent > 0 ? 'on' : 'off',
           does: 'Actually delivers the follow-ups the system drafts, and would email you when something breaks.',
           detail: sent > 0
@@ -219,7 +219,7 @@ export const TechStack: React.FC = () => {
                     <div className="font-bold text-sm text-slate-900">{p.name}</div>
                     <div className="text-[11px] font-mono text-slate-500 mt-0.5">{p.owner}</div>
                   </div>
-                  <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-1 rounded border whitespace-nowrap ${CHIP[p.state].cls}`}>
+                  <span className={`text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-1 rounded border whitespace-nowrap ${CHIP[p.state].cls}`}>
                     {CHIP[p.state].label}
                   </span>
                 </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { TabType, Appointment, ServiceCategory } from '../types';
-import { submitAppointment, newAppointmentId, NOT_DISCUSSED } from '../lib/leads';
+import { submitAppointment, newAppointmentId, forgetAppointment, looksLikeEmail, REFUSED_MESSAGE, NOT_DISCUSSED } from '../lib/leads';
 import { todayISO } from '../lib/dates';
 import {
   getBucket, removeSaved, clearBucket, onBucketChange, bucketAsNote, type SavedItem,
@@ -56,6 +56,11 @@ export const BucketView: React.FC<{ onTabChange: (tab: TabType) => void }> = ({ 
       return;
     }
 
+    if (email.trim() && !looksLikeEmail(email)) {
+      setError('Check your email address. It should look like name@company.com.');
+      return;
+    }
+
     setSending(true);
     const appointment: Appointment = {
       id: newAppointmentId(),
@@ -90,27 +95,43 @@ export const BucketView: React.FC<{ onTabChange: (tab: TabType) => void }> = ({ 
 
     const result = await submitAppointment(appointment);
     setSending(false);
+    if (result.refused) {
+      forgetAppointment(appointment.id);
+      setError(REFUSED_MESSAGE[result.refused]);
+      return;
+    }
     setSent({ id: appointment.id, delivered: result.delivered });
     // The list has been sent; keeping it would invite a second identical send.
-    clearBucket();
+    // One that did not arrive is kept, so they can come back and send it again.
+    if (result.delivered) clearBucket();
+    // The form is long and the answer short: a phone was left looking at the footer.
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   if (sent) {
     return (
       <section className="max-w-2xl mx-auto px-4 md:px-12 pt-24 pb-24 md:pb-16">
         <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-xs">
-          <span className="material-symbols-outlined text-5xl text-blue-600" aria-hidden="true">mark_email_read</span>
-          <h1 className="font-display font-bold text-2xl text-slate-900 mt-3">Your list is with us</h1>
-          <p className="font-body text-sm text-slate-600 mt-2 leading-relaxed">
+          <span className={`material-symbols-outlined text-5xl ${sent.delivered ? 'text-blue-600' : 'text-amber-600'}`} aria-hidden="true">{sent.delivered ? 'mark_email_read' : 'info'}</span>
+          <h1 className="font-display font-bold text-2xl text-slate-900 mt-3">{sent.delivered ? 'Your list is with us' : 'Your list has not been sent yet'}</h1>
+          {sent.delivered && <p className="font-body text-sm text-slate-600 mt-2 leading-relaxed">
             Reference <span className="font-mono font-bold text-slate-900">{sent.id}</span>. A Meridian Interface
             agent will go through what you picked and come back with an itemized quote. Every line says what it is
             for, so you can see how the figure is put together rather than being handed a total.
-          </p>
+          </p>}
           {!sent.delivered && (
-            <p className="font-body text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3 mt-4">
-              We could not reach the studio's system just now, so your list is saved on this device only. If you do not
-              hear back within one business day, email <a className="underline font-semibold" href="mailto:otis@meridianinterface.com">otis@meridianinterface.com</a> and it will not be lost.
+            <p role="alert" className="font-body text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3 mt-4">
+              We could not reach the studio's system just now. Your list is still saved on this device, so you can try
+              again in a minute, or email <a className="underline font-semibold" href="mailto:otis@meridianinterface.com">otis@meridianinterface.com</a> or call 281-882-9198.
             </p>
+          )}
+          {!sent.delivered && (
+            <button
+              onClick={() => { forgetAppointment(sent.id); setSent(null); }}
+              className="mt-6 mr-3 px-6 py-3 bg-blue-600 text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-blue-500 transition-all"
+            >
+              Try again
+            </button>
           )}
           <button
             onClick={() => onTabChange('portfolio')}

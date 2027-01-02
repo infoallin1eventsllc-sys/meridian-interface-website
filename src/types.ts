@@ -183,6 +183,8 @@ export interface Appointment {
   items?: SavedListLine[];
   status: 'Scheduled' | 'Confirmed' | 'Completed' | 'In Review';
   createdAt: string;
+  /** True while the studio has not received it: it exists only on this device. */
+  notSent?: boolean;
 }
 
 /** One product a client picked, with the Client Answer it declares. */

@@ -18,7 +18,7 @@ import React, { useEffect } from 'react';
  * real work.
  */
 
-const UPDATED = '8 September 2026';
+const UPDATED = 'January 2, 2027';
 
 const CONTACT = {
   email: 'otis@meridianinterface.com',
@@ -50,7 +50,7 @@ export const LegalView: React.FC<LegalViewProps> = ({ doc = 'privacy' }) => {
   }, [doc]);
 
   return (
-    <main className="px-4 md:px-12 max-w-3xl mx-auto py-12 space-y-10">
+    <main className="px-4 md:px-12 max-w-3xl mx-auto pt-24 pb-24 md:pb-16 space-y-10">
       <header className="space-y-2">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Legal</p>
         <h1 className="font-display font-bold text-3xl text-slate-900">Privacy &amp; Terms</h1>
@@ -73,12 +73,13 @@ export const LegalView: React.FC<LegalViewProps> = ({ doc = 'privacy' }) => {
         <P>
           <strong>When you book an appointment or send an inquiry,</strong> we collect what you type
           into the form: your name, email address, phone number, company name if you give one, the
-          service you are interested in, your preferred date and time, any budget range you select,
-          and your notes.
+          service you are interested in, your website or social page, your preferred date and time if
+          you book a call, and your notes.
         </P>
         <P>
           <strong>How you found us.</strong> If you arrive through a campaign link, the form carries
-          the campaign tag with it so we know which channel brought you.
+          the campaign tag with it so we know which channel brought you. It also carries the page you
+          landed on, the site that sent you here and when you first visited.
         </P>
         <P>
           <strong>How you use the site.</strong> We use PostHog, an analytics service, to count
@@ -118,18 +119,18 @@ export const LegalView: React.FC<LegalViewProps> = ({ doc = 'privacy' }) => {
           We use a small number of service providers to run the studio, and your information passes
           through them only for the purposes above: <strong>Supabase</strong> (our database and
           servers), <strong>Vercel</strong> (website hosting), <strong>PostHog</strong> (site
-          analytics), <strong>Anthropic</strong> (drafting replies), <strong>SendGrid</strong>{' '}
-          (sending email), and <strong>Stripe</strong> (taking payment).
+          analytics), <strong>Anthropic</strong> (drafting replies), <strong>Resend</strong>{' '}
+          (sending email), and the payment service named on your quote or invoice.
         </P>
         <P>
-          <strong>Card payments go to Stripe directly.</strong> Payment happens on a page Stripe
-          hosts. Your card number never reaches this website or our servers, and we never see or
-          store it.
+          <strong>Payments never pass through this website.</strong> You pay with the payment service
+          itself, in its own app or on its own page. Your card number never reaches this website or
+          our servers, and we never see or store it.
         </P>
 
         <H>How long we keep it</H>
         <P>
-          Enquiries and client records are kept while there is a live conversation or an ongoing
+          Inquiries and client records are kept while there is a live conversation or an ongoing
           relationship, and afterwards only as long as we need them for our business and tax
           records. Ask us to delete yours and we will, unless the law requires us to keep a copy.
         </P>
@@ -198,17 +199,15 @@ export const LegalView: React.FC<LegalViewProps> = ({ doc = 'privacy' }) => {
 
         <H>Prices</H>
         <P>
-          Prices shown on this site are our published starting prices for the scope described. The
-          price for your project is the one written in your own quote or invoice, which is what
-          governs.
+          This site does not publish prices. The price for your project is the one written in your
+          own quote or invoice, which is what governs.
         </P>
 
         <H>The demonstrations</H>
         <P>
           The working demos on this site are examples we built to show what we can do. The
-          businesses in them, including the shops, restaurants and banks, are <strong>fictional</strong>.
-          Nothing in them is a real product, a real price, or a real offer, and no demo takes a real
-          payment.
+          businesses in them are <strong>fictional</strong> unless the demo says it was made with a
+          real one. Nothing in them is a real price or a real offer, and no demo takes a real payment.
         </P>
 
         <H>Our work belongs to you</H>

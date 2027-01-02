@@ -33,7 +33,7 @@ export const SavedListButton: React.FC<{
       title="Your saved list"
     >
       <span className="material-symbols-outlined text-xl" aria-hidden="true">bookmarks</span>
-      <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-blue-600 text-white text-[10px] font-bold tabular-nums">
+      <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-blue-600 text-white text-[11px] font-bold tabular-nums">
         {count}
       </span>
     </button>

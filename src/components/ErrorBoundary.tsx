@@ -18,6 +18,8 @@ interface Props {
   /** Named in the message, so a screenshot says which panel broke. */
   label: string;
   children: React.ReactNode;
+  /** Shown instead of the panel message. The public site uses this. */
+  fallback?: React.ReactNode;
 }
 
 interface State {
@@ -45,6 +47,8 @@ export class ErrorBoundary extends React.Component<Props, State> {
     if (!error) {
       return <React.Fragment key={attempt}>{this.props.children}</React.Fragment>;
     }
+
+    if (this.props.fallback) return this.props.fallback;
 
     return (
       <div className="rounded-xl border border-red-200 bg-red-50 p-6 space-y-3">

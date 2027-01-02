@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { getAppointments, newAppointmentId, submitAppointment } from '../../src/lib/leads';
+import { contactProblem, getAppointments, looksLikeEmail, newAppointmentId, submitAppointment } from '../../src/lib/leads';
 import type { Appointment } from '../../src/types';
 
 const booking = (): Appointment => ({
@@ -91,5 +91,44 @@ describe('sending a booking', () => {
     vi.stubGlobal('fetch', fetch);
     await submitAppointment(booking());
     expect(JSON.parse(fetch.mock.calls[0][1].body).payload.source).toBe('instagram');
+  });
+});
+
+describe('a request the studio has not received', () => {
+  it('is marked not sent, and stops being so once it arrives', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
+    const appt = booking();
+    await submitAppointment(appt);
+    expect(getAppointments()[0]).toMatchObject({ id: appt.id, notSent: true });
+
+    const fetch = vi.fn().mockResolvedValue(respond(200));
+    vi.stubGlobal('fetch', fetch);
+    await submitAppointment(getAppointments()[0]);
+    expect(getAppointments()).toHaveLength(1);
+    expect(getAppointments()[0].notSent).toBeUndefined();
+    expect(JSON.parse(fetch.mock.calls[0][1].body).payload).not.toHaveProperty('notSent');
+  });
+
+  it('says when it was refused, so the form can stay open', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(respond(400)));
+    expect(await submitAppointment(booking())).toMatchObject({ delivered: false, refused: 400 });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(respond(429)));
+    expect(await submitAppointment(booking())).toMatchObject({ delivered: false, refused: 429 });
+  });
+});
+
+describe('contact details', () => {
+  // The rule in the intake function: an address this accepts must be one intake accepts.
+  const intakeRule = /^[^@\s]+@[^@\s.]+\.[^@\s]+$/;
+  it.each(['sarah@gmail.com', "o'brien@shop.co.uk", 'a.b+c@mail.example.com', ' sarah@gmail.com '])('accepts %s', (v) => {
+    expect(looksLikeEmail(v)).toBe(true);
+    expect(intakeRule.test(v.trim())).toBe(true);
+  });
+  it.each(['sarah@gmail', 'sarah', 'sarah@.com', 'sarah@gmail.', 'sa rah@gmail.com', ''])('refuses "%s"', (v) => {
+    expect(looksLikeEmail(v)).toBe(false);
+  });
+  it('asks for a name that is more than spaces', () => {
+    expect(contactProblem('   ', 'sarah@gmail.com')).toMatch(/name/);
+    expect(contactProblem('Sarah', 'sarah@gmail.com')).toBeNull();
   });
 });

@@ -20,6 +20,9 @@ import { OwnerInvoice } from '../types';
 
 const TOKEN_KEY = 'meridian_owner_token';
 const LOCAL_INVOICES_KEY = 'meridian_owner_invoices';
+/** Invoices saved here that the server does not have yet. Kept through a lock or an
+    expired session, since this browser then holds the only copy. */
+const UNSENT_KEY = 'meridian_owner_unsent_invoices';
 /** Invoices deleted while the server was unreachable, still to delete there. */
 const PENDING_DELETES_KEY = 'meridian_owner_pending_deletes';
 
@@ -59,6 +62,8 @@ export function signOut(): void {
   setToken(null);
   // Locking the portal has to mean the records are gone from this browser too.
   // Otherwise "Lock" clears the key and leaves the filing cabinet open.
+  // The one exception is an invoice that never reached the server: clearing
+  // that would delete it for good, so it waits for the next sign-in.
   clearLocal();
 }
 
@@ -132,6 +137,36 @@ function writeLocal(list: OwnerInvoice[]): void {
     localStorage.setItem(LOCAL_INVOICES_KEY, JSON.stringify(list));
   } catch {
     /* quota or private mode — the server copy is the real one anyway */
+  }
+}
+
+function readUnsent(): OwnerInvoice[] {
+  try {
+    const list = JSON.parse(localStorage.getItem(UNSENT_KEY) ?? '[]');
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeUnsent(list: OwnerInvoice[]): void {
+  try {
+    if (list.length) localStorage.setItem(UNSENT_KEY, JSON.stringify(list));
+    else localStorage.removeItem(UNSENT_KEY);
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+/**
+ * Send the invoices the server never received. `save`, not `import`: import
+ * keeps the server's copy when the number exists, which threw away an edit
+ * made just as the session expired.
+ */
+async function flushUnsent(): Promise<void> {
+  for (const invoice of readUnsent()) {
+    await call({ action: 'save', invoice });
+    writeUnsent(readUnsent().filter((i) => i.id !== invoice.id));
   }
 }
 
@@ -258,8 +293,13 @@ export async function login(passcode: string, code?: string): Promise<LoginResul
   }
 }
 
-/** Lift anything still stranded in this browser. Server copies always win. */
+/** Lift anything still stranded in this browser. Unsent work is saved; for old cached copies the server wins. */
 export async function migrateLocalInvoices(): Promise<number> {
+  try {
+    await flushUnsent();
+  } catch {
+    /* still unsent: tried again on the next list or sign-in */
+  }
   const local = readLocal();
   if (!local.length) return 0;
   try {
@@ -275,12 +315,14 @@ export async function migrateLocalInvoices(): Promise<number> {
 export async function listInvoices(): Promise<{ invoices: OwnerInvoice[]; offline: boolean }> {
   try {
     const waiting = await flushPendingDeletes();
+    await flushUnsent();
     const r = await call<{ invoices: OwnerInvoice[] }>({ action: 'list' });
     return { invoices: (r.invoices ?? []).filter((i) => !waiting.includes(i.id)), offline: false };
   } catch (err) {
     // A refused session gets nothing. Only an unreachable server earns the cache.
     if (err instanceof UnauthorizedError) throw err;
-    return { invoices: readLocal(), offline: true };
+    const unsent = readUnsent();
+    return { invoices: [...unsent, ...readLocal().filter((i) => !unsent.some((u) => u.id === i.id))], offline: true };
   }
 }
 
@@ -290,17 +332,13 @@ export async function saveInvoice(invoice: OwnerInvoice): Promise<{ offline: boo
   writePendingDeletes(readPendingDeletes().filter((id) => id !== invoice.id));
   try {
     await call({ action: 'save', invoice });
+    writeUnsent(readUnsent().filter((i) => i.id !== invoice.id));
     return { offline: false };
   } catch (err) {
-    // The session expired between opening the form and pressing Save. The
-    // rejection wiped the cache, so keep just this invoice: the owner typed it,
-    // and the next successful login uploads it (migrateLocalInvoices).
-    if (err instanceof UnauthorizedError) {
-      writeLocal([invoice]);
-      throw err;
-    }
-    const list = readLocal().filter((i) => i.id !== invoice.id);
-    writeLocal([invoice, ...list]);
+    // Kept until the server has it, whether the connection dropped or the
+    // session expired between opening the form and pressing Save.
+    writeUnsent([invoice, ...readUnsent().filter((i) => i.id !== invoice.id)]);
+    if (err instanceof UnauthorizedError) throw err;
     return { offline: true };
   }
 }
@@ -312,6 +350,7 @@ export async function deleteInvoice(id: string): Promise<{ offline: boolean }> {
   } catch (err) {
     if (err instanceof UnauthorizedError) throw err;
     writeLocal(readLocal().filter((i) => i.id !== id));
+    writeUnsent(readUnsent().filter((i) => i.id !== id));
     writePendingDeletes([...new Set([...readPendingDeletes(), id])]);
     return { offline: true };
   }

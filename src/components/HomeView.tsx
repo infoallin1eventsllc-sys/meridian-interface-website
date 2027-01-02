@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { TabType, ServiceCategory } from '../types';
 import { PORTFOLIO } from '../data/mockData';
 import { PACKAGES, MONTHLY_PLANS, type Offer } from '../data/offers';
+import { STEPS } from '../data/process';
 import { BRAND_AD } from '../lib/reel';
 import { shouldStayStill } from '../lib/stillness';
 import { useImageOverrides, resolveImage } from '../lib/imageStore';
@@ -89,14 +90,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   const priceLine = (offer: Offer, monthly: boolean) =>
     offer.price ? (monthly ? `${offer.price} a month` : `From ${offer.price}`) : 'Price on your quote';
-
-  const STEPS = [
-    { icon: 'call', title: 'Call or ask', text: 'Call 281-882-9198 or send the quote form. Tell us what your business needs: a website, video ads, a live card or all three.' },
-    { icon: 'description', title: 'Your quote', text: 'You get a written quote that lists every item and what it includes. Nothing is owed until you agree to it.' },
-    { icon: 'payments', title: 'Deposit', text: 'A deposit starts the work. How to pay comes with your quote.' },
-    { icon: 'draw', title: 'Build and review', text: 'We finish your website, ads and card. You review them and ask for changes.' },
-    { icon: 'rocket_launch', title: 'Launch and grow', text: 'You approve, pay the balance and go live. A monthly plan keeps it fresh.' },
-  ];
 
   const FAQ = [
     {
@@ -272,7 +265,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onBookService(p.service, `Monthly plan: ${p.name}`)}
-                  className="mt-1 w-full py-3 rounded-lg bg-white text-[#0f172a] font-body font-bold text-xs uppercase tracking-widest hover:bg-slate-200 transition-colors"
+                  className="mt-1 w-full py-3 px-2 rounded-lg bg-white text-[#0f172a] font-body font-bold text-xs uppercase tracking-wider md:max-lg:tracking-wide lg:tracking-widest hover:bg-slate-200 transition-colors"
                 >
                   Ask about {p.name}
                 </button>
@@ -290,7 +283,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex gap-3 sm:block sm:space-y-2">
+            <li key={s.title} className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex gap-3 sm:block sm:space-y-2 sm:max-lg:last:col-span-2">
               <div className="flex items-center gap-2 text-[#0f172a] shrink-0">
                 <span className="w-7 h-7 rounded-full bg-[#0f172a] text-white grid place-items-center font-body font-bold text-xs">{i + 1}</span>
                 <span className="material-symbols-outlined text-xl text-blue-600 max-sm:hidden" aria-hidden="true">{s.icon}</span>
@@ -305,7 +298,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* Portfolio Showcase Grid (Selected Works) */}
-      <section id="bigger" className="mt-20 px-4 md:px-12 max-w-[1440px] mx-auto space-y-8">
+      <section id="bigger" className="mt-20 px-4 md:px-12 max-w-[1280px] mx-auto space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-xl">
             <p className="font-body text-xs font-bold uppercase tracking-widest text-orange-700">
@@ -392,7 +385,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     </span>
                   </span>
                 )}
-                <div className="absolute top-3 left-3 bg-slate-900 px-2.5 py-1 rounded-md text-[10px] font-bold text-white uppercase tracking-wider">
+                <div className="absolute top-3 left-3 bg-slate-900 px-2.5 py-1 rounded-md text-[11px] font-bold text-white uppercase tracking-wider">
                   {item.categoryLabel}
                 </div>
               </div>
@@ -400,7 +393,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <div className="p-6 space-y-3">
                 <div className="flex justify-between items-center text-xs text-slate-500 font-semibold">
                   <span>{item.client}</span>
-                  <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] uppercase tracking-wider">{item.year}</span>
+                  <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider">{item.year}</span>
                 </div>
 
                 <h3 className="font-display font-bold text-lg text-slate-900 group-hover:text-blue-600 transition-colors">
@@ -415,7 +408,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   {item.highlights.map((tag, idx) => (
                     <span
                       key={idx}
-                      className="px-2 py-0.5 bg-orange-100 text-orange-800 text-[10px] font-bold rounded"
+                      className="px-2 py-0.5 bg-orange-100 text-orange-800 text-[11px] font-bold rounded"
                     >
                       {tag}
                     </span>
@@ -443,7 +436,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     onClick={() => openConcept(item)}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-50 text-slate-900 font-body font-bold text-[11px] uppercase tracking-widest hover:bg-slate-100 transition-colors"
                   >
-                    View concept
+                    See details
                     <span className="material-symbols-outlined text-base leading-none" aria-hidden="true">visibility</span>
                   </button>
                 </div>
@@ -476,12 +469,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
         <div className="divide-y divide-slate-200 border-y border-slate-200">
           {FAQ.map((item) => (
-            <details key={item.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display font-bold text-base md:text-lg text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 rounded [&::-webkit-details-marker]:hidden">
+            <details key={item.q} className="group">
+              <summary className="flex py-5 cursor-pointer list-none items-center justify-between gap-4 font-display font-bold text-base md:text-lg text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 rounded [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <span className="material-symbols-outlined text-slate-500 transition-transform group-open:rotate-45" aria-hidden="true">add</span>
               </summary>
-              <p className="mt-3 font-body text-sm md:text-base text-slate-600 leading-relaxed">{item.a}</p>
+              <p className="-mt-2 pb-5 font-body text-sm md:text-base text-slate-600 leading-relaxed">{item.a}</p>
             </details>
           ))}
         </div>
@@ -581,7 +574,7 @@ const ProductCard: React.FC<{
   media: React.ReactNode;
   action: { label: string; onClick?: () => void; href?: string };
 }> = ({ icon, title, text, media, action }) => {
-  const actionClass = 'w-full py-3 bg-[#0f172a] text-white font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5';
+  const actionClass = 'w-full py-3 px-2 bg-[#0f172a] text-white font-body font-bold text-xs text-center uppercase tracking-widest md:max-lg:tracking-wide rounded-lg hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5';
   return (
     <div className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col">
       <div className="bg-slate-100 p-5 min-h-[18rem] flex">{media}</div>
@@ -594,12 +587,12 @@ const ProductCard: React.FC<{
         {action.href ? (
           <a href={action.href} className={actionClass}>
             {action.label}
-            <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            <span className="material-symbols-outlined text-base md:max-lg:hidden" aria-hidden="true">arrow_forward</span>
           </a>
         ) : (
           <button type="button" onClick={action.onClick} className={actionClass}>
             {action.label}
-            <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            <span className="material-symbols-outlined text-base md:max-lg:hidden" aria-hidden="true">arrow_forward</span>
           </button>
         )}
       </div>
@@ -610,7 +603,7 @@ const ProductCard: React.FC<{
 const OfferCard: React.FC<{ offer: Offer; price: string; cta: string; onChoose: () => void }> = ({ offer, price, cta, onChoose }) => (
   <div className={`relative bg-white rounded-xl p-6 flex flex-col gap-4 ${offer.featured ? 'border-2 border-blue-600 shadow-lg' : 'border border-slate-200'}`}>
     {offer.featured && (
-      <span className="absolute -top-3 left-6 px-2.5 py-1 rounded-md bg-blue-600 text-white font-body text-[11px] font-bold uppercase tracking-wider">Most chosen</span>
+      <span className="absolute -top-3 left-6 px-2.5 py-1 rounded-md bg-blue-600 text-white font-body text-[11px] font-bold uppercase tracking-wider">Recommended</span>
     )}
     <div>
       <h3 className="font-display font-bold text-xl text-slate-900">{offer.name}</h3>

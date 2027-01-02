@@ -4,10 +4,10 @@ import { SERVICES, PORTFOLIO } from '../data/mockData';
 import { projectSlug } from './ImpactView';
 import { useDialogFocus } from '../lib/useDialogFocus';
 import { MeridianLogo } from './MeridianLogo';
-import { submitAppointment, newAppointmentId, NOT_DISCUSSED } from '../lib/leads';
+import { submitAppointment, newAppointmentId, forgetAppointment, contactProblem, REFUSED_MESSAGE, NOT_DISCUSSED } from '../lib/leads';
 import { trackGoal } from '../lib/analytics';
 import { SpamTrap, caughtBySpamTrap } from './SpamTrap';
-import { nextBusinessDay, slotLabel, todayISO, TIME_SLOTS } from '../lib/dates';
+import { firstBookableDay, longDate, nextBusinessDay, slotLabel, todayISO, TIME_SLOTS } from '../lib/dates';
 
 interface ModalsProps {
   isConsultationOpen: boolean;
@@ -62,6 +62,9 @@ export const Modals: React.FC<ModalsProps> = ({
   const [sending, setSending] = useState(false);
   const sendingRef = useRef(false); // state alone misses clicks landing in the same tick
   const [delivered, setDelivered] = useState(true);
+  const [reference, setReference] = useState('');
+  // A detail the visitor can correct. The form stays as they filled it.
+  const [formError, setFormError] = useState<string | null>(null);
 
   // Search state
   const [searchQuery, setSearchQuery] = useState('');
@@ -69,9 +72,7 @@ export const Modals: React.FC<ModalsProps> = ({
   // Closing always leaves the quick-book ready for a fresh booking. Before, a failed send kept the
   // confirmation up, so reopening "Book Appointment" showed the last person's "Scheduled!" screen
   // and no form until the page was reloaded.
-  const closeTimer = useRef<number | undefined>(undefined);
   const resetBooking = () => {
-    window.clearTimeout(closeTimer.current);
     setIsSubmitted(false);
     setModalName('');
     setModalEmail('');
@@ -79,10 +80,9 @@ export const Modals: React.FC<ModalsProps> = ({
   };
   const closeConsultation = () => {
     if (isSubmitted) resetBooking();
-    else window.clearTimeout(closeTimer.current);
+    setFormError(null);
     onCloseConsultation();
   };
-  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
   // Escape closes whichever of these three is open, like the concept panel
   // and the lightbox. Without it a keyboard user had no way out but Tab to
@@ -102,15 +102,18 @@ export const Modals: React.FC<ModalsProps> = ({
   const handleModalBookSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (sendingRef.current) return;
+    const problem = contactProblem(modalName, modalEmail);
+    setFormError(problem);
+    if (problem) return;
     sendingRef.current = true;
     setSending(true);
     const serviceObj = SERVICES.find(s => s.id === modalService) || SERVICES[0];
 
     const newApt: Appointment = {
       id: newAppointmentId(),
-      clientName: modalName,
-      clientEmail: modalEmail,
-      clientPhone: modalPhone,
+      clientName: modalName.trim(),
+      clientEmail: modalEmail.trim(),
+      clientPhone: modalPhone.trim(),
       serviceType: modalService,
       serviceTitle: serviceObj.title,
       preferredDate: modalDate,
@@ -124,9 +127,15 @@ export const Modals: React.FC<ModalsProps> = ({
     // Single submission seam — persists locally and delivers to the backend when connected.
     // A spam bot gets the confirmation and nothing is sent or saved.
     const spam = caughtBySpamTrap(e.currentTarget as HTMLFormElement);
-    const result = spam ? { delivered: true } : await submitAppointment(newApt);
+    const result: { delivered: boolean; refused?: 400 | 429 } = spam ? { delivered: true } : await submitAppointment(newApt);
     sendingRef.current = false;
     setSending(false);
+    if (result.refused) {
+      forgetAppointment(newApt.id);
+      setFormError(REFUSED_MESSAGE[result.refused]);
+      return;
+    }
+    setReference(newApt.id);
     setDelivered(result.delivered);
     if (!spam) trackGoal('call_request', { service: modalService, delivered: result.delivered, form: 'quick' });
 
@@ -134,13 +143,9 @@ export const Modals: React.FC<ModalsProps> = ({
       onAppointmentCreated(newApt);
     }
 
+    // Stays up until they close it: it used to vanish after two seconds, before
+    // anyone could read the time they picked or the reference.
     setIsSubmitted(true);
-    // A failed send stays on screen: the visitor needs to read the fallback.
-    if (!result.delivered) return;
-    closeTimer.current = window.setTimeout(() => {
-      resetBooking();
-      onCloseConsultation();
-    }, 2000);
   };
 
   return (
@@ -148,7 +153,7 @@ export const Modals: React.FC<ModalsProps> = ({
       {/* 1. Quick Book Appointment Modal */}
       {isConsultationOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn" onClick={closeConsultation}>
-          <div ref={bookRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Book an appointment" onClick={(e) => e.stopPropagation()} className="bg-white rounded-2xl max-w-lg w-full p-6 md:p-8 relative border border-slate-200 shadow-2xl">
+          <div ref={bookRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Book an appointment" onClick={(e) => e.stopPropagation()} className="bg-white rounded-2xl max-w-lg w-full max-h-full overflow-y-auto overscroll-contain p-6 md:p-8 relative border border-slate-200 shadow-2xl">
             <button
               onClick={closeConsultation}
               aria-label="Close dialog"
@@ -167,9 +172,9 @@ export const Modals: React.FC<ModalsProps> = ({
                 </h3>
                 <p className="font-body text-xs text-slate-600 max-w-sm mx-auto">
                   {delivered ? (
-                    <>Thank you, <strong className="text-slate-900">{modalName}</strong>. Your request for {modalDate} ({slotLabel(modalTime)}) is in My Appointments. We'll reply within one business day to confirm it.</>
+                    <>Thank you, <strong className="text-slate-900">{modalName}</strong>. Your request for {longDate(modalDate)}, {slotLabel(modalTime)}, is in My Appointments. We'll reply within one business day to confirm it.</>
                   ) : (
-                    <>Thank you, <strong className="text-slate-900">{modalName}</strong>. Your request for {modalDate} ({slotLabel(modalTime)}) is saved here, but it has not reached the studio yet.</>
+                    <>Thank you, <strong className="text-slate-900">{modalName}</strong>. Your request for {longDate(modalDate)}, {slotLabel(modalTime)}, is saved here, but it has not reached the studio yet.</>
                   )}
                 </p>
                 {!delivered && (
@@ -178,6 +183,14 @@ export const Modals: React.FC<ModalsProps> = ({
                     hear back within one business day, email <a className="underline font-semibold" href="mailto:otis@meridianinterface.com">otis@meridianinterface.com</a> and it will not be lost.
                   </p>
                 )}
+                <p className="font-body text-xs text-slate-500">Reference <span className="font-mono font-bold text-slate-900">{reference}</span></p>
+                <button
+                  type="button"
+                  onClick={closeConsultation}
+                  className="w-full max-w-sm mx-auto block bg-[#0f172a] text-white py-3.5 font-body font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-slate-800 transition-all"
+                >
+                  Done
+                </button>
               </div>
             ) : (
               <div>
@@ -218,7 +231,7 @@ export const Modals: React.FC<ModalsProps> = ({
                         required
                         aria-label="Preferred date"
                         value={modalDate}
-                        min={todayISO()}
+                        min={firstBookableDay()}
                         onChange={(e) => setModalDate(e.target.value)}
                         className="w-full border border-slate-200 bg-slate-50 rounded-lg p-2 text-xs font-semibold text-slate-800 outline-none"
                       />
@@ -286,6 +299,10 @@ export const Modals: React.FC<ModalsProps> = ({
                     </div>
                   </div>
 
+                  {formError && (
+                    <p role="alert" className="font-body text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-lg p-2.5">{formError}</p>
+                  )}
+
                   <button
                     type="submit"
                     disabled={sending}
@@ -320,8 +337,8 @@ export const Modals: React.FC<ModalsProps> = ({
               </button>
             </div>
 
-            <div className="mt-4 max-h-80 overflow-y-auto space-y-2">
-              <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+            <div className="mt-4 max-h-[min(20rem,calc(100dvh-10rem))] md:max-h-[min(20rem,calc(100dvh-13rem))] overflow-y-auto overscroll-contain space-y-2">
+              <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
                 {searchQuery ? `Results for "${searchQuery}"` : 'Jump to'}
               </div>
               {(() => {
@@ -371,7 +388,7 @@ export const Modals: React.FC<ModalsProps> = ({
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[9px] font-extrabold uppercase tracking-widest px-1.5 py-0.5 bg-slate-100 text-slate-700 rounded">
+                        <span className="text-[11px] font-extrabold uppercase tracking-widest px-1.5 py-0.5 bg-slate-100 text-slate-700 rounded">
                           {item.category}
                         </span>
                         <p className="font-body font-bold text-xs text-slate-900">{item.title}</p>
@@ -392,7 +409,7 @@ export const Modals: React.FC<ModalsProps> = ({
       {/* 3. Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-[100] flex bg-black/60 backdrop-blur-sm animate-fadeIn" onClick={onCloseMobileMenu}>
-          <div ref={menuRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Navigation menu" onClick={(e) => e.stopPropagation()} className="bg-white w-4/5 max-w-sm h-full p-6 flex flex-col justify-between shadow-2xl relative">
+          <div ref={menuRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Navigation menu" onClick={(e) => e.stopPropagation()} className="bg-white w-4/5 max-w-sm h-full overflow-y-auto overscroll-contain p-6 flex flex-col justify-between shadow-2xl relative">
             <div>
               <div className="flex items-center justify-between pb-6 border-b border-slate-200 mb-6">
                 <div>

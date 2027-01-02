@@ -1,3 +1,4 @@
+import { daysFromToday, todayISO } from '../lib/dates';
 import { ServiceDetail, PortfolioItem, Appointment, Testimonial } from '../types';
 
 /*
@@ -464,12 +465,12 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     companyName: 'Hayes Media Group',
     serviceType: 'web_design',
     serviceTitle: 'Custom Web Design & Development',
-    preferredDate: '2026-08-04',
+    preferredDate: daysFromToday(3),
     preferredTimeSlot: '10:00 AM - 11:00 AM CT',
     budgetRange: 'Not discussed',
     notes: 'Looking to redesign our corporate agency website with modern interactive motion and client intake portal.',
     status: 'Confirmed',
-    createdAt: '2026-07-28'
+    createdAt: todayISO()
   },
   {
     id: 'APT-1083',
@@ -479,12 +480,12 @@ export const INITIAL_APPOINTMENTS: Appointment[] = [
     companyName: 'Nexus Tech',
     serviceType: 'app_design',
     serviceTitle: 'Mobile App Design & Development',
-    preferredDate: '2026-08-06',
+    preferredDate: daysFromToday(5),
     preferredTimeSlot: '02:00 PM - 03:00 PM CT',
     budgetRange: 'Not discussed',
     notes: 'Need iOS and Android UI/UX wireframes for our fintech SaaS product launch.',
     status: 'Scheduled',
-    createdAt: '2026-07-30'
+    createdAt: todayISO()
   }
 ];
 

@@ -251,7 +251,7 @@ export const SecurityPanel: React.FC = () => {
           />
           <AgentRow
             name="Audit agent"
-            every="Every morning at 8:05"
+            every="Every morning, 7:05 in winter and 8:05 in summer"
             does="Checks the locks are still on: every table protected, nothing open to the public, last night's backup taken, two-step sign-in on."
             run={status.agents?.audit}
             staleAfterMin={26 * 60}

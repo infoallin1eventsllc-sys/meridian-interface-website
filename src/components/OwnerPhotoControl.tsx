@@ -9,7 +9,6 @@ import {
   fileToBase64,
 } from '../lib/imageStore';
 import { publishImageUrl, publishImageFile } from '../lib/ownerStore';
-import { OwnerCardWallpaper } from './OwnerCardWallpaper';
 
 interface ManagedImage {
   id: string;
@@ -35,6 +34,13 @@ const ImageCard: React.FC<{ img: ManagedImage; isCustom: boolean }> = ({ img, is
   // which is how "the live site now shows it" came to be printed under an image
   // no visitor could see.
   const applyUrl = async (value: string) => {
+    // The site's security policy shows pictures from this site and the studio's
+    // own storage only. A link to anywhere else would publish an empty frame.
+    const allowed = /^\/(?!\/)|^https:\/\/(www\.)?meridianinterface\.com\/|^https:\/\/glzodwhyavexpuusbqjy\.supabase\.co\//;
+    if (!allowed.test(value.trim())) {
+      setMsg({ type: 'err', text: 'Visitors would not see a picture linked from another site. Save it, then use "Upload file".' });
+      return;
+    }
     setBusy(true);
     setMsg(null);
     try {
@@ -182,7 +188,6 @@ export const OwnerPhotoControl: React.FC = () => {
 
   return (
     <section className="space-y-6">
-      <OwnerCardWallpaper />
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-5">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-blue-600">
@@ -191,8 +196,7 @@ export const OwnerPhotoControl: React.FC = () => {
           </div>
           <h2 className="font-display font-bold text-2xl text-slate-900">Manage site images</h2>
           <p className="font-body text-sm text-slate-500 leading-relaxed max-w-2xl">
-            Update the homepage hero and every portfolio image by pasting an image URL or uploading a
-            file (up to 8&nbsp;MB). Changes are published to the live site for every visitor, on every
+            Change any picture on the Work page by uploading a file (up to 8&nbsp;MB). Changes are published to the live site for every visitor, on every
             device — not just this browser.
           </p>
         </div>

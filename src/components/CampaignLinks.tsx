@@ -15,7 +15,7 @@ import { ATTRIBUTABLE_CHANNELS, currentAttribution } from '../lib/attribution';
  * copy, go.
  */
 
-const SITE = 'https://meridian-interface-website.vercel.app';
+const SITE = 'https://meridianinterface.com';
 
 async function copy(text: string): Promise<boolean> {
   try {
@@ -73,7 +73,9 @@ export const CampaignLinks: React.FC = () => {
   const [landing, setLanding] = useState('/');
 
   const link = useMemo(() => {
-    const url = new URL(landing || '/', SITE);
+    let url: URL;
+    // Half-typed addresses ("https://") are not valid yet, and threw here on every keystroke.
+    try { url = new URL(landing.trim() || '/', SITE); } catch { url = new URL('/', SITE); }
     url.searchParams.set('utm_source', channel);
     url.searchParams.set('utm_medium', 'social');
     if (campaign.trim()) {

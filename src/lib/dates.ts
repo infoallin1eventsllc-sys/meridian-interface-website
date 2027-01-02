@@ -10,8 +10,16 @@ export function localISODate(d: Date): string {
   return `${d.getFullYear()}-${mm}-${dd}`;
 }
 
-/** Today, for an input's `min` so a past day cannot be picked. */
+/** Today, e.g. the date a request was made. */
 export const todayISO = () => localISODate(new Date());
+
+/** What a person reads for a YYYY-MM-DD date: "Tuesday, January 5, 2027". */
+export function longDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return iso;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
+    .toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+}
 
 /** Today plus `days`, e.g. an invoice due date. */
 export function daysFromToday(days: number): string {
@@ -19,6 +27,9 @@ export function daysFromToday(days: number): string {
   d.setDate(d.getDate() + days);
   return localISODate(d);
 }
+
+/** Tomorrow: the earliest day a call can be booked, since today's times may already have passed. */
+export const firstBookableDay = () => daysFromToday(1);
 
 /** The first weekday after today: the default for a booking request. */
 export function nextBusinessDay(): string {

@@ -61,17 +61,17 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     category: 'Websites',
     matches: ['single-page', 'landing page site', 'landing page'],
     summary:
-      'One page, designed around a single job: turning the people who land on it into enquiries.',
+      'One page, designed around a single job: turning the people who land on it into inquiries.',
     short:
-      'This is a single web page built to do one thing — get visitors to contact you. It includes the design, the writing layout, an enquiry form that emails you straight away, and the setup that lets Google list it. It is the right choice when you need one strong page rather than a whole site.',
+      'This is a single web page built to do one thing: get visitors to contact you. It includes the design, the writing layout, an inquiry form that emails you straight away, and the setup that lets Google list it. It is the right choice when you need one strong page rather than a whole site.',
     included: [
       {
         what: 'One page, designed from scratch around your offer',
         why:
-          'Not a template with your logo dropped in. The order of the page, what a visitor reads first, and where the enquiry form sits are all decided around what you are selling.',
+          'Not a template with your logo dropped in. The order of the page, what a visitor reads first, and where the inquiry form sits are all decided around what you are selling.',
       },
       {
-        what: 'An enquiry form that emails you the moment someone fills it in',
+        what: 'An inquiry form that emails you the moment someone fills it in',
         why:
           'You hear about a lead in seconds rather than finding it later. Every message is also saved, so nothing is lost if an email goes astray.',
       },
@@ -83,7 +83,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       {
         what: 'Set up so Google can find and list it',
         why:
-          'Page titles, descriptions, image labels and the technical file Google looks for. This is what makes the page findable at all — it is the groundwork, not an ongoing SEO campaign.',
+          'Page titles, descriptions, image labels and the technical file Google looks for. This is what makes the page findable at all: it is the groundwork, not an ongoing SEO campaign.',
       },
       {
         what: 'Loading speed tuned before launch',
@@ -92,9 +92,9 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       },
     ],
     outcome:
-      'You get one page you can send people to — from an advert, a card, a social profile, or a conversation — that is built to turn attention into enquiries rather than just describe the business.',
+      'You get one page you can send people to, from an ad, a card, a social profile, or a conversation, that is built to turn attention into inquiries rather than just describe the business.',
     excluded: [
-      'Additional pages — each one is quoted separately',
+      'Additional pages: each one is quoted separately',
       'Writing the words on the page (we lay out and design what you supply; copywriting can be quoted)',
       'Photography or paid stock images',
       'Advertising spend, or running the ad campaigns that send traffic here',
@@ -107,7 +107,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       'The text you want on the page, or a clear brief for us to work from',
       'Your logo files, if you already have them',
       'Any photographs you want used',
-      'The email address enquiries should go to',
+      'The email address inquiries should go to',
     ],
   },
   {
@@ -118,7 +118,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     summary:
       'A full small-business website of up to seven pages, each one designed around what that page has to do.',
     short:
-      'This is a complete website of up to seven pages — typically home, services, about, and contact, plus whatever else your business needs. Each page is designed for its own job rather than filled with the same layout. You can edit your own text and images afterwards without calling us.',
+      'This is a complete website of up to seven pages: typically home, services, about, and contact, plus whatever else your business needs. Each page is designed for its own job rather than filled with the same layout. You can edit your own text and images afterwards without calling us.',
     included: [
       {
         what: 'Up to seven pages, each designed for its purpose',
@@ -131,9 +131,9 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
           'The most common reason a visitor leaves without enquiring is that they could not tell what you actually do or what it costs.',
       },
       {
-        what: 'An enquiry form that reaches you instantly, with every message stored',
+        what: 'An inquiry form that reaches you instantly, with every message stored',
         why:
-          'You have a record of every enquiry in one place rather than scattered across an inbox.',
+          'You have a record of every inquiry in one place rather than scattered across an inbox.',
       },
       {
         what: 'You can change your own text and images afterwards',
@@ -152,9 +152,9 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       },
     ],
     outcome:
-      'You get a website that carries the whole business rather than a single message — somewhere a customer can arrive knowing nothing, understand what you do, see that you are credible, and get in touch.',
+      'You get a website that carries the whole business rather than a single message: somewhere a customer can arrive knowing nothing, understand what you do, see that you are credible, and get in touch.',
     excluded: [
-      'Pages beyond the seventh — either the eight to twelve page tier, or charged per page',
+      'Pages beyond the seventh: either the eight to twelve page tier, or charged per page',
       'Online payments or a shop, which is a different build',
       'A customer login area or booking system (see the web app tier)',
       'Copywriting, photography, and paid stock images',
@@ -165,7 +165,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       'Typically 4 to 6 weeks from the day we have your content and images.',
     needFromYou: [
       'The text for each page, or a brief for us to work from',
-      'Your logo and any brand colours already in use',
+      'Your logo and any brand colors already in use',
       'Photographs of your work, premises, or team',
       'A decision on which pages you want, which we will talk through first',
     ],
@@ -201,7 +201,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
         why: 'More pages means more room to explain, and more room to lose someone. Each service gets the space to make its own case.',
       },
       {
-        what: 'An enquiry form that reaches you instantly, with every message stored',
+        what: 'An inquiry form that reaches you instantly, with every message stored',
         why: 'Nothing sits in a form waiting to be noticed, and nothing is lost if an email goes astray.',
       },
       {
@@ -227,7 +227,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     needFromYou: [
       'The list of pages you want, or the services and locations they should cover',
       'Your wording for each page, or a decision to have it written (quoted separately)',
-      'Your logo and brand colours, or the go-ahead to design them',
+      'Your logo and brand colors, or the go-ahead to design them',
       'Photographs, or a decision to license stock (quoted separately)',
     ],
   },
@@ -285,7 +285,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       'operations hub',
     ],
     summary:
-      'Software built around how your business actually runs — with accounts, a dashboard, and connections to the tools you already use.',
+      'Software built around how your business actually runs, with accounts, a dashboard, and connections to the tools you already use.',
     short:
       'This is not a website; it is an application. It has secure sign-in so each customer sees only their own information, a dashboard showing the numbers you check daily, and connections to the systems you already use so information moves between them automatically. It is built around your process rather than bending your process to fit a template.',
     included: [
@@ -321,13 +321,13 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       },
     ],
     outcome:
-      'You stop paying people to do work software should do, and you own the system rather than renting it — no per-user monthly fee that grows every time you hire.',
+      'You stop paying people to do work software should do, and you own the system rather than renting it: no per-user monthly fee that grows every time you hire.',
     excluded: [
-      'Third-party service fees — payment processing, SMS, email delivery, hosting',
+      'Third-party service fees: payment processing, SMS, email delivery, hosting',
       'Native iPhone or Android apps submitted to the app stores, which is a separate build',
       'Migrating data out of an existing system, quoted once we have seen it',
       'Ongoing hosting, monitoring and maintenance after launch',
-      'Feature work beyond what is agreed at the start — added by written change order so the price never moves without your say-so',
+      'Feature work beyond what is agreed at the start: added by written change order so the price never moves without your say-so',
     ],
     timeline:
       'Typically 10 to 16 weeks, depending on how many systems it has to connect to. We agree the stages up front and you see working software at each one.',
@@ -335,7 +335,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       'Time from someone who knows how the work is really done day to day',
       'Access to the systems it needs to connect to',
       'Decisions at each stage, so the build does not stall waiting on an answer',
-      'A named person who can sign off — the fastest projects have exactly one',
+      'A named person who can sign off: the fastest projects have exactly one',
     ],
   },
 
@@ -346,9 +346,9 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     category: 'Websites',
     matches: ['online store', 'storefront', 'e-commerce', 'ecommerce', 'web shop'],
     summary:
-      'A shop that sells for you around the clock: your products, photographed and organised, with a cart and checkout built to turn browsers into paying customers.',
+      'A shop that sells for you around the clock: your products, photographed and organized, with a cart and checkout built to turn browsers into paying customers.',
     short:
-      'This is an online store built around your products. Customers can browse your collections, pick a colour and size, add to a cart that remembers what they chose, and pay in a few steps. You can add products, change prices and see orders yourself, without calling us.',
+      'This is an online store built around your products. Customers can browse your collections, pick a color and size, add to a cart that remembers what they chose, and pay in a few steps. You can add products, change prices and see orders yourself, without calling us.',
     included: [
       {
         what: 'A storefront designed around your brand and your best sellers',
@@ -356,7 +356,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
           'The first screen shows what you most want to sell, so visitors see your strongest products before anything else.',
       },
       {
-        what: 'Product pages with photos, colours, sizes and stock',
+        what: 'Product pages with photos, colors, sizes and stock',
         why:
           'Customers get the answers they need to buy without having to message you first.',
       },
@@ -391,15 +391,15 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     excluded: [
       'Payment processing fees charged by the payment provider on each sale',
       'Product photography, unless it is added as a separate line',
-      'Entering a large product catalogue, quoted once we know how many products there are',
+      'Entering a large product catalog, quoted once we know how many products there are',
       'Shipping, tax and warehouse integrations beyond the standard ones, quoted once we have seen them',
       'Ongoing hosting, support and changes after launch',
-      'Feature work beyond what is agreed at the start — added by written change order so the price never moves without your say-so',
+      'Feature work beyond what is agreed at the start: added by written change order so the price never moves without your say-so',
     ],
     timeline:
       'Typically 4 to 8 weeks, depending on how many products and how many payment and shipping options it needs. You see it working before launch.',
     needFromYou: [
-      'Your products: names, descriptions, prices, sizes and colours',
+      'Your products: names, descriptions, prices, sizes and colors',
       'Product photos, or a decision to have them taken',
       'Your shipping and returns rules',
       'An account with the payment provider, which we help you set up',
@@ -416,7 +416,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     category: 'Software',
     matches: ['agent crm dashboard', 'agent crm', 'agent dashboard'],
     summary:
-      'A CRM where AI helpers do the busywork — scoring the pipeline, researching accounts and drafting follow-ups — and a person on your team approves every change before it happens.',
+      'A CRM where AI helpers do the busywork, scoring the pipeline, researching accounts and drafting follow-ups, and a person on your team approves every change before it happens.',
     short:
       'This is a CRM for your team with AI helpers built in. They keep the pipeline scored, flag what needs attention and draft follow-ups, meetings and tasks, but nothing changes and no email is sent until someone on your team clicks Apply. It is set up in your branding, around how your business sells.',
     included: [
@@ -436,7 +436,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
           'The repetitive work gets done every day without anyone having to remember it, and your team spends its time on the conversations that close.',
       },
       {
-        what: 'A person approves every change — nothing is sent automatically',
+        what: 'A person approves every change: nothing is sent automatically',
         why:
           'The helpers suggest; your team decides. Every suggestion says exactly what will happen before anyone clicks, so nothing goes to a client that you did not see first.',
       },
@@ -464,16 +464,16 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       'Moving your records out of an existing CRM, quoted once we have seen the data',
       'Company sign-in (single sign-on) and security paperwork, which are part of the Enterprise level',
       'Ongoing hosting, support and changes after launch, which are covered by the monthly care plan',
-      'Feature work beyond what is agreed at the start — added by written change order so the price never moves without your say-so',
+      'Feature work beyond what is agreed at the start: added by written change order so the price never moves without your say-so',
     ],
     timeline:
       'Typically 3 to 5 weeks for a ready-made layout set up in your branding, and 6 to 10 weeks when it is fitted to your process and connected to your email and calendar. You see it working at each stage.',
     needFromYou: [
-      'Your logo, colours and the name the team will see',
-      'How a deal moves today, from first contact to paid — the stages, and who does what',
+      'Your logo, colors and the name the team will see',
+      'How a deal moves today, from first contact to paid: the stages, and who does what',
       'Your services, prices and tone of voice for the playbook',
       'A list of who needs a login, and what each person should be able to change',
-      'A named person who can sign off — the fastest projects have exactly one',
+      'A named person who can sign off: the fastest projects have exactly one',
     ],
   },
   {
@@ -530,12 +530,12 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     outcome:
       'Your firm runs on one dependable hiring record that its other systems trust, so candidates move faster and nothing is lost between tools.',
     excluded: [
-      'Third-party service fees — hosting, email delivery, job board postings',
+      'Third-party service fees: hosting, email delivery, job board postings',
       'Moving candidates out of an existing applicant tracking system, quoted once we have seen the data',
       'Optional parts not listed on the invoice, such as the careers page or interview scheduling, each quoted separately',
       'Company sign-in (single sign-on) and compliance paperwork, which are part of the Enterprise level',
       'Ongoing hosting, monitoring and changes after launch, which are covered by the monthly care plan',
-      'Feature work beyond what is agreed at the start — added by written change order so the price never moves without your say-so',
+      'Feature work beyond what is agreed at the start: added by written change order so the price never moves without your say-so',
     ],
     timeline:
       'Typically 3 to 5 weeks to connect it to the tools you already use, and 8 to 14 weeks for the full hiring system. You see it working at each stage.',
@@ -543,7 +543,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       'The stages your candidates move through today, and who can move them',
       'A list of the systems it has to talk to, and access to test them',
       'Your rules for keeping and deleting candidate data',
-      'A named person who can sign off — the fastest projects have exactly one',
+      'A named person who can sign off: the fastest projects have exactly one',
     ],
   },
 
@@ -556,12 +556,12 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     summary:
       'An original logo drawn for you, in every version and file format you will need.',
     short:
-      'An original logo, drawn from scratch rather than adapted from a template, plus a simpler second version for small spaces and a matching icon set. You get the original design files, which means it stays perfectly sharp at any size — from a business card to a vehicle wrap.',
+      'An original logo, drawn from scratch rather than adapted from a template, plus a simpler second version for small spaces and a matching icon set. You get the original design files, which means it stays perfectly sharp at any size, from a business card to a vehicle wrap.',
     included: [
       {
         what: 'A main logo, drawn for you from scratch',
         why:
-          'Not chosen from a library. That matters legally as well as visually — a template mark can be sold to a hundred other businesses, and cannot be reliably trademarked.',
+          'Not chosen from a library. That matters legally as well as visually: a template mark can be sold to a hundred other businesses, and cannot be reliably trademarked.',
       },
       {
         what: 'A second, simpler version for small spaces',
@@ -590,15 +590,15 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       'Brand strategy and positioning work (that is the Full Brand Identity tier)',
       'A written brand guidelines document',
       'Ready-made social media graphics and templates',
-      'Trademark searching or registration — we will happily work alongside your attorney',
+      'Trademark searching or registration: we will happily work alongside your attorney',
       'Printing, signage, or merchandise production',
     ],
     timeline: 'Typically 2 to 3 weeks, including revision rounds.',
     needFromYou: [
       'What the business does and who it is for',
       'Any logos you like or dislike, which is often more useful than a description',
-      'Colours you must use or must avoid',
-      'Where it will appear most — a shopfront and a mobile app pull in different directions',
+      'Colors you must use or must avoid',
+      'Where it will appear most: a storefront and a mobile app pull in different directions',
     ],
   },
   {
@@ -609,7 +609,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     summary:
       'The positioning work first, then a complete logo system, social graphics, and a written guide anyone you hire later can follow.',
     short:
-      'This starts before the drawing does — we work out what your brand should stand for and who it is talking to, then design from that. You get a complete logo system, your colours and fonts chosen and documented, ready-made social graphics, and a written guide so everything stays consistent no matter who works on it next.',
+      'This starts before the drawing does: we work out what your brand should stand for and who it is talking to, then design from that. You get a complete logo system, your colors and fonts chosen and documented, ready-made social graphics, and a written guide so everything stays consistent no matter who works on it next.',
     included: [
       {
         what: 'Positioning work before anything is drawn',
@@ -619,12 +619,12 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       {
         what: 'A complete logo system',
         why:
-          'Main mark, alternates, and small-space versions — so there is a correct version for every place it has to go, rather than one file being stretched to fit.',
+          'Main mark, alternates, and small-space versions, so there is a correct version for every place it has to go, rather than one file being stretched to fit.',
       },
       {
-        what: 'Your colours and fonts chosen and documented',
+        what: 'Your colors and fonts chosen and documented',
         why:
-          'Written down with exact values, so a printer, a sign maker and your website all produce the same colour rather than three near-misses.',
+          'Written down with exact values, so a printer, a sign maker and your website all produce the same color rather than three near-misses.',
       },
       {
         what: 'Ready-made graphics for your social profiles and posts',
@@ -640,7 +640,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     outcome:
       'Your business looks like one company across every place a customer meets it, and stays that way after you hand it to someone else.',
     excluded: [
-      'A website — quoted separately, or bundled in the Growth Package',
+      'A website: quoted separately, or bundled in the Growth Package',
       'Trademark searching or registration',
       'Printing, signage, packaging or merchandise production',
       'Photography and video',
@@ -651,7 +651,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     needFromYou: [
       'A conversation at the start about where the business is going',
       'Access to whoever makes the final decision, early rather than at the end',
-      'Anything already in use — old logos, colours, printed material',
+      'Anything already in use: old logos, colors, printed material',
       'Honest input on what has not worked before',
     ],
   },
@@ -665,7 +665,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     summary:
       'Logo and website together, for a new business that needs to look established from day one.',
     short:
-      'Logo and website together at a lower combined price than buying them separately. You get an original logo with matching fonts, a three to five page website built to bring in enquiries, and a contact form that emails you immediately. It is the fastest route from nothing to looking like a real, established business.',
+      'Logo and website together at a lower combined price than buying them separately. You get an original logo with matching fonts, a three to five page website built to bring in inquiries, and a contact form that emails you immediately. It is the fastest route from nothing to looking like a real, established business.',
     included: [
       {
         what: 'An original logo, drawn for you, and the fonts that go with it',
@@ -673,14 +673,14 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
           'Designed together with the site rather than bolted on, so the whole thing looks deliberate.',
       },
       {
-        what: 'A three to five page website built to bring in enquiries',
+        what: 'A three to five page website built to bring in inquiries',
         why:
           'Enough room to explain what you do and prove you can do it, without the cost of a full site before you need one.',
       },
       {
         what: 'Correct on phones, and set up so Google can list it',
         why:
-          'The two things most new sites get wrong, and the two that cost the most enquiries.',
+          'The two things most new sites get wrong, and the two that cost the most inquiries.',
       },
       {
         what: 'A contact form that emails you the moment someone gets in touch',
@@ -711,9 +711,9 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     category: 'Packages',
     matches: ['growth / professional', 'growth package', 'professional package'],
     summary:
-      'A full brand kit plus a larger site with working tools built in — for a business the simple site has outgrown.',
+      'A full brand kit plus a larger site with working tools built in, for a business the simple site has outgrown.',
     short:
-      'For a business that has outgrown a basic site and needs the website to do actual work. You get a complete brand kit, a site of up to seven pages designed from scratch, and working tools built in — a price calculator, online booking, and a client login area — plus your domain connected and us on hand through launch. If you need more pages than that, the larger site tier covers eight to twelve.',
+      'For a business that has outgrown a basic site and needs the website to do actual work. You get a complete brand kit, a site of up to seven pages designed from scratch, and working tools built in (a price calculator, online booking and a client login area), plus your domain connected and us on hand through launch. If you need more pages than that, the larger site tier covers eight to twelve.',
     included: [
       {
         what: 'A complete brand kit',
@@ -737,7 +737,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       },
     ],
     outcome:
-      'The website stops being a brochure and starts taking work off your desk — quoting, booking and answering the same questions, without you in the loop.',
+      'The website stops being a brochure and starts taking work off your desk: quoting, booking and answering the same questions, without you in the loop.',
     excluded: [
       'Payment processing fees and third-party service subscriptions',
       'A native iPhone or Android app',
@@ -750,7 +750,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       'A clear picture of the process the tools should follow',
       'Text and images for the pages',
       'Access to any systems it should connect to',
-      'Timely decisions — this is the tier where waiting on sign-off costs the most time',
+      'Timely decisions: this is the tier where waiting on sign-off costs the most time',
     ],
   },
   {
@@ -761,7 +761,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     summary:
       'A complete custom platform or mobile app, built end to end, for software the business depends on.',
     short:
-      'For software your business genuinely depends on, where being down for a day is a real problem. A complete custom platform or mobile app built end to end, connected to your other systems, with dashboards showing what matters — built to handle growth and secured properly from the start.',
+      'For software your business genuinely depends on, where being down for a day is a real problem. A complete custom platform or mobile app built end to end, connected to your other systems, with dashboards showing what matters: built to handle growth and secured properly from the start.',
     included: [
       {
         what: 'A complete custom platform or mobile app, built end to end',
@@ -787,7 +787,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     outcome:
       'You own the system your business runs on. No per-user subscription that rises every time you hire, and no vendor deciding to discontinue the tool your operation depends on.',
     excluded: [
-      'Third-party service fees — hosting, payment processing, SMS, email delivery',
+      'Third-party service fees: hosting, payment processing, SMS, email delivery',
       'App store fees and developer account costs',
       'Migrating data out of existing systems, quoted once we have seen them',
       'Ongoing hosting, monitoring and support, quoted as a separate agreement',
@@ -805,7 +805,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
 
   {
     id: 'exp_tech_stack',
-    title: 'Business Tech Stack — Chosen & Connected',
+    title: 'Business Tech Stack, Chosen & Connected',
     category: 'Packages',
     matches: ['tech stack', 'business tech stack', 'systems & integration'],
     summary:
@@ -840,12 +840,12 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       },
     ],
     outcome:
-      'The same information stops being typed in three places, the things that used to get missed stop getting missed, and you own the setup rather than renting it — no per-user fee that climbs every time you hire.',
+      'The same information stops being typed in three places, the things that used to get missed stop getting missed, and you own the setup rather than renting it: no per-user fee that climbs every time you hire.',
     excluded: [
-      'The monthly subscription fees for the tools themselves — those stay yours, and we will tell you what they cost before you commit',
+      'The monthly subscription fees for the tools themselves: those stay yours, and we will tell you what they cost before you commit',
       'Migrating years of historical data out of an old system, quoted once we have seen it',
       'Ongoing administration of the tools after handover',
-      'Custom software where no existing tool fits — that is a web app build, quoted separately',
+      'Custom software where no existing tool fits: that is a web app build, quoted separately',
     ],
     timeline:
       'Typically 3 to 8 weeks depending on how many tools have to talk to each other. The mapping stage at the start is what keeps the rest short.',
@@ -869,7 +869,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       'This bundle brings everything together in one project: a complete brand identity, a custom website, the design of a mobile app, and a dashboard showing the numbers you run the business on. Because it is all made by one team at the same time, it looks and works as one brand, and it costs less than buying each part separately.',
     included: [
       {
-        what: 'A complete brand identity: logo, colours, fonts and a brand guide',
+        what: 'A complete brand identity: logo, colors, fonts and a brand guide',
         why:
           'Everything else in the bundle is built on it, so your website, app and dashboard all look like the same business.',
       },
@@ -898,10 +898,10 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       'Your business looks established and consistent everywhere a customer meets it, and you can see how it is doing at a glance.',
     excluded: [
       'Building the mobile app and submitting it to the app stores, which is a separate build',
-      'Third-party service fees — hosting, domain, email delivery, payment processing',
+      'Third-party service fees: hosting, domain, email delivery, payment processing',
       'Moving data out of existing systems into the dashboard, quoted once we have seen it',
       'Ongoing hosting, support and changes after launch',
-      'Feature work beyond what is agreed at the start — added by written change order so the price never moves without your say-so',
+      'Feature work beyond what is agreed at the start: added by written change order so the price never moves without your say-so',
     ],
     timeline:
       'Typically 8 to 12 weeks. The brand comes first, then the website, app design and dashboard are made alongside each other. You approve each stage before the next begins.',
@@ -909,7 +909,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       'An hour at the start to talk through your business, your customers and your competitors',
       'Anything you already have: a logo, photos, wording, a current site',
       'Access to the systems the dashboard will read from',
-      'A named person who can sign off — the fastest projects have exactly one',
+      'A named person who can sign off: the fastest projects have exactly one',
     ],
   },
 
@@ -952,7 +952,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     outcome:
       'You have a professional ad to put in front of customers this week, without filming anything yourself.',
     excluded: [
-      'Paying for the ads to be shown — platform ad spend is paid directly by you',
+      'Paying for the ads to be shown: platform ad spend is paid directly by you',
       'Running or managing your ad campaigns',
       'AI footage credits, which are billed separately at what they cost us',
       'Changes beyond the rounds included at your level, quoted per round',
@@ -961,7 +961,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     timeline:
       'Typically 3 to 7 working days from the time we have your logo, message and contact details, depending on the level.',
     needFromYou: [
-      'Your logo and brand colours',
+      'Your logo and brand colors',
       'The one thing the ad should say, and who it is for',
       'The contact details for the ending card',
       'Any photos or clips of your business you would like used',
@@ -1001,7 +1001,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     outcome:
       'Your social media keeps working for you every month without you having to make content yourself.',
     excluded: [
-      'Paying for the ads to be shown — platform ad spend is paid directly by you',
+      'Paying for the ads to be shown: platform ad spend is paid directly by you',
       'Posting the ads and replying to comments, unless added separately',
       'AI footage credits, which are billed separately at what they cost us',
       'Ads beyond the monthly number, quoted per ad',
@@ -1010,7 +1010,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       'Billed monthly. The first set is ready about a week after we agree the month\'s plan, then each month on a regular schedule.',
     needFromYou: [
       'What you want to promote each month, agreed at the start of the month',
-      'Your logo and brand colours',
+      'Your logo and brand colors',
       'Approval of each ad within a few days, so the schedule holds',
     ],
   },
@@ -1043,7 +1043,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     outcome:
       'Your new website launches with an ad that brings people to it.',
     excluded: [
-      'Paying for the ad to be shown — platform ad spend is paid directly by you',
+      'Paying for the ad to be shown: platform ad spend is paid directly by you',
       'New footage or a voiceover, which are part of the Premium Ad',
       'Changes to the website itself',
     ],
@@ -1096,7 +1096,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     summary:
       'Design and development time billed by the hour, for work after your project has launched.',
     short:
-      'Design and development time billed by the hour, for changes, new features, or advice after launch. Every hour is tracked and itemised, so you can see exactly what it went to. Use it when the work is too small or too open-ended to be worth quoting as a project.',
+      'Design and development time billed by the hour, for changes, new features, or advice after launch. Every hour is tracked and itemized, so you can see exactly what it went to. Use it when the work is too small or too open-ended to be worth quoting as a project.',
     included: [
       {
         what: 'Design and development time, billed by the hour',
@@ -1109,7 +1109,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
           'A new page, a form that needs another field, a question about whether something is possible.',
       },
       {
-        what: 'Tracked and itemised',
+        what: 'Tracked and itemized',
         why:
           'You see what each hour went to, and can stop at any point. Nothing accumulates out of sight.',
       },
@@ -1119,7 +1119,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     excluded: [
       'Emergency or out-of-hours response, unless separately agreed',
       'Third-party service fees incurred on your behalf',
-      'Large pieces of work — past roughly twenty hours, a fixed quote is usually cheaper for you and we will say so',
+      'Large pieces of work: past roughly twenty hours, a fixed quote is usually cheaper for you and we will say so',
     ],
     timeline:
       'Scheduled against current commitments. Small items usually within the week; tell us if something is urgent.',
@@ -1137,7 +1137,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     summary:
       'Scoped work or advice that does not fit a standard package, priced for what it actually involves.',
     short:
-      'This line covers work specific to your situation that does not fit a standard package — a review of what you already have, advice on a decision, or a piece of design scoped to your needs. The line above it on the invoice describes exactly what was agreed.',
+      'This line covers work specific to your situation that does not fit a standard package: a review of what you already have, advice on a decision, or a piece of design scoped to your needs. The line above it on the invoice describes exactly what was agreed.',
     included: [
       {
         what: 'Work scoped to your specific situation',
@@ -1153,7 +1153,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     outcome:
       'You pay for the work you need rather than a package built around someone else.',
     excluded: [
-      'Anything not named in the agreed description — additions are quoted before they start',
+      'Anything not named in the agreed description: additions are quoted before they start',
       'Third-party service fees incurred on your behalf',
     ],
     timeline: 'Agreed with you before the work begins.',
@@ -1226,14 +1226,14 @@ export function explainerAsEmail(e: ClientExplainer, priceOverride?: string): st
   lines.push('WHAT THIS DOES FOR YOU', '', e.outcome, '');
   lines.push('WHAT IS NOT INCLUDED IN THIS PRICE', '');
   for (const item of e.excluded) lines.push(`• ${item}`);
-  lines.push('', 'These can each be quoted separately — just ask.', '');
+  lines.push('', 'These can each be quoted separately. Just ask.', '');
   lines.push('HOW LONG IT TAKES', '', e.timeline, '');
   lines.push('WHAT WE NEED FROM YOU', '');
   for (const item of e.needFromYou) lines.push(`• ${item}`);
   lines.push(
     '',
     '—',
-    'Meridian Interface — Digital Design & Development Studio',
+    'Meridian Interface, Digital Design & Development Studio',
     'Meridianinterface@gmail.com • 281-882-9198 • meridianinterface.com',
   );
 
@@ -1243,5 +1243,5 @@ export function explainerAsEmail(e: ClientExplainer, priceOverride?: string): st
 /** The short answer, for a text message or a one-line reply. */
 export function explainerAsShort(e: ClientExplainer, priceOverride?: string): string {
   const price = priceOverride ?? e.price ?? '';
-  return `${e.title}${price ? ` — ${price}` : ''}\n\n${e.short}\n\nHappy to go through it in more detail if useful.`;
+  return `${e.title}${price ? `, ${price}` : ''}\n\n${e.short}\n\nHappy to go through it in more detail if useful.`;
 }

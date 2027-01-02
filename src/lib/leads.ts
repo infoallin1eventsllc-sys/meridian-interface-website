@@ -41,7 +41,29 @@ export interface SubmitResult {
   delivered: boolean;
   /** Populated when a configured backend endpoint was tried but failed. */
   error?: string;
+  /** The backend's answer when it refused the request: 400 is a detail to correct, 429 is too many in an hour. */
+  refused?: 400 | 429;
 }
+
+/**
+ * The same email rule the intake function applies. The browser's own check is
+ * looser ("sarah@gmail" passes it), and an address intake refuses used to show
+ * the visitor "we could not reach the studio" instead of "check your email".
+ */
+export const looksLikeEmail = (v: string) => /^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/.test(v.trim());
+
+/** What to tell the visitor before anything is sent, or null when the details are usable. */
+export function contactProblem(name: string, email: string): string | null {
+  if (!name.trim()) return 'Add your name so we know who to reply to.';
+  if (!looksLikeEmail(email)) return 'Check your email address. It should look like name@company.com.';
+  return null;
+}
+
+/** What to tell the visitor when intake refused the request. */
+export const REFUSED_MESSAGE: Record<400 | 429, string> = {
+  400: 'We could not send this. Check your email address and phone number, then try again, or call 281-882-9198.',
+  429: 'We have had several requests from your connection in the last hour. Please call 281-882-9198 or email otis@meridianinterface.com.',
+};
 
 /** Read the locally stored appointments (most-recent first). */
 export function getAppointments(): Appointment[] {
@@ -53,15 +75,26 @@ export function getAppointments(): Appointment[] {
   }
 }
 
-/** Persist an appointment to localStorage, newest first. */
-function saveAppointmentLocally(appointment: Appointment): void {
+function writeAppointments(list: Appointment[]): void {
   try {
-    const list = getAppointments();
-    list.unshift(appointment);
     localStorage.setItem(APPOINTMENTS_KEY, JSON.stringify(list));
   } catch (err) {
     console.error('Failed to persist appointment locally:', err);
   }
+}
+
+/** Persist an appointment to localStorage, newest first; one already there keeps its place. */
+function saveAppointmentLocally(appointment: Appointment): void {
+  const list = getAppointments();
+  const at = list.findIndex((a) => a.id === appointment.id);
+  if (at >= 0) list[at] = appointment;
+  else list.unshift(appointment);
+  writeAppointments(list);
+}
+
+/** Drop a request the studio refused: the form is still open and a corrected one is about to replace it. */
+export function forgetAppointment(id: string): void {
+  writeAppointments(getAppointments().filter((a) => a.id !== id));
 }
 
 /** Whether a backend endpoint is configured (i.e. the marketing stack is connected). */
@@ -74,7 +107,15 @@ export function hasBackend(): boolean {
  * offline / without a backend; additionally POSTs to the configured endpoint when present.
  */
 export async function submitAppointment(appointment: Appointment): Promise<SubmitResult> {
-  saveAppointmentLocally(appointment);
+  // Saved as not sent until the studio has it, so a closed tab or a dropped
+  // connection never shows "Scheduled" for a request nobody received.
+  saveAppointmentLocally({ ...appointment, notSent: true });
+  const result = await deliver(appointment);
+  if (result.delivered) saveAppointmentLocally({ ...appointment, notSent: undefined });
+  return result;
+}
+
+async function deliver({ notSent: _notSent, ...appointment }: Appointment): Promise<SubmitResult> {
 
   if (!hasBackend()) {
     return { appointment, delivered: false };
@@ -94,6 +135,7 @@ export async function submitAppointment(appointment: Appointment): Promise<Submi
   // Try twice: a booking is high-value, so a single transient network blip
   // shouldn't cost the studio the lead. (The local copy is the ultimate backstop.)
   let lastError = 'Network error';
+  let refused: SubmitResult['refused'];
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       // A hung intake function must not leave the button on "Sending…": after 10 s this attempt
@@ -106,13 +148,14 @@ export async function submitAppointment(appointment: Appointment): Promise<Submi
       });
       if (res.ok) return { appointment, delivered: true };
       lastError = `Endpoint responded ${res.status}`;
+      if (res.status === 400 || res.status === 429) refused = res.status;
       if (res.status < 500) break; // 4xx won't succeed on retry
     } catch (err) {
       lastError = err instanceof Error ? err.message : 'Network error';
     }
     if (attempt === 0) await new Promise((r) => setTimeout(r, 600));
   }
-  return { appointment, delivered: false, error: lastError };
+  return { appointment, delivered: false, error: lastError, ...(refused && { refused }) };
 }
 
 /**

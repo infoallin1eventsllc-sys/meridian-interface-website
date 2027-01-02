@@ -25,6 +25,7 @@ type State = 'working' | 'done' | 'failed';
 export const UnsubscribeView: React.FC = () => {
   const [state, setState] = useState<State>('working');
   const [message, setMessage] = useState('');
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const token = new URLSearchParams(window.location.search).get('t') ?? '';
@@ -52,7 +53,7 @@ export const UnsubscribeView: React.FC = () => {
     })();
 
     return () => { alive = false; };
-  }, []);
+  }, [attempt]);
 
   return (
     <main className="min-h-[70vh] flex items-center justify-center px-4 py-16">
@@ -95,9 +96,15 @@ export const UnsubscribeView: React.FC = () => {
               <a className="text-blue-700 underline" href="mailto:otis@meridianinterface.com">
                 otis@meridianinterface.com
               </a>{' '}
-              with the word &ldquo;unsubscribe&rdquo; and we will take you off the list by hand. You
-              will not be emailed marketing again either way.
+              with the word &ldquo;unsubscribe&rdquo; and we will take you off the list by hand.
             </p>
+            <button
+              type="button"
+              onClick={() => { setState('working'); setAttempt((n) => n + 1); }}
+              className="inline-block px-5 py-3 bg-[#0f172a] text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-slate-800 transition-colors"
+            >
+              Try again
+            </button>
           </>
         )}
       </div>

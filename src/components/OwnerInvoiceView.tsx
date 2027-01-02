@@ -147,6 +147,38 @@ import {
   onSessionRejected,
 } from '../lib/ownerStore';
 
+/**
+ * A number box that leaves the typing alone. It used to correct every keystroke,
+ * so clearing a quantity put a 1 back and typing 2 made it 12. Now the text is
+ * kept as typed, the invoice follows each valid number, and the box settles on
+ * the real value when you leave it.
+ */
+const NumberField: React.FC<{
+  value: number;
+  min: number;
+  max: number;
+  onValue: (n: number) => void;
+} & Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'min' | 'max' | 'type' | 'step' | 'onChange' | 'onBlur'>> = ({ value, min, max, onValue, ...rest }) => {
+  const [typed, setTyped] = useState<string | null>(null);
+  return (
+    <input
+      {...rest}
+      type="number"
+      inputMode="decimal"
+      step="any"
+      min={min}
+      max={max}
+      value={typed ?? value}
+      onChange={(e) => {
+        setTyped(e.target.value);
+        const n = Number(e.target.value);
+        if (e.target.value !== '' && Number.isFinite(n)) onValue(Math.min(max, Math.max(min, n)));
+      }}
+      onBlur={() => setTyped(null)}
+    />
+  );
+};
+
 interface OwnerInvoiceViewProps {
   onTabChange?: (tab: any) => void;
 }
@@ -576,17 +608,6 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
     setLineItems([...lineItems, withAnswer(newItem)]);
   };
 
-  /**
-   * Keep a typed number inside its range instead of letting the browser refuse
-   * the whole form over it. An empty field reads as NaN mid-edit, which must
-   * not become NaN in the total — it reads as the low end of the range.
-   */
-  const clamp = (value: unknown, low: number, high: number): number => {
-    const n = Number(value);
-    if (!Number.isFinite(n)) return low;
-    return Math.min(high, Math.max(low, n));
-  };
-
   const handleUpdateLineItem = (id: string, field: keyof InvoiceLineItem, value: any) => {
     setLineItems(lineItems.map(item => {
       if (item.id === id) {
@@ -633,14 +654,18 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
    */
   const nextInvoiceId = (): string => {
     const prefix = `INV-OWN-${new Date().getFullYear()}-`;
-    const highest = invoices.reduce((max, inv) => {
+    // An invoice just deleted is still on the server until its Undo runs out.
+    // Reusing its number would hand that delayed delete the new invoice.
+    const waiting = pendingDeleteRef.current?.invoice;
+    const numbered = waiting ? [...invoices, waiting] : invoices;
+    const highest = numbered.reduce((max, inv) => {
       if (typeof inv.id !== 'string' || !inv.id.startsWith(prefix)) return max;
       const n = Number(inv.id.slice(prefix.length));
       return Number.isFinite(n) && n > max ? n : max;
     }, 0);
 
     let next = highest + 1;
-    const taken = new Set(invoices.map(i => i.id));
+    const taken = new Set(numbered.map(i => i.id));
     while (taken.has(`${prefix}${String(next).padStart(3, '0')}`)) next += 1;
     return `${prefix}${String(next).padStart(3, '0')}`;
   };
@@ -657,6 +682,11 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
     const unpriced = lineItems.find(item => !Number.isFinite(Number(item.rate)) || Number(item.rate) < 0);
     if (unpriced) {
       setSaveError(`"${unpriced.description || 'A line item'}" needs a rate of $0 or more.`);
+      return;
+    }
+    const uncounted = lineItems.find(item => !(Number(item.quantity) > 0));
+    if (uncounted) {
+      setSaveError(`"${uncounted.description || 'A line item'}" needs a quantity above 0.`);
       return;
     }
     const unnamed = lineItems.find(item => !item.description.trim());
@@ -1667,13 +1697,12 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
                           />
                         </td>
                         <td className="p-3 text-center">
-                          <input
-                            type="number"
-                            min="1"
-                            step="1"
+                          <NumberField
+                            min={0}
+                            max={9999}
                             value={item.quantity}
                             aria-label={`Quantity for ${item.description || 'this line'}`}
-                            onChange={(e) => handleUpdateLineItem(item.id, 'quantity', clamp(e.target.value, 1, 9999))}
+                            onValue={(n) => handleUpdateLineItem(item.id, 'quantity', n)}
                             className="w-16 p-1.5 bg-slate-50 border border-slate-200 rounded text-xs font-bold text-center text-slate-900 outline-none"
                           />
                         </td>
@@ -1682,13 +1711,12 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
                               typed figure, not a dial — $2,875 is an ordinary
                               number for a custom scope and used to be rejected
                               as a step mismatch. */}
-                          <input
-                            type="number"
-                            step="any"
-                            min="0"
+                          <NumberField
+                            min={0}
+                            max={10_000_000}
                             value={item.rate}
                             aria-label={`Rate for ${item.description || 'this line'}`}
-                            onChange={(e) => handleUpdateLineItem(item.id, 'rate', clamp(e.target.value, 0, 10_000_000))}
+                            onValue={(n) => handleUpdateLineItem(item.id, 'rate', n)}
                             className="w-24 p-1.5 bg-slate-50 border border-slate-200 rounded text-xs font-bold text-right text-slate-900 outline-none"
                           />
                         </td>
@@ -1887,13 +1915,11 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
 
                 <div className="flex justify-between items-center text-slate-600 font-semibold">
                   <span>Discount (%):</span>
-                  <input
-                    type="number"
-                    min="0"
-                    max="100"
-                    step="any"
+                  <NumberField
+                    min={0}
+                    max={100}
                     value={formDiscount}
-                    onChange={(e) => setFormDiscount(clamp(e.target.value, 0, 100))}
+                    onValue={setFormDiscount}
                     className="w-20 p-1 bg-white border border-slate-300 rounded text-right font-mono font-bold text-slate-900"
                   />
                 </div>
@@ -1902,13 +1928,11 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
                   <span>Sales / Service Tax (%):</span>
                   {/* step="any" because real tax rates have cents in them —
                       8.25 in Texas, 7.375 in parts of New York. */}
-                  <input
-                    type="number"
-                    min="0"
-                    max="30"
-                    step="any"
+                  <NumberField
+                    min={0}
+                    max={30}
                     value={formTax}
-                    onChange={(e) => setFormTax(clamp(e.target.value, 0, 30))}
+                    onValue={setFormTax}
                     className="w-20 p-1 bg-white border border-slate-300 rounded text-right font-mono font-bold text-slate-900"
                   />
                 </div>
@@ -2077,7 +2101,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
         the direction this whole portal has been moving.
       */}
       {showPrintModal && (
-        <div className="fixed inset-0 z-[100] overflow-y-auto p-4 bg-black/70 backdrop-blur-md animate-fadeIn">
+        <div className="print-sheet fixed inset-0 z-[100] overflow-y-auto p-4 bg-black/70 backdrop-blur-md animate-fadeIn">
           <div className="bg-white rounded-2xl max-w-3xl w-full mx-auto my-8 p-6 md:p-10 border border-slate-300 shadow-2xl relative">
             {/* Action Bar */}
             <div className="flex justify-between items-center border-b border-slate-200 pb-4 mb-6 print:hidden">
@@ -2260,9 +2284,9 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
 
               {/* Notes & Footer */}
               {showPrintModal.notes && (
-                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-1">
+                <div className="print:hidden bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-1">
                   <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                    Studio Owner Internal Notes:
+                    Not printed. Studio Owner Internal Notes:
                   </div>
                   <div className="font-mono text-slate-800 leading-relaxed italic">
                     "{showPrintModal.notes}"

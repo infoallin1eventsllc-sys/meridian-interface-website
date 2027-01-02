@@ -19,7 +19,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onTabChange, o
     `flex flex-col items-center gap-0.5 px-1 min-[400px]:px-2 py-1 transition-colors ${
       active ? 'text-[#0f172a]' : 'text-slate-600 hover:text-slate-900'
     }`;
-  const label = 'font-body text-[10px] font-bold uppercase tracking-normal min-[400px]:tracking-wider';
+  const label = 'font-body text-[11px] font-bold tracking-normal min-[400px]:tracking-wide';
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 py-2 px-1.5 min-[400px]:px-3 md:hidden shadow-lg safe-bottom-nav">
       <div className="flex items-center justify-around max-w-md mx-auto">
@@ -37,7 +37,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onTabChange, o
           onClick={onRequestQuote}
           className="flex items-center px-3.5 py-2.5 bg-blue-600 text-white rounded-full transition-transform active:scale-95 shadow-md -mt-4"
         >
-          <span className="font-body text-[10px] font-bold uppercase tracking-wider leading-tight text-center whitespace-nowrap">Get a quote</span>
+          <span className="font-body text-xs font-bold leading-tight text-center whitespace-nowrap">Get a quote</span>
         </button>
 
         <button onClick={() => onGoToSection('packages')} className={item(false)}>

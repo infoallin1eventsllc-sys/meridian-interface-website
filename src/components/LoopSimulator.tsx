@@ -289,7 +289,7 @@ export const LoopSimulator: React.FC = () => {
                 }`}
               >
                 <div className="font-display font-bold text-sm text-slate-900">{st.title}</div>
-                <div className="font-mono text-[10px] text-slate-500 mt-0.5">{st.sub}</div>
+                <div className="font-mono text-[11px] text-slate-500 mt-0.5">{st.sub}</div>
                 <div className={`font-mono text-base font-bold mt-2 tabular-nums ${
                   st.key === 'approve' && s.waiting > 0 ? 'text-amber-700' : 'text-slate-900'
                 }`}>

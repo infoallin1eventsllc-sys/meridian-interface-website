@@ -24,16 +24,16 @@ export const Header: React.FC<HeaderProps> = ({
   onGoToSection
 }) => {
   const navClass = (active: boolean) =>
-    `font-body text-xs font-bold uppercase tracking-widest py-1 transition-colors relative ${
+    `font-body text-xs font-bold uppercase tracking-wider lg:tracking-widest whitespace-nowrap py-2 transition-colors relative ${
       active
-        ? 'text-[#0f172a] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#0f172a]'
+        ? 'text-[#0f172a] after:absolute after:bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-[#0f172a]'
         : 'text-slate-600 hover:text-[#0f172a]'
     }`;
   return (
     <header className="fixed top-0 w-full z-50 bg-[#f8fafc]/90 backdrop-blur-md border-b border-slate-200/80 h-16 transition-all shadow-xs safe-x">
       <div className="flex items-center justify-between px-4 md:px-8 h-full w-full max-w-[1440px] mx-auto">
         {/* Left Branding & Mobile Menu */}
-        <div className="flex items-center gap-3 md:gap-8">
+        <div className="flex items-center gap-3 lg:gap-8">
           <button
             onClick={onOpenMobileMenu}
             className="md:hidden text-[#0f172a] hover:opacity-70 transition-opacity p-1 relative before:absolute before:content-[''] before:-inset-1.5"
@@ -51,7 +51,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-5 lg:gap-7 ml-4">
+          <nav className="hidden md:flex items-center gap-3.5 min-[820px]:gap-5 lg:gap-7 ml-4">
             <button onClick={() => onTabChange('home')} aria-current={currentTab === 'home' ? 'page' : undefined} className={navClass(currentTab === 'home')}>Home</button>
             <button onClick={() => onTabChange('services')} aria-current={currentTab === 'services' ? 'page' : undefined} className={navClass(currentTab === 'services')}>Services</button>
             <button onClick={() => onGoToSection('packages')} className={navClass(false)}>Packages</button>
@@ -62,7 +62,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Right Action Tools */}
-        <div className="flex items-center gap-2 md:gap-3">
+        <div className="flex items-center gap-1 sm:gap-2 lg:gap-3">
           <SavedListButton onTabChange={onTabChange} active={currentTab === 'bucket'} />
 
           <button
@@ -76,7 +76,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             onClick={onRequestQuote}
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider rounded-md hover:bg-blue-500 active:scale-[0.98] transition-all shadow-sm"
+            className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap px-4 py-2.5 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider rounded-md hover:bg-blue-500 active:scale-[0.98] transition-all shadow-sm"
           >
             Get a quote
           </button>

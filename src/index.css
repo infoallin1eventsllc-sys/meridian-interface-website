@@ -172,7 +172,6 @@
   line-height: 1;
   letter-spacing: normal;
   text-transform: none;
-  display: inline-block;
   white-space: nowrap;
   word-wrap: normal;
   direction: ltr;
@@ -180,6 +179,11 @@
   -webkit-font-smoothing: antialiased;
   font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
   vertical-align: middle;
+}
+
+/* In a layer, so that `hidden` and its friends can still turn an icon off. */
+@layer base {
+  .material-symbols-outlined { display: inline-block; }
 }
 
 .material-symbols-filled {
@@ -233,4 +237,20 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .img-loading { animation: none; background-image: none; }
+}
+
+/* Printing an invoice from the Studio portal (.print-sheet is its preview).
+   The preview is a fixed, scrolling overlay, so the browser printed the portal
+   behind it and only the first screenful of the invoice: the totals never came
+   out. On paper everything else goes, and the invoice runs over as many pages
+   as it needs. */
+@media print {
+  body:has(.print-sheet) *:not(:has(.print-sheet)):not(.print-sheet):not(.print-sheet *) { display: none !important; }
+  body:has(.print-sheet) *:has(.print-sheet) { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; min-height: 0 !important; animation: none !important; transform: none !important; }
+  .print-sheet { position: static !important; overflow: visible !important; padding: 0 !important; background: none !important; backdrop-filter: none !important; animation: none !important; }
+  .print-sheet > div { margin: 0 !important; padding: 0 !important; max-width: none !important; border: 0 !important; box-shadow: none !important; }
+  .print-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-sheet li, .print-sheet p { break-inside: avoid; }
+  html:has(.print-sheet), body:has(.print-sheet), body:has(.print-sheet) *:has(.print-sheet) { background: #fff !important; }
+  @page { margin: 14mm; }
 }

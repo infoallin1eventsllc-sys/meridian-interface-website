@@ -22,7 +22,7 @@
 <style>
   :root{
     --ground:#0B111F; --mid:#0E1526; --lift:#121C30;
-    --accent:#4A85FF; --text:#EEF3FC; --muted:#93A4C0; --edge:#1E2A44;
+    --accent:#4A85FF; --button:#2563eb; --text:#EEF3FC; --muted:#93A4C0; --edge:#1E2A44;
   }
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -50,8 +50,8 @@
     display:inline-block; text-decoration:none; font-weight:700; font-size:14px;
     padding:13px 22px; border-radius:8px; transition:background .15s, border-color .15s;
   }
-  .primary{background:var(--accent); color:#fff}
-  .primary:hover{background:#3a74ee}
+  .primary{background:var(--button); color:#fff}
+  .primary:hover{background:#1d4ed8}
   .secondary{border:1px solid var(--edge); color:var(--text)}
   .secondary:hover{border-color:var(--accent)}
   a:focus-visible{outline:2px solid var(--text); outline-offset:3px}
@@ -68,6 +68,7 @@
     </p>
     <div class="actions">
       <a class="primary" href="/">Go to the homepage</a>
+      <a class="secondary" href="tel:+12818829198">Call 281-882-9198</a>
       <a class="secondary" href="mailto:otis@meridianinterface.com">Email us instead</a>
     </div>
     <p class="sig">Meridian Interface</p>

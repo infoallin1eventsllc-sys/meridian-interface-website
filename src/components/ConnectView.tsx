@@ -1,10 +1,10 @@
 import React, { useRef, useState } from 'react';
 import { TabType, ServiceCategory, Appointment } from '../types';
 import { SERVICES } from '../data/mockData';
-import { submitAppointment, newAppointmentId, NOT_DISCUSSED } from '../lib/leads';
+import { submitAppointment, newAppointmentId, forgetAppointment, contactProblem, REFUSED_MESSAGE, NOT_DISCUSSED } from '../lib/leads';
 import { trackGoal } from '../lib/analytics';
 import { SpamTrap, caughtBySpamTrap } from './SpamTrap';
-import { nextBusinessDay, slotLabel, todayISO, TIME_SLOTS } from '../lib/dates';
+import { firstBookableDay, longDate, nextBusinessDay, slotLabel, todayISO, TIME_SLOTS } from '../lib/dates';
 
 interface AppointmentBookingViewProps {
   onTabChange?: (tab: TabType) => void;
@@ -49,22 +49,26 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
   const [sending, setSending] = useState(false);
   const sendingRef = useRef(false); // state alone misses clicks landing in the same tick
   const [delivered, setDelivered] = useState(true);
-
+  // A detail the visitor can correct. The form stays as they filled it.
+  const [formError, setFormError] = useState<string | null>(null);
 
   const activeServiceObj = SERVICES.find(s => s.id === selectedService) || SERVICES[0];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (sendingRef.current) return;
+    const problem = contactProblem(clientName, clientEmail);
+    setFormError(problem);
+    if (problem) return;
     sendingRef.current = true;
     setSending(true);
 
     const newApt: Appointment = {
       id: newAppointmentId(),
-      clientName,
-      clientEmail,
-      clientPhone,
-      companyName,
+      clientName: clientName.trim(),
+      clientEmail: clientEmail.trim(),
+      clientPhone: clientPhone.trim(),
+      companyName: companyName.trim(),
       serviceType: selectedService,
       serviceTitle: quote ? `Quote request: ${activeServiceObj.title}` : activeServiceObj.title,
       preferredDate: quote ? todayISO() : preferredDate,
@@ -82,9 +86,14 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
     // marketing backend is connected, delivers to it. See src/lib/leads.ts.
     // A spam bot gets the confirmation and nothing is sent or saved.
     const spam = caughtBySpamTrap(e.currentTarget as HTMLFormElement);
-    const result = spam ? { delivered: true } : await submitAppointment(newApt);
+    const result: { delivered: boolean; refused?: 400 | 429 } = spam ? { delivered: true } : await submitAppointment(newApt);
     sendingRef.current = false;
     setSending(false);
+    if (result.refused) {
+      forgetAppointment(newApt.id);
+      setFormError(REFUSED_MESSAGE[result.refused]);
+      return;
+    }
     setDelivered(result.delivered);
     if (!spam) trackGoal(quote ? 'quote_request' : 'call_request', { service: selectedService, delivered: result.delivered, form: 'page' });
 
@@ -159,11 +168,11 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
             </div>
             {!quote && (<>
             <div className="flex justify-between gap-4 border-b border-slate-200 pb-2">
-              <span className="text-slate-500 font-semibold">Scheduled Date:</span>
-              <span className="font-bold text-slate-900">{createdAppointment.preferredDate}</span>
+              <span className="text-slate-500 font-semibold">Date you asked for:</span>
+              <span className="font-bold text-slate-900 text-right">{longDate(createdAppointment.preferredDate)}</span>
             </div>
             <div className="flex justify-between gap-4 border-b border-slate-200 pb-2">
-              <span className="text-slate-500 font-semibold">Time Slot:</span>
+              <span className="text-slate-500 font-semibold">Time:</span>
               <span className="font-bold text-slate-900">{slotLabel(createdAppointment.preferredTimeSlot)}</span>
             </div>
             </>)}
@@ -173,8 +182,8 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
             </div>
             <div className="flex justify-between gap-4">
               <span className="text-slate-500 font-semibold">Status:</span>
-              <span className="inline-block px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-bold text-[10px] uppercase tracking-wider">
-                {createdAppointment.status}
+              <span className="inline-block px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-bold text-[11px] uppercase tracking-wider">
+                {delivered ? createdAppointment.status : 'Not sent yet'}
               </span>
             </div>
           </div>
@@ -237,7 +246,7 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               {/* Step 1: Service Selection */}
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100 pb-2">
-                  <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]">1</span>
+                  <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[11px]">1</span>
                   {quote ? 'What do you need a quote for' : 'What do you need'}
                 </div>
 
@@ -276,7 +285,7 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               {/* Step 2: Date & Time Picker */}
               <div className="space-y-3 pt-2">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100 pb-2">
-                  <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]">2</span>
+                  <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[11px]">2</span>
                   Pick a day and time
                 </div>
 
@@ -290,7 +299,7 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
                       required
                       aria-label="Appointment date"
                       value={preferredDate}
-                      min={todayISO()}
+                      min={firstBookableDay()}
                       onChange={(e) => setPreferredDate(e.target.value)}
                       className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-800 outline-none focus:border-slate-900 transition-colors"
                     />
@@ -316,7 +325,7 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
               {/* Step 3: Contact & Project Details */}
               <div className="space-y-3 pt-2">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100 pb-2">
-                  <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]">{quote ? 2 : 3}</span>
+                  <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[11px]">{quote ? 2 : 3}</span>
                   Your details
                 </div>
 
@@ -415,6 +424,10 @@ export const ConnectView: React.FC<AppointmentBookingViewProps> = ({
                   />
                 </div>
               </div>
+
+              {formError && (
+                <p role="alert" className="font-body text-sm text-rose-800 bg-rose-50 border border-rose-200 rounded-lg p-3">{formError}</p>
+              )}
 
               <button
                 type="submit"
