@@ -323,13 +323,15 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
   // Animations, editing, payments and search setup belong to things with pages.
   // An ad, a card or a logo has none of them.
   const hasExtras = ['web_design', 'app_design', 'dashboards'].includes(calcService);
+  // Website sizes are the same three the service above offers and the price list uses.
   const sizeHints: Record<string, [string, string, string]> = {
+    web_design: ['One page', '3 to 7 pages', '8 to 12 pages'],
     logo_brand: ['2 logo ideas', '4 logo ideas and a brand kit', 'A full brand identity'],
     video_ads: ['1 video ad', '2 to 4 video ads', 'New ads every month'],
     live_cards: ['1 card', '2 to 5 cards', '6 or more cards'],
   };
   const [smallHint, mediumHint, largeHint] = sizeHints[calcService]
-    ?? ['1 to 4 pages or screens', '5 to 10 pages or screens', '11 or more pages'];
+    ?? ['1 to 4 screens', '5 to 10 screens', '11 or more screens'];
   const sizeHint = pageScope === 'small' ? smallHint : pageScope === 'medium' ? mediumHint : largeHint;
   const chosenExtras = [
     ...(hasExtras ? [includeAnimations && 'Interactive animations',
@@ -506,7 +508,7 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
             <div className="space-y-0.5">
               <div className="flex items-center gap-1.5 text-xs font-bold text-blue-300 uppercase tracking-wider">
                 <span className="material-symbols-outlined text-base" aria-hidden="true">bolt</span>
-                Rush delivery in 2 weeks
+                Rush delivery
               </div>
               <p className="text-[11px] text-slate-300">We put your project first and work on it every day</p>
             </div>
@@ -515,7 +517,7 @@ const ProjectScopeCalculator: React.FC<CalculatorProps> = ({ onSelectServiceForB
                 type="checkbox"
                 checked={isRush}
                 onChange={(e) => setIsRush(e.target.checked)}
-                aria-label="Priority Rush Delivery, 2-week turnaround"
+                aria-label="Rush delivery"
                 className="sr-only peer"
               />
               <div className="w-11 h-6 bg-slate-700 peer-focus-visible:ring-2 peer-focus-visible:ring-white rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>

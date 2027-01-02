@@ -106,7 +106,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
     },
     {
       q: 'How long does it take?',
-      a: 'Video ads and live cards usually take a few days. Websites take 1 to 3 weeks, and dashboards and apps longer. Your quote gives the timeline for your project.',
+      a: 'Video ads and live cards usually take a few days. Most websites take 1 to 3 weeks. Larger websites, online stores, dashboards and apps take longer. Your quote gives the timeline for your project.',
     },
     {
       q: 'Do I own what you build?',

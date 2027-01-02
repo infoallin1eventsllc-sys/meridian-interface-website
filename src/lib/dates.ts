@@ -21,6 +21,9 @@ export function longDate(iso: string): string {
     .toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 }
 
+/** The same date without the weekday, for an invoice: "January 5, 2027". */
+export const shortDate = (iso: string): string => longDate(iso).replace(/^[A-Za-z]+, /, '');
+
 /** Today plus `days`, e.g. an invoice due date. */
 export function daysFromToday(days: number): string {
   const d = new Date();

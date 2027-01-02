@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { longDate, daysFromToday, localISODate, nextBusinessDay, slotLabel, TIME_SLOTS } from '../../src/lib/dates';
+import { longDate, daysFromToday, localISODate, nextBusinessDay, slotLabel, TIME_SLOTS, shortDate } from '../../src/lib/dates';
 
 afterEach(() => vi.useRealTimers());
 
@@ -46,4 +46,11 @@ describe('booking dates', () => {
 describe('longDate', () => {
   it('reads a date in local time, never a day early', () => expect(longDate('2027-01-05')).toBe('Tuesday, January 5, 2027'));
   it('leaves anything else alone', () => expect(longDate('')).toBe(''));
+});
+
+describe('shortDate', () => {
+  it('reads as an invoice date, with no weekday', () => {
+    expect(shortDate('2027-01-16')).toBe('January 16, 2027');
+    expect(shortDate('soon')).toBe('soon');
+  });
 });

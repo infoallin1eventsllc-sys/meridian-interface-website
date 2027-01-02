@@ -41,7 +41,7 @@ export const PACKAGES: Offer[] = [
     forWho: 'The full set: a new website, a video ad and a live card that match.',
     price: null,
     items: [
-      'A website up to 5 pages, set up for Google',
+      'A website up to 7 pages, set up for Google',
       'Call, book or quote buttons on every screen',
       'One video ad in every social shape',
       'A live digital card with your ad playing',

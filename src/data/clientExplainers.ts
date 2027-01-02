@@ -128,7 +128,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       {
         what: 'Your services presented so people understand what they are buying',
         why:
-          'The most common reason a visitor leaves without enquiring is that they could not tell what you actually do or what it costs.',
+          'The most common reason a visitor leaves without calling or writing is that they could not tell what you actually do or what it costs.',
       },
       {
         what: 'An inquiry form that reaches you instantly, with every message stored',
@@ -190,7 +190,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     included: [
       {
         what: 'Eight to twelve pages, each designed for what that page has to do',
-        why: 'A services page, a page per location, a page per audience \u2014 each one built around the visitor who lands on it rather than one template repeated twelve times.',
+        why: 'A services page, a page per location, a page per audience: each one built around the visitor who lands on it rather than one template repeated twelve times.',
       },
       {
         what: 'A navigation structure that holds together at this size',
@@ -214,9 +214,9 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       },
     ],
     outcome:
-      'You get a site that can carry a business with real range \u2014 several services, more than one location, more than one kind of customer \u2014 without the whole thing turning into a wall of text on one page.',
+      'You get a site that can carry a business with real range, several services, more than one location, more than one kind of customer, without the whole thing turning into a wall of text on one page.',
     excluded: [
-      'Pages beyond the twelfth \u2014 each additional page is quoted separately',
+      'Pages beyond the twelfth: each additional page is quoted separately',
       'Online payments or a shop, which is a different build',
       'A customer login area or booking system (see the web app tier)',
       'Copywriting, photography, and paid stock images',
@@ -239,7 +239,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     summary:
       'One more page added to whatever site was agreed, designed and built to match what is already there.',
     short:
-      'Every site tier covers a set number of pages. This is one page beyond that, charged per page. It is designed to match the site it joins \u2014 same layout language, same navigation, same behaviour on phones \u2014 so it does not read as an afterthought.',
+      'Every site tier covers a set number of pages. This is one page beyond that, charged per page. It is designed to match the site it joins (same layout language, same navigation, same behavior on phones), so it does not read as an afterthought.',
     included: [
       {
         what: 'One page, designed to match the site it joins',
@@ -257,10 +257,10 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
     outcome:
       'You can grow the site as the business grows, at a price you know in advance, rather than renegotiating the whole project every time you add a service.',
     excluded: [
-      'Writing the words on the page \u2014 we lay out and design what you supply',
+      'Writing the words on the page: we lay out and design what you supply',
       'Photography or paid stock images for the new page',
       'Rebuilding or restructuring the existing site around it',
-      'New functionality that is not already on the site \u2014 quoted separately',
+      'New functionality that is not already on the site, quoted separately',
     ],
     timeline: 'Usually within a week of the wording arriving, alongside other work.',
     needFromYou: [
@@ -659,9 +659,9 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
   /* ---------------------------------------------------------- packages ---- */
   {
     id: 'exp_bundle_starter',
-    title: 'Starter Package',
+    title: 'Logo and Website Package',
     category: 'Packages',
-    matches: ['starter package'],
+    matches: ['logo and website package', 'starter package'],
     summary:
       'Logo and website together, for a new business that needs to look established from day one.',
     short:
@@ -1032,7 +1032,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       {
         what: 'Your site\'s design, photos and wording, in motion',
         why:
-          'The ad matches the site exactly, so people recognise it when they arrive.',
+          'The ad matches the site exactly, so people recognize it when they arrive.',
       },
       {
         what: 'An ending card with your website address',
@@ -1232,9 +1232,8 @@ export function explainerAsEmail(e: ClientExplainer, priceOverride?: string): st
   for (const item of e.needFromYou) lines.push(`• ${item}`);
   lines.push(
     '',
-    '—',
     'Meridian Interface, Digital Design & Development Studio',
-    'Meridianinterface@gmail.com • 281-882-9198 • meridianinterface.com',
+    'otis@meridianinterface.com • 281-882-9198 • meridianinterface.com',
   );
 
   return lines.filter((line, i) => !(line === '' && lines[i - 1] === '')).join('\n');

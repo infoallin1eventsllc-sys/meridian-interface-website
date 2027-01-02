@@ -19,10 +19,10 @@ import { mkdirSync, writeFileSync } from 'fs';
 const SITE = 'https://meridianinterface.com';
 const ads = [
   { slug: 'conveyor', title: 'If your business is unique, why is your software generic?',
-    description: 'Custom sites, apps and dashboards built for you. Book a 1-on-1 appointment: 281-882-9198.',
+    description: 'Custom sites, apps and dashboards built for you. Call now and get a quote: 281-882-9198.',
     alt: 'Meridian Interface ad: if your business is unique, why is your software generic? Custom sites, apps and dashboards built for you.' },
   { slug: 'devices', title: 'Custom web design, mobile apps and data dashboards',
-    description: 'One studio, start to finish. Working demos you can try today, and you own everything we build. Book a 1-on-1 appointment.',
+    description: 'One studio, start to finish. Working demos you can try today, and you own everything we build. Call now and get a quote: 281-882-9198.',
     alt: 'Meridian Interface ad: custom web design, mobile apps and data dashboards on a tablet, laptop, watch and phone.' },
 ];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

@@ -101,6 +101,27 @@ const withAnswer = (item: InvoiceLineItem): InvoiceLineItem =>
   attachAnswer(item, answerFor(item.description) ?? explainerById(SCOPED_WORK));
 
 /** A line from before answers were attached, or one that slipped through, gets one. */
+/**
+ * Who an invoice is billed to, as the client should read it. Invoices saved before 2 Jan 2027 had
+ * the studio's own details filled in wherever the client's were left blank; those never print.
+ */
+const STUDIO_DETAILS = ['meridian interface', 'meridianinterface@gmail.com', 'otis@meridianinterface.com', '281-882-9198', 'internal client / owner account'];
+/** A line's name as the client reads it: the price list's own notes, like "(Boutique Rate)", stay off. */
+const clientTitle = (title: string) => title.replace(/\s*\([^)]*(?:Boutique|Meridian)[^)]*\)+/g, '').trim();
+
+/** The tag beside a line, in the client's words. */
+const clientTag = (tag: string) => (tag === 'Full Agency Package' ? 'Package' : tag === 'Hourly Design & Engineering' ? 'Hourly work' : tag);
+
+function billedTo(inv: OwnerInvoice) {
+  const own = (v?: string) => { const t = (v ?? '').trim(); return STUDIO_DETAILS.includes(t.toLowerCase()) ? '' : t; };
+  const name = own(inv.clientName), company = own(inv.clientCompany);
+  return {
+    name: name || company || 'Client name not added yet',
+    company: name ? company : '',
+    contact: [own(inv.clientEmail), own(inv.clientPhone)].filter(Boolean).join(' • '),
+  };
+}
+
 const ensureAnswer = (item: InvoiceLineItem): InvoiceLineItem =>
   item.explainerId === undefined ? withAnswer(item) : item;
 
@@ -135,7 +156,7 @@ const ANSWER_GROUPS = CLIENT_EXPLAINERS.reduce<{ category: string; items: Client
 import { OwnerPhotoControl } from './OwnerPhotoControl';
 import { ErrorBoundary } from './ErrorBoundary';
 import { SecurityPanel } from './SecurityPanel';
-import { daysFromToday, todayISO } from '../lib/dates';
+import { daysFromToday, shortDate, todayISO } from '../lib/dates';
 import {
   portalStatus,
   deleteInvoice as deleteInvoiceRemote,
@@ -233,7 +254,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
   const [formIssueDate, setFormIssueDate] = useState(todayISO);
   const [formDueDate, setFormDueDate] = useState(() => daysFromToday(14));
   const [formStatus, setFormStatus] = useState<'Draft' | 'Issued' | 'Paid' | 'Internal Audit'>('Issued');
-  const [formNotes, setFormNotes] = useState('INTERNAL OWNER RECORD — Custom project invoice with industry benchmark rates.');
+  const [formNotes, setFormNotes] = useState('');
   const [formDiscount, setFormDiscount] = useState<number>(0);
   const [formTax, setFormTax] = useState<number>(0);
   // Why the form reports its own errors: see the `noValidate` note on <form>.
@@ -247,24 +268,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
   const [catalogueFailed, setCatalogueFailed] = useState(false);
   const cat = catalogue ?? EMPTY_CATALOGUE;
 
-  const [lineItems, setLineItems] = useState<InvoiceLineItem[]>(() => [
-    {
-      id: 'li_preset_1',
-      description: 'Custom Web Design & Frontend Development Package',
-      category: 'Web Design' as const,
-      quantity: 1,
-      rate: 3500,
-      amount: 3500
-    },
-    {
-      id: 'li_preset_2',
-      description: 'Custom Vector Logo & Complete Brand Identity System',
-      category: 'Logo Design' as const,
-      quantity: 1,
-      rate: 1200,
-      amount: 1200
-    }
-  ].map(withAnswer));
+  const [lineItems, setLineItems] = useState<InvoiceLineItem[]>([]);
 
   // Ask the server whether a passcode exists, so the gate can show the right
   // screen instead of a form that might be impossible to satisfy.
@@ -369,13 +373,13 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
   const handleStartNewInvoiceWithItems = (items: InvoiceLineItem[]) => {
     setActiveInvoice(null);
     setFormClientName('');
-    setFormClientCompany('Meridian Interface');
-    setFormClientEmail('otis@meridianinterface.com');
-    setFormClientPhone('281-882-9198');
+    setFormClientCompany('');
+    setFormClientEmail('');
+    setFormClientPhone('');
     setFormIssueDate(todayISO());
     setFormDueDate(daysFromToday(14));
     setFormStatus('Issued');
-    setFormNotes('INTERNAL OWNER RECORD — Custom project invoice generated from industry standard pricing benchmarks.');
+    setFormNotes('');
     setFormDiscount(0);
     setFormTax(0);
     setLineItems(items);
@@ -463,7 +467,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
 
     const newItem: InvoiceLineItem = {
       id: `li_${Date.now()}_${Math.random().toString(36).substr(2, 4)}`,
-      description: title,
+      description: clientTitle(title),
       deliverables:
         (isFullPackage ? tier.fullBrandDeliverables : tier.basicLogoDeliverables) ??
         splitDeliverables(desc),
@@ -502,7 +506,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
   const handleAddPreset = (preset: PricingPreset) => {
     const newItem: InvoiceLineItem = {
       id: `li_${Date.now()}_${Math.random().toString(36).substr(2, 4)}`,
-      description: preset.title,
+      description: clientTitle(preset.title),
       deliverables:
         (preset as { plainDeliverables?: string[] }).plainDeliverables ??
         splitDeliverables(preset.description),
@@ -602,8 +606,8 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
       description: 'Custom Service / Design Consultation',
       category: 'Custom',
       quantity: 1,
-      rate: 500,
-      amount: 500
+      rate: 0,
+      amount: 0
     };
     setLineItems([...lineItems, withAnswer(newItem)]);
   };
@@ -694,16 +698,27 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
       setSaveError('Every line item needs a description — that is what the client reads.');
       return;
     }
+    // An invoice marked Issued or Paid is one a client reads, so it has to name them and a total.
+    if (formStatus === 'Issued' || formStatus === 'Paid') {
+      if (!formClientName.trim() && !formClientCompany.trim()) {
+        setSaveError('Add the client\'s name or company, or set the status to Draft.');
+        return;
+      }
+      if (grandTotal <= 0) {
+        setSaveError('The total is $0. Add the prices, or set the status to Draft.');
+        return;
+      }
+    }
     setSaveError(null);
 
     const invoiceId = activeInvoice ? activeInvoice.id : nextInvoiceId();
 
     const newInvoice: OwnerInvoice = {
       id: invoiceId,
-      clientName: formClientName.trim() || 'Internal Client / Owner Account',
-      clientCompany: formClientCompany.trim() || 'Meridian Interface',
-      clientEmail: formClientEmail.trim() || 'Meridianinterface@gmail.com',
-      clientPhone: formClientPhone.trim() || '281-882-9198',
+      clientName: formClientName.trim(),
+      clientCompany: formClientCompany.trim(),
+      clientEmail: formClientEmail.trim(),
+      clientPhone: formClientPhone.trim(),
       issueDate: formIssueDate,
       dueDate: formDueDate,
       lineItems: lineItems.map(ensureAnswer),
@@ -817,33 +832,17 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
     setSaveError(null);
     setActiveInvoice(null);
     setFormClientName('');
-    setFormClientCompany('Meridian Interface');
-    setFormClientEmail('Meridianinterface@gmail.com');
-    setFormClientPhone('281-882-9198');
+    setFormClientCompany('');
+    setFormClientEmail('');
+    setFormClientPhone('');
     setFormIssueDate(todayISO());
     setFormDueDate(daysFromToday(14));
     setFormStatus('Issued');
-    setFormNotes('INTERNAL OWNER RECORD — Custom web design, logo, mobile app, or dashboard invoice.');
+    setFormNotes('');
     setFormDiscount(0);
     setFormTax(0);
-    setLineItems([
-      {
-        id: 'li_preset_1',
-        description: 'Custom Web Design & Frontend Development Package',
-        category: 'Web Design' as const,
-        quantity: 1,
-        rate: 3500,
-        amount: 3500
-      },
-      {
-        id: 'li_preset_2',
-        description: 'Custom Vector Logo & Complete Brand Identity Suite',
-        category: 'Logo Design' as const,
-        quantity: 1,
-        rate: 1200,
-        amount: 1200
-      }
-    ].map(withAnswer));
+    // Starts with no lines: every price comes from the price list or is typed, never guessed.
+    setLineItems([]);
     setIsCreatingNew(true);
   };
 
@@ -902,7 +901,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
           </div>
 
           <p className="font-body text-sm text-slate-600 leading-relaxed">
-            The Internal Invoice &amp; Pricing Manager is installed and ready. It just
+            The Invoice &amp; Pricing Manager is installed and ready. It just
             has no passcode yet, so there is nothing to unlock it with.
           </p>
 
@@ -957,7 +956,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
               Owner Security Access
             </h1>
             <p className="font-body text-xs text-slate-600 leading-relaxed">
-              Enter studio owner passcode to manage internal invoices, pricing benchmark rates, and confidential studio billing records.
+              Enter studio owner passcode to manage invoices, your price list and billing records.
             </p>
           </div>
 
@@ -1043,10 +1042,10 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
             <span className="text-xs text-slate-500 font-mono">Meridian Interface</span>
           </div>
           <h1 className="font-display font-black text-3xl sm:text-4xl text-slate-900 tracking-tight pt-2">
-            Internal Invoice & Pricing Manager
+            Invoice & Pricing Manager
           </h1>
           <p className="text-xs text-slate-600 max-w-3xl pt-1 leading-relaxed">
-            Generate and issue internal invoices using industry-standard benchmark pricing for custom logos, web development, mobile app UI, and agency bundled packages.
+            Make a client invoice from your price list, a package or a client's saved list, then print it or save it as a PDF.
           </p>
         </div>
 
@@ -1056,7 +1055,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
             className="px-5 py-2.5 bg-[#0f172a] text-white font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-slate-800 transition-all shadow-md flex items-center gap-2"
           >
             <span className="material-symbols-outlined text-base" aria-hidden="true">post_add</span>
-            Create Internal Invoice
+            Create Invoice
           </button>
           <button
             onClick={handleLockPortal}
@@ -1475,10 +1474,10 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
           <div className="flex justify-between items-center border-b border-slate-200 pb-4 mb-6">
             <div>
               <span className="px-2.5 py-1 bg-blue-100 text-blue-900 text-[10px] font-bold uppercase tracking-wider rounded">
-                {activeInvoice ? `Editing #${activeInvoice.id}` : 'New Owner Invoice'}
+                {activeInvoice ? `Editing #${activeInvoice.id}` : 'New invoice'}
               </span>
               <h2 className="font-display font-black text-2xl text-slate-900 pt-1">
-                {activeInvoice ? 'Modify Internal Invoice' : 'Generate New Owner Service Invoice'}
+                {activeInvoice ? 'Edit invoice' : 'New invoice for a client'}
               </h2>
             </div>
             <button
@@ -1512,7 +1511,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
                 <label className="block font-bold text-slate-700 mb-1">Client Name / Recipient</label>
                 <input
                   type="text"
-                  placeholder="e.g. Meridian Internal / Client Name"
+                  placeholder="e.g. Sarah Jenkins"
                   value={formClientName}
                   onChange={(e) => setFormClientName(e.target.value)}
                   className="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-900 outline-none focus:border-slate-900"
@@ -1523,7 +1522,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
                 <label className="block font-bold text-slate-700 mb-1">Company / Entity</label>
                 <input
                   type="text"
-                  placeholder="e.g. Meridian Interface"
+                  placeholder="e.g. Jenkins Plumbing"
                   value={formClientCompany}
                   onChange={(e) => setFormClientCompany(e.target.value)}
                   className="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-900 outline-none focus:border-slate-900"
@@ -1534,7 +1533,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
                 <label className="block font-bold text-slate-700 mb-1">Client Email</label>
                 <input
                   type="email"
-                  placeholder="Meridianinterface@gmail.com"
+                  placeholder="client@theirbusiness.com"
                   value={formClientEmail}
                   onChange={(e) => setFormClientEmail(e.target.value)}
                   className="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-900 outline-none focus:border-slate-900"
@@ -1545,7 +1544,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
                 <label className="block font-bold text-slate-700 mb-1">Client Phone</label>
                 <input
                   type="text"
-                  placeholder="281-882-9198"
+                  placeholder="(555) 000-0000"
                   value={formClientPhone}
                   onChange={(e) => setFormClientPhone(e.target.value)}
                   className="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-900 outline-none focus:border-slate-900"
@@ -1582,7 +1581,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
                   <option value="Issued">Issued</option>
                   <option value="Paid">Paid</option>
                   <option value="Draft">Draft</option>
-                  <option value="Internal Audit">Internal Audit</option>
+                  <option value="Internal Audit">For my records only</option>
                 </select>
               </div>
 
@@ -1896,14 +1895,14 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                  Confidential Internal Owner Notes
+                  Your private notes (never printed)
                 </label>
                 <textarea
                   rows={4}
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}
                   className="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-800 outline-none focus:border-slate-900"
-                  placeholder="Enter confidential owner notes or terms..."
+                  placeholder="Only you see these."
                 />
               </div>
 
@@ -1982,7 +1981,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
               Invoice Directory
             </div>
             <h2 className="font-display font-black text-xl pt-0.5">
-              Saved Internal Owner Invoices ({invoices.length})
+              Saved invoices ({invoices.length})
             </h2>
           </div>
           <button
@@ -1999,7 +1998,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
             <span className="material-symbols-outlined text-4xl text-slate-400" aria-hidden="true">receipt_long</span>
             <h3 className="font-display font-bold text-base text-slate-800">No Owner Invoices Created Yet</h3>
             <p className="text-xs text-slate-500 max-w-sm mx-auto">
-              Click 'Create Internal Invoice' above or select a preset/bundle from the pricing matrix above.
+              Click 'Create Invoice' above or select a preset/bundle from the pricing matrix above.
             </p>
           </div>
         ) : (
@@ -2026,8 +2025,8 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
                       )}
                     </td>
                     <td className="p-4">
-                      <div className="font-bold text-slate-900">{inv.clientName}</div>
-                      <div className="text-[11px] text-slate-500">{inv.clientCompany}</div>
+                      <div className="font-bold text-slate-900">{billedTo(inv).name}</div>
+                      <div className="text-[11px] text-slate-500">{billedTo(inv).company}</div>
                     </td>
                     <td className="p-4">
                       <div className="font-semibold text-slate-800">{inv.issueDate}</div>
@@ -2049,7 +2048,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
                           ? 'bg-amber-100 text-amber-900'
                           : 'bg-slate-100 text-slate-700'
                       }`}>
-                        {inv.status}
+                        {inv.status === 'Internal Audit' ? 'My records' : inv.status}
                       </span>
                     </td>
                     <td className="p-4 text-right space-x-1">
@@ -2107,7 +2106,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
             <div className="flex justify-between items-center border-b border-slate-200 pb-4 mb-6 print:hidden">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-1 bg-amber-100 text-amber-900 text-[10px] font-black uppercase tracking-wider rounded">
-                  Internal Owner Invoice View
+                  Invoice preview
                 </span>
                 <span className="font-mono text-xs font-bold text-slate-700">#{showPrintModal.id}</span>
               </div>
@@ -2135,51 +2134,52 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
               {/* Top Studio Header */}
               <div className="flex flex-col sm:flex-row justify-between items-start gap-4 border-b-2 border-slate-900 pb-6">
                 <div>
-                  <div className="text-2xl font-display font-black tracking-tight text-slate-950 uppercase">
+                  <div className="flex items-center gap-3 pb-1.5 text-2xl font-display font-black tracking-tight text-slate-950 uppercase">
+                    <img src="/brand/meridian-mark-ads.png" alt="" width={40} height={40} className="w-10 h-10 object-contain" />
                     MERIDIAN INTERFACE
                   </div>
                   <div className="text-xs font-bold text-slate-600 tracking-wider">
-                    DIGITAL DESIGN &amp; DEVELOPMENT STUDIO
+                    WEBSITES, VIDEO ADS AND LIVE DIGITAL CARDS
                   </div>
                   <div className="text-xs text-slate-500 pt-2 leading-relaxed font-body">
                     Texas, United States<br />
                     Phone: <span className="font-semibold text-slate-900">281-882-9198</span><br />
-                    Email: <span className="font-semibold text-slate-900">Meridianinterface@gmail.com</span><br />
+                    Email: <span className="font-semibold text-slate-900">otis@meridianinterface.com</span><br />
                     Web: <span className="font-semibold text-slate-900">meridianinterface.com</span>
                   </div>
                 </div>
 
                 <div className="text-left sm:text-right space-y-1">
                   <div className="inline-block px-3 py-1 bg-slate-950 text-white text-xs font-black uppercase tracking-widest rounded">
-                    INTERNAL SERVICE INVOICE
+                    {showPrintModal.status === 'Draft' ? 'Draft invoice' : 'Invoice'}
                   </div>
                   <div className="font-mono font-black text-xl text-slate-900 pt-1">
                     {showPrintModal.id}
                   </div>
                   <div className="text-xs text-slate-600 font-semibold">
-                    Issue Date: <span className="font-mono">{showPrintModal.issueDate}</span>
+                    Issued: {shortDate(showPrintModal.issueDate)}
                   </div>
                   <div className="text-xs text-slate-600 font-semibold">
-                    Due Date: <span className="font-mono">{showPrintModal.dueDate}</span>
+                    Due: {shortDate(showPrintModal.dueDate)}
                   </div>
-                  <div className="pt-1">
-                    <span className="px-2.5 py-0.5 bg-emerald-100 text-emerald-900 text-[10px] font-bold uppercase tracking-wider rounded-full">
-                      Status: {showPrintModal.status}
-                    </span>
-                  </div>
+                  {showPrintModal.status === 'Paid' && (
+                    <div className="pt-1">
+                      <span className="px-2.5 py-0.5 bg-emerald-100 text-emerald-900 text-[11px] font-bold uppercase tracking-wider rounded-full">
+                        Paid
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
 
               {/* Bill To Info */}
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                  Billed To / Internal Account:
+                  Billed to
                 </div>
-                <div className="font-display font-bold text-sm text-slate-950">{showPrintModal.clientName}</div>
-                <div className="text-slate-700 font-semibold">{showPrintModal.clientCompany}</div>
-                <div className="text-slate-600 pt-1">
-                  Contact: {showPrintModal.clientEmail} • {showPrintModal.clientPhone}
-                </div>
+                <div className="font-display font-bold text-sm text-slate-950">{billedTo(showPrintModal).name}</div>
+                {billedTo(showPrintModal).company && <div className="text-slate-700 font-semibold">{billedTo(showPrintModal).company}</div>}
+                {billedTo(showPrintModal).contact && <div className="text-slate-600 pt-1">{billedTo(showPrintModal).contact}</div>}
               </div>
 
               {/* Line Items Table */}
@@ -2188,18 +2188,18 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
                   <thead>
                     <tr className="bg-slate-900 text-white font-bold uppercase text-[10px] tracking-wider">
                       <th className="p-3">Category</th>
-                      <th className="p-3">Service Scope / Item Description</th>
+                      <th className="p-3">What you are getting</th>
                       <th className="p-3 text-center">Qty</th>
-                      <th className="p-3 text-right">Standard Rate</th>
+                      <th className="p-3 text-right">Price</th>
                       <th className="p-3 text-right">Amount</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200">
                     {showPrintModal.lineItems && showPrintModal.lineItems.map(ensureAnswer).map((item, idx) => (
                       <tr key={idx} className="align-top hover:bg-slate-50">
-                        <td className="p-3 font-bold text-slate-800 whitespace-nowrap">{item.category}</td>
+                        <td className="p-3 font-bold text-slate-800 whitespace-nowrap">{clientTag(item.category)}</td>
                         <td className="p-3 text-slate-900">
-                          <div className="font-bold">{item.description}</div>
+                          <div className="font-bold">{clientTitle(item.description)}</div>
                           {item.summary && (
                             <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{item.summary}</p>
                           )}
@@ -2276,7 +2276,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
                     </div>
                   )}
                   <div className="pt-2 border-t border-slate-300 flex justify-between font-display font-black text-sm text-slate-950">
-                    <span>Total Amount Due:</span>
+                    <span>{showPrintModal.status === 'Paid' ? 'Total paid' : 'Total due'}</span>
                     <span className="font-mono text-base text-slate-950">${money((showPrintModal.totalAmount || 0))}</span>
                   </div>
                 </div>
@@ -2286,7 +2286,7 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
               {showPrintModal.notes && (
                 <div className="print:hidden bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-1">
                   <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                    Not printed. Studio Owner Internal Notes:
+                    Your private notes. Not printed.
                   </div>
                   <div className="font-mono text-slate-800 leading-relaxed italic">
                     "{showPrintModal.notes}"
@@ -2295,8 +2295,11 @@ export const OwnerInvoiceView: React.FC<OwnerInvoiceViewProps> = () => {
               )}
 
               <div className="pt-4 border-t border-slate-200 text-center text-[11px] text-slate-500 space-y-1">
-                <p className="font-bold text-slate-700">MERIDIAN INTERFACE STUDIO • INTERNAL DOCUMENT</p>
-                <p>Website: meridianinterface.com | Email: Meridianinterface@gmail.com | Phone: 281-882-9198</p>
+                {showPrintModal.status === 'Issued' && (
+                  <p className="text-slate-700">To pay, use the &ldquo;How to pay&rdquo; details sent with this invoice. Put your business name and {showPrintModal.id} in the payment note.</p>
+                )}
+                <p className="font-bold text-slate-700">Thank you for your business.</p>
+                <p>Questions? Call 281-882-9198 or email otis@meridianinterface.com</p>
               </div>
             </div>
           </div>
