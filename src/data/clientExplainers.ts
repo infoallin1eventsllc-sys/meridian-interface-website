@@ -102,7 +102,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       'Hosting and domain fees, which are paid to those providers directly',
     ],
     timeline:
-      'Typically 2 to 3 weeks from the day we have your content and images.',
+      'Typically 1 to 3 weeks from the day we have your content and images.',
     needFromYou: [
       'The text you want on the page, or a clear brief for us to work from',
       'Your logo files, if you already have them',
@@ -162,7 +162,7 @@ export const CLIENT_EXPLAINERS: ClientExplainer[] = [
       'Hosting and domain fees, paid to those providers directly',
     ],
     timeline:
-      'Typically 4 to 6 weeks from the day we have your content and images.',
+      'Typically 1 to 3 weeks from the day we have your content and images.',
     needFromYou: [
       'The text for each page, or a brief for us to work from',
       'Your logo and any brand colors already in use',
