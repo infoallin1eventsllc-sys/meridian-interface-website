@@ -26,10 +26,15 @@ export const VideoAdsGallery: React.FC<{ onBook?: (note: string) => void }> = ({
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') close(); };
     const scroll = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    // Captured first: the browser's own video controls swallow Escape while they have focus.
-    window.addEventListener('keydown', onKey, true);
+    window.addEventListener('keydown', onKey);
+    // Chrome keeps Escape to itself once focus is on the play bar. Its CloseWatcher still hears it
+    // there, and the back gesture on Android. Other browsers pass the key on as usual.
+    const Watcher = (window as unknown as { CloseWatcher?: new () => EventTarget & { destroy(): void } }).CloseWatcher;
+    const watcher = Watcher ? new Watcher() : null;
+    watcher?.addEventListener('close', close);
     return () => {
-      window.removeEventListener('keydown', onKey, true);
+      watcher?.destroy();
+      window.removeEventListener('keydown', onKey);
       document.body.style.overflow = scroll;
     };
   }, [playing]);

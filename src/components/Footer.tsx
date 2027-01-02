@@ -112,10 +112,10 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange, onOpenBookModal, on
           </a>
         </nav>
 
-        <div className="text-center lg:text-right space-y-2">
+        <div className="text-center lg:text-right space-y-2 lg:shrink-0">
           <button
             onClick={onRequestQuote}
-            className="px-5 py-2.5 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-blue-500 transition-all shadow-sm"
+            className="whitespace-nowrap px-5 py-2.5 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-blue-500 transition-all shadow-sm"
           >
             Get a quote
           </button>
